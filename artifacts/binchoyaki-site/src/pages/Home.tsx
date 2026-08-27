@@ -1,0 +1,269 @@
+import { useEffect } from 'react';
+import { FadeIn } from '@/components/fade-in';
+import { motion, useScroll, useTransform } from 'framer-motion';
+
+// Using @assets alias to import attached assets directly
+import LOGO_URL from '@assets/binchoyaki/logo.png';
+import HERO_URL from '@assets/binchoyaki/hero.jpg';
+import GRILL_URL from '@assets/binchoyaki/grill.jpg';
+import DINING_URL from '@assets/binchoyaki/dining.jpg';
+
+export default function Home() {
+  const { scrollYProgress } = useScroll();
+  
+  // Parallax effects
+  const heroY = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
+  const imageY1 = useTransform(scrollYProgress, [0, 1], ['0%', '15%']);
+  const imageY2 = useTransform(scrollYProgress, [0, 1], ['0%', '-15%']);
+
+  useEffect(() => {
+    // Force dark mode class on html just in case
+    document.documentElement.classList.add('dark');
+  }, []);
+
+  return (
+    <div className="relative min-h-screen bg-background text-foreground selection:bg-primary/30">
+      <div className="noise-overlay" />
+
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full z-40 px-6 py-6 md:px-12 flex flex-col md:flex-row items-center justify-between mix-blend-difference text-white gap-4">
+        <div className="text-2xl md:text-2xl font-serif font-bold tracking-tight uppercase">
+          BINCHOYAKI
+        </div>
+        <div className="flex items-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs uppercase tracking-widest">
+          <a href="https://binchoyaki.com/menu" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">Menu</a>
+          <a href="https://toasttab.com/binchoyaki-2226-10th-st/v3" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">Takeout</a>
+          <a href="https://resy.com/cities/sac/binchoyaki" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">Reserve</a>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative h-[100dvh] w-full flex flex-col justify-end overflow-hidden pb-12 md:pb-24 px-6 md:px-12 lg:px-24 pt-32">
+        {/* Background Image */}
+        <motion.div 
+          className="absolute inset-0 z-0 w-full h-full"
+          style={{ y: heroY }}
+        >
+          <div className="absolute inset-0 bg-background/60 z-10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent z-10" />
+          <img 
+            src={HERO_URL} 
+            alt="Spicy Tuna Crispy Rice" 
+            className="w-full h-full object-cover opacity-60 object-center"
+          />
+        </motion.div>
+        <div className="absolute right-6 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-4 text-white/65 md:flex">
+          <span className="font-serif text-5xl font-light">炭</span>
+          <span className="[writing-mode:vertical-rl] font-mono text-[9px] tracking-[0.5em]">SUMI</span>
+        </div>
+
+        <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col items-start gap-6">
+          <FadeIn delay={0.2} duration={1}>
+            <h1 className="text-[12vw] sm:text-7xl md:text-8xl lg:text-[11vw] font-serif font-bold leading-[0.9] tracking-tighter text-white uppercase">
+              THE GRILL IS <br />
+              <span className="text-primary italic font-normal lowercase">the heartbeat.</span>
+            </h1>
+          </FadeIn>
+          
+          <FadeIn delay={0.4} className="mt-4 md:mt-8 max-w-xl">
+            <p className="text-base sm:text-lg md:text-2xl font-light text-foreground/90 leading-snug">
+              Modern Japanese dining in Sacramento. Sumiyaki over imported binchotan charcoal.
+            </p>
+          </FadeIn>
+
+          <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-4 w-full sm:w-auto">
+            <a 
+              href="https://resy.com/cities/sac/binchoyaki" 
+              target="_blank" 
+              rel="noreferrer"
+              className="group relative inline-flex justify-center items-center gap-4 px-8 py-4 bg-primary text-primary-foreground font-mono text-sm uppercase tracking-widest overflow-hidden text-center"
+            >
+              <span className="relative z-10 flex items-center gap-2">
+                Reserve a Table <span aria-hidden="true">↗</span>
+              </span>
+              <div className="absolute inset-0 bg-white/20 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-300 ease-out z-0" />
+            </a>
+            
+            <a 
+              href="https://toasttab.com/binchoyaki-2226-10th-st/v3" 
+              target="_blank" 
+              rel="noreferrer"
+              className="group relative inline-flex justify-center items-center gap-4 px-8 py-4 border border-white/35 bg-background/70 backdrop-blur-sm text-foreground font-mono text-sm uppercase tracking-widest hover:border-primary transition-colors text-center"
+            >
+              Order Takeout
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Concept Section */}
+      <section className="py-24 md:py-40 px-6 md:px-12 lg:px-24">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
+          <div className="lg:col-span-5 flex flex-col justify-center gap-8">
+            <FadeIn>
+              <h2 className="text-3xl md:text-5xl font-serif font-bold tracking-tight leading-none uppercase">
+                Imported Charcoal. <br />
+                <span className="text-muted-foreground italic normal-case font-normal text-2xl md:text-4xl">Uncompromising heat.</span>
+              </h2>
+            </FadeIn>
+            <FadeIn delay={0.2}>
+              <p className="text-base sm:text-lg text-foreground/80 leading-relaxed">
+                At Binchoyaki, we specialize in sumiyaki—the art of Japanese charcoal grilling. We exclusively use binchotan, a white charcoal imported from Japan that burns at extraordinary temperatures, locking in juices and imparting a distinct, refined smokiness you can't get anywhere else.
+              </p>
+            </FadeIn>
+            <FadeIn delay={0.3}>
+              <div className="pt-4 flex flex-col gap-2 font-mono text-xs sm:text-sm text-muted-foreground uppercase tracking-wider">
+                <span>Founders</span>
+                <span className="text-foreground">Tokiko Sawada & Chef Craig Takehara</span>
+              </div>
+            </FadeIn>
+          </div>
+          
+          <div className="lg:col-span-7 relative h-[50vh] md:h-[80vh] w-full overflow-hidden">
+            <motion.div style={{ y: imageY1, scale: 1.1 }} className="absolute inset-0 w-full h-full">
+              <img 
+                src={GRILL_URL} 
+                alt="Steaming mushroom soup" 
+                className="w-full h-full object-cover filter grayscale-[30%] contrast-125"
+              />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Vibe Section */}
+      <section className="py-24 md:py-40 px-6 md:px-12 lg:px-24 bg-card relative overflow-hidden">
+        <div className="absolute -left-1/4 -top-1/4 w-[150%] h-[150%] pointer-events-none opacity-20 filter blur-[100px] rounded-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 to-transparent" />
+        
+        <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
+          <div className="lg:col-span-7 order-2 lg:order-1 relative h-[50vh] md:h-[80vh] w-full mt-8 lg:mt-0 overflow-hidden">
+            <motion.div style={{ y: imageY2, scale: 1.1 }} className="absolute inset-0 w-full h-full">
+              <img 
+                src={DINING_URL} 
+                alt="Chef Tokiko Sawada laughing" 
+                className="w-full h-full object-cover filter grayscale contrast-125 brightness-90"
+              />
+            </motion.div>
+          </div>
+
+          <div className="lg:col-span-5 order-1 lg:order-2 flex flex-col justify-center gap-8">
+            <FadeIn>
+              <h2 className="text-4xl md:text-6xl font-serif font-bold tracking-tight uppercase leading-none">
+                Warm. <br />
+                Smoky. <br />
+                <span className="italic font-normal text-primary lowercase">Alive.</span>
+              </h2>
+            </FadeIn>
+            <FadeIn delay={0.2}>
+              <p className="text-base sm:text-lg text-foreground/80 leading-relaxed">
+                Step away from the ordinary. Our dining room is an intimate, energetic space where the glow of the grill meets the hum of conversation. Whether it's a quick lunch or a lingering dinner, the experience is always crafted with intention.
+              </p>
+            </FadeIn>
+            <FadeIn delay={0.3}>
+              <a 
+                href="https://binchoyaki.com/menu"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-3 font-mono text-sm text-primary uppercase tracking-widest hover:text-white transition-colors"
+              >
+                View the Menu <span aria-hidden="true">↗</span>
+              </a>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
+      {/* Info Section */}
+      <section className="py-24 md:py-40 px-6 md:px-12 lg:px-24 border-t border-border/50">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <h2 className="text-[12vw] sm:text-6xl md:text-8xl font-serif font-bold tracking-tighter mb-16 md:mb-24 uppercase">
+              JOIN US.
+            </h2>
+          </FadeIn>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-8">
+            <FadeIn delay={0.1} className="flex flex-col gap-6">
+              <div className="flex items-center gap-3 text-primary">
+                <span className="font-mono text-xs tracking-widest">01</span>
+                <h3 className="font-mono text-sm uppercase tracking-widest">Location</h3>
+              </div>
+              <div className="text-base sm:text-lg text-foreground/80">
+                2226 10th St<br />
+                Sacramento, CA 95818
+              </div>
+            </FadeIn>
+            
+            <FadeIn delay={0.2} className="flex flex-col gap-6">
+              <div className="flex items-center gap-3 text-primary">
+                <span className="font-mono text-xs tracking-widest">02</span>
+                <h3 className="font-mono text-sm uppercase tracking-widest">Hours</h3>
+              </div>
+              <div className="text-base sm:text-lg text-foreground/80 flex flex-col gap-6">
+                <div>
+                  <div className="text-white font-medium mb-1">Tuesday</div>
+                  <div className="text-muted-foreground text-sm">Lunch: 11:00 AM – 2:00 PM</div>
+                  <div className="text-muted-foreground text-sm">Dinner: 4:00 PM – 9:00 PM</div>
+                </div>
+                <div>
+                  <div className="text-white font-medium mb-1">Wed – Sat</div>
+                  <div className="text-muted-foreground text-sm">Lunch: 11:00 AM – 2:00 PM</div>
+                  <div className="text-muted-foreground text-sm">Dinner: 4:00 PM – 10:00 PM</div>
+                </div>
+              </div>
+              <p className="text-xs sm:text-sm font-mono text-primary italic mt-2">
+                * Dinner reservations highly recommended.
+              </p>
+            </FadeIn>
+            
+            <FadeIn delay={0.3} className="flex flex-col gap-6">
+              <div className="flex items-center gap-3 text-primary">
+                <span className="font-mono text-xs tracking-widest">03</span>
+                <h3 className="font-mono text-sm uppercase tracking-widest">Contact</h3>
+              </div>
+              <div className="text-base sm:text-lg text-foreground/80">
+                <a href="tel:9164699448" className="hover:text-primary transition-colors">
+                  (916) 469-9448
+                </a>
+              </div>
+              
+              <div className="mt-4 flex flex-col gap-4">
+                <a 
+                  href="https://instagram.com/binchoyaki" 
+                  target="_blank" 
+                  rel="noreferrer"
+                  className="font-mono text-sm uppercase tracking-widest hover:text-primary transition-colors flex items-center gap-2 w-fit"
+                >
+                  Instagram <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-24 px-6 border-t border-border/50 flex flex-col items-center justify-center gap-8 bg-card relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom,_var(--tw-gradient-stops))] from-primary/5 to-transparent pointer-events-none" />
+        <FadeIn direction="none" className="relative z-10 flex flex-col items-center gap-8 w-full max-w-md mx-auto text-center">
+          <img 
+            src={LOGO_URL} 
+            alt="Binchoyaki Logo" 
+            className="h-16 sm:h-20 md:h-28 opacity-80 filter invert grayscale mix-blend-screen mb-4" 
+          />
+          
+          <div className="flex flex-wrap justify-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs uppercase tracking-widest mb-8">
+            <a href="https://binchoyaki.com/menu" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors text-muted-foreground">Menu</a>
+            <a href="https://toasttab.com/binchoyaki-2226-10th-st/v3" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors text-muted-foreground">Takeout</a>
+            <a href="https://resy.com/cities/sac/binchoyaki" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors text-muted-foreground">Reservations</a>
+            <a href="https://instagram.com/binchoyaki" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors text-muted-foreground">Instagram</a>
+          </div>
+
+          <p className="font-watermark text-sm text-muted-foreground tracking-wide mt-4">
+            Built by Studio 1801
+          </p>
+        </FadeIn>
+      </footer>
+    </div>
+  );
+}
