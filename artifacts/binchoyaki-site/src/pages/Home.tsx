@@ -14,11 +14,24 @@ type ReservationStep = 'details' | 'confirmed';
 type OrderStep = 'menu' | 'details' | 'confirmed';
 
 const orderMenu = [
-  { id: 'yakitori', name: 'Yakitori assortment', description: 'Chef’s selection of binchotan grilled skewers.', price: 24 },
-  { id: 'tori-karapon', name: 'Tori Karapon', description: 'Japanese fried chicken, house ponzu, grain mustard.', price: 21 },
-  { id: 'gindara', name: 'Gindara Misoyaki', description: 'Sake miso black cod with mushrooms and leeks.', price: 28 },
-  { id: 'curry-udon', name: 'Curry Ramen or Udon', description: 'Shrimp tempura, scallions, and beef curry broth.', price: 24 },
-  { id: 'matcha-cheesecake', name: 'Basque Matcha Cheesecake', description: 'Matcha, mascarpone, Japanese sugar, jidori eggs.', price: 10 },
+  { id: 'edamame', category: 'A La Carte', name: 'Edamame', description: 'Boiled soybeans, sea salt.', price: 8.19 },
+  { id: 'pickle-plate', category: 'A La Carte', name: 'Pickle Plate', description: 'Chef’s choice of assorted house made pickles.', price: 17.55 },
+  { id: 'curry-udon', category: 'A La Carte', name: 'Curry Ramen or Udon', description: 'Two shrimp tempura, scallions, crème fraiche, braised beef and veggie curry broth.', price: 28.80 },
+  { id: 'gindara-bento', category: 'Bento Box', name: 'Gindara Misoyaki Bento', description: 'Marinated black cod, mushrooms, leeks, miso emulsion, rice, salad, potato salad, pickles.', price: 35.10 },
+  { id: 'karaage-bento', category: 'Bento Box', name: 'Karaage Bento', description: 'Japanese style fried chicken, kewpie mayo, shichimi spice peppers, rice, salad, potato salad, pickles.', price: 25.74 },
+  { id: 'saba-bento', category: 'Bento Box', name: 'Saba Shioyaki Bento', description: 'Grilled mackerel filet, grated daikon, ponzu, rice, salad, potato salad, pickles.', price: 25.74 },
+  { id: 'agedashi-tofu', category: 'Plates', name: 'Agedashi Tofu', description: 'Flash fried tofu, sweet ginger sauce, scallions.', price: 18.72 },
+  { id: 'arabiki-corn-dogs', category: 'Plates', name: 'Arabiki Corn Dogs', description: 'Japanese sausages, cornmeal batter, spicy mustard.', price: 15.21 },
+  { id: 'beeru-ebi-tacos', category: 'Plates', name: 'Beeru Ebi Tacos', description: 'Beer battered shrimps, cabbage, cilantro, pickled onions, kimchee aioli.', price: 17.55 },
+  { id: 'blistered-peppers', category: 'Plates', name: 'Blistered Peppers', description: 'Shishito peppers, garlic, soy, bonito flakes.', price: 18.72 },
+  { id: 'buta-ramen', category: 'Rice, Noodles, Soups', name: 'Buta Moyashi Ramen', description: 'Pork belly, bean sprouts, chili oil, scallions, miso broth.', price: 25.74 },
+  { id: 'curry-rice', category: 'Rice, Noodles, Soups', name: 'Curry Rice', description: 'Braised beef and veggie curry, gohan.', price: 25.74 },
+  { id: 'ebi-mayo-onigiri', category: 'Rice, Noodles, Soups', name: 'Ebi Mayo Onigiri', description: 'Rice ball with shrimp tempura and garlic aioli with nori.', price: 7.20 },
+  { id: 'katsu-don', category: 'Rice, Noodles, Soups', name: 'Katsu Don', description: 'Breaded pork cutlet, soft scrambled egg, onion, mitsuba, scallions, sesame seeds, over rice.', price: 31.59 },
+  { id: 'bonjiri', category: 'Sumiyaki', name: 'Bonjiri', description: 'Jidori chicken tail.', price: 6.44 },
+  { id: 'hamachi', category: 'Sumiyaki', name: 'Hamachi', description: 'Yellowtail, grated daikon.', price: 22.23 },
+  { id: 'kamo-negi', category: 'Sumiyaki', name: 'Kamo Negi', description: 'Duck breast, scallions, wasabi.', price: 10.53 },
+  { id: 'kurobuta-pork-belly', category: 'Sumiyaki', name: 'Kurobuta Pork Belly', description: 'Black pork belly, grain mustard.', price: 8.78 },
 ];
 
 export default function Home() {
@@ -79,6 +92,7 @@ export default function Home() {
   const orderItems = orderMenu.filter((item) => order[item.id]);
   const orderCount = orderItems.reduce((total, item) => total + (order[item.id] ?? 0), 0);
   const orderTotal = orderItems.reduce((total, item) => total + item.price * (order[item.id] ?? 0), 0);
+  const orderCategories = [...new Set(orderMenu.map((item) => item.category))];
 
   return (
     <div className="relative min-h-screen bg-background text-foreground selection:bg-primary/30">
@@ -408,30 +422,40 @@ export default function Home() {
                 <h2 id="order-title" className="mt-4 font-serif text-4xl font-bold uppercase leading-none sm:text-6xl">Order from the fire.</h2>
                 <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">A compact in-house ordering flow, built for pickup. Items and pricing are representative for this demo.</p>
 
-                <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
-                  {orderMenu.map((item) => {
-                    const quantity = order[item.id] ?? 0;
-                    return (
-                      <div key={item.id} className="flex gap-4 py-5">
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-baseline justify-between gap-3">
-                            <h3 className="font-serif text-xl font-bold">{item.name}</h3>
-                            <span className="font-mono text-xs text-primary">${item.price}</span>
-                          </div>
-                          <p className="mt-2 max-w-md text-xs leading-relaxed text-muted-foreground">{item.description}</p>
-                        </div>
-                        {quantity === 0 ? (
-                          <button type="button" onClick={() => changeOrderQuantity(item.id, 1)} className="self-center border border-white/30 px-3 py-2 font-mono text-[10px] tracking-[0.16em] text-white transition-colors hover:border-primary hover:text-primary">ADD</button>
-                        ) : (
-                          <div className="flex h-9 self-center border border-white/30 font-mono text-xs">
-                            <button type="button" aria-label={`Remove ${item.name}`} onClick={() => changeOrderQuantity(item.id, -1)} className="w-9 text-muted-foreground hover:text-primary">−</button>
-                            <span className="grid w-8 place-items-center text-white">{quantity}</span>
-                            <button type="button" aria-label={`Add ${item.name}`} onClick={() => changeOrderQuantity(item.id, 1)} className="w-9 text-muted-foreground hover:text-primary">+</button>
-                          </div>
-                        )}
+                <div className="mt-8 space-y-8">
+                  {orderCategories.map((category) => (
+                    <section key={category}>
+                      <div className="mb-3 flex items-center gap-3">
+                        <span className="font-mono text-[10px] tracking-[0.22em] text-primary">{category}</span>
+                        <span className="h-px flex-1 bg-white/10" />
                       </div>
-                    );
-                  })}
+                      <div className="divide-y divide-white/10 border-y border-white/10">
+                        {orderMenu.filter((item) => item.category === category).map((item) => {
+                          const quantity = order[item.id] ?? 0;
+                          return (
+                            <div key={item.id} className="flex gap-4 py-5">
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-baseline justify-between gap-3">
+                                  <h3 className="font-serif text-xl font-bold">{item.name}</h3>
+                                  <span className="font-mono text-xs text-primary">${item.price.toFixed(2)}</span>
+                                </div>
+                                <p className="mt-2 max-w-md text-xs leading-relaxed text-muted-foreground">{item.description}</p>
+                              </div>
+                              {quantity === 0 ? (
+                                <button type="button" onClick={() => changeOrderQuantity(item.id, 1)} className="self-center border border-white/30 px-3 py-2 font-mono text-[10px] tracking-[0.16em] text-white transition-colors hover:border-primary hover:text-primary">ADD</button>
+                              ) : (
+                                <div className="flex h-9 self-center border border-white/30 font-mono text-xs">
+                                  <button type="button" aria-label={`Remove ${item.name}`} onClick={() => changeOrderQuantity(item.id, -1)} className="w-9 text-muted-foreground hover:text-primary">−</button>
+                                  <span className="grid w-8 place-items-center text-white">{quantity}</span>
+                                  <button type="button" aria-label={`Add ${item.name}`} onClick={() => changeOrderQuantity(item.id, 1)} className="w-9 text-muted-foreground hover:text-primary">+</button>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  ))}
                 </div>
 
                 <div className="mt-7 flex items-center justify-between border-b border-white/20 pb-5">
