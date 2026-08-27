@@ -1,15 +1,33 @@
 import { useEffect } from 'react';
+import { useState } from 'react';
 import { FadeIn } from '@/components/fade-in';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
 // Using @assets alias to import attached assets directly
-import LOGO_URL from '@assets/binchoyaki/logo.png';
+import LOGO_URL from '@assets/binchoyaki/logo-transparent.png';
 import HERO_URL from '@assets/binchoyaki/hero.jpg';
 import GRILL_URL from '@assets/binchoyaki/grill.jpg';
 import DINING_URL from '@assets/binchoyaki/dining.jpg';
 
+type Panel = 'reserve' | 'order' | null;
+type ReservationStep = 'details' | 'confirmed';
+type OrderStep = 'menu' | 'details' | 'confirmed';
+
+const orderMenu = [
+  { id: 'yakitori', name: 'Yakitori assortment', description: 'Chef’s selection of binchotan grilled skewers.', price: 24 },
+  { id: 'tori-karapon', name: 'Tori Karapon', description: 'Japanese fried chicken, house ponzu, grain mustard.', price: 21 },
+  { id: 'gindara', name: 'Gindara Misoyaki', description: 'Sake miso black cod with mushrooms and leeks.', price: 28 },
+  { id: 'curry-udon', name: 'Curry Ramen or Udon', description: 'Shrimp tempura, scallions, and beef curry broth.', price: 24 },
+  { id: 'matcha-cheesecake', name: 'Basque Matcha Cheesecake', description: 'Matcha, mascarpone, Japanese sugar, jidori eggs.', price: 10 },
+];
+
 export default function Home() {
   const { scrollYProgress } = useScroll();
+  const [panel, setPanel] = useState<Panel>(null);
+  const [reservationStep, setReservationStep] = useState<ReservationStep>('details');
+  const [orderStep, setOrderStep] = useState<OrderStep>('menu');
+  const [reservation, setReservation] = useState({ date: 'Friday, September 12', time: '7:00 PM', party: '2 guests' });
+  const [order, setOrder] = useState<Record<string, number>>({});
   
   // Parallax effects
   const heroY = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
@@ -20,6 +38,47 @@ export default function Home() {
     // Force dark mode class on html just in case
     document.documentElement.classList.add('dark');
   }, []);
+
+  useEffect(() => {
+    if (!panel) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPanel(null);
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [panel]);
+
+  function openReserve() {
+    setReservationStep('details');
+    setPanel('reserve');
+  }
+
+  function openOrder() {
+    setOrderStep('menu');
+    setPanel('order');
+  }
+
+  function closePanel() {
+    setPanel(null);
+  }
+
+  function changeOrderQuantity(id: string, change: number) {
+    setOrder((current) => {
+      const nextQuantity = Math.max(0, (current[id] ?? 0) + change);
+      const next = { ...current };
+      if (nextQuantity === 0) delete next[id];
+      else next[id] = nextQuantity;
+      return next;
+    });
+  }
+
+  const orderItems = orderMenu.filter((item) => order[item.id]);
+  const orderCount = orderItems.reduce((total, item) => total + (order[item.id] ?? 0), 0);
+  const orderTotal = orderItems.reduce((total, item) => total + item.price * (order[item.id] ?? 0), 0);
 
   return (
     <div className="relative min-h-screen bg-background text-foreground selection:bg-primary/30">
@@ -32,8 +91,8 @@ export default function Home() {
         </div>
         <div className="flex items-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs uppercase tracking-widest">
           <a href="https://binchoyaki.com/menu" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">Menu</a>
-          <a href="https://toasttab.com/binchoyaki-2226-10th-st/v3" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">Takeout</a>
-          <a href="https://resy.com/cities/sac/binchoyaki" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">Reserve</a>
+          <button type="button" onClick={openOrder} className="hover:text-primary transition-colors">Takeout</button>
+          <button type="button" onClick={openReserve} className="hover:text-primary transition-colors">Reserve</button>
         </div>
       </nav>
 
@@ -72,26 +131,24 @@ export default function Home() {
           </FadeIn>
 
           <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-4 w-full sm:w-auto">
-            <a 
-              href="https://resy.com/cities/sac/binchoyaki" 
-              target="_blank" 
-              rel="noreferrer"
+            <button
+              type="button"
+              onClick={openReserve}
               className="group relative inline-flex justify-center items-center gap-4 px-8 py-4 bg-primary text-primary-foreground font-mono text-sm uppercase tracking-widest overflow-hidden text-center"
             >
               <span className="relative z-10 flex items-center gap-2">
                 Reserve a Table <span aria-hidden="true">↗</span>
               </span>
               <div className="absolute inset-0 bg-white/20 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-300 ease-out z-0" />
-            </a>
+            </button>
             
-            <a 
-              href="https://toasttab.com/binchoyaki-2226-10th-st/v3" 
-              target="_blank" 
-              rel="noreferrer"
+            <button
+              type="button"
+              onClick={openOrder}
               className="group relative inline-flex justify-center items-center gap-4 px-8 py-4 border border-white/35 bg-background/70 backdrop-blur-sm text-foreground font-mono text-sm uppercase tracking-widest hover:border-primary transition-colors text-center"
             >
               Order Takeout
-            </a>
+            </button>
           </div>
         </div>
       </section>
@@ -108,7 +165,7 @@ export default function Home() {
             </FadeIn>
             <FadeIn delay={0.2}>
               <p className="text-base sm:text-lg text-foreground/80 leading-relaxed">
-                At Binchoyaki, we specialize in sumiyaki—the art of Japanese charcoal grilling. We exclusively use binchotan, a white charcoal imported from Japan that burns at extraordinary temperatures, locking in juices and imparting a distinct, refined smokiness you can't get anywhere else.
+                At Binchoyaki, we specialize in sumiyaki: the art of Japanese charcoal grilling. We exclusively use binchotan, a white charcoal imported from Japan that burns at extraordinary temperatures, locking in juices and imparting a distinct, refined smokiness you can't get anywhere else.
               </p>
             </FadeIn>
             <FadeIn delay={0.3}>
@@ -202,13 +259,13 @@ export default function Home() {
               <div className="text-base sm:text-lg text-foreground/80 flex flex-col gap-6">
                 <div>
                   <div className="text-white font-medium mb-1">Tuesday</div>
-                  <div className="text-muted-foreground text-sm">Lunch: 11:00 AM – 2:00 PM</div>
-                  <div className="text-muted-foreground text-sm">Dinner: 4:00 PM – 9:00 PM</div>
+                  <div className="text-muted-foreground text-sm">Lunch: 11:00 AM - 2:00 PM</div>
+                  <div className="text-muted-foreground text-sm">Dinner: 4:00 PM - 9:00 PM</div>
                 </div>
                 <div>
-                  <div className="text-white font-medium mb-1">Wed – Sat</div>
-                  <div className="text-muted-foreground text-sm">Lunch: 11:00 AM – 2:00 PM</div>
-                  <div className="text-muted-foreground text-sm">Dinner: 4:00 PM – 10:00 PM</div>
+                  <div className="text-white font-medium mb-1">Wed - Sat</div>
+                  <div className="text-muted-foreground text-sm">Lunch: 11:00 AM - 2:00 PM</div>
+                  <div className="text-muted-foreground text-sm">Dinner: 4:00 PM - 10:00 PM</div>
                 </div>
               </div>
               <p className="text-xs sm:text-sm font-mono text-primary italic mt-2">
@@ -254,8 +311,8 @@ export default function Home() {
           
           <div className="flex flex-wrap justify-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs uppercase tracking-widest mb-8">
             <a href="https://binchoyaki.com/menu" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors text-muted-foreground">Menu</a>
-            <a href="https://toasttab.com/binchoyaki-2226-10th-st/v3" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors text-muted-foreground">Takeout</a>
-            <a href="https://resy.com/cities/sac/binchoyaki" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors text-muted-foreground">Reservations</a>
+            <button type="button" onClick={openOrder} className="hover:text-primary transition-colors text-muted-foreground">Takeout</button>
+            <button type="button" onClick={openReserve} className="hover:text-primary transition-colors text-muted-foreground">Reservations</button>
             <a href="https://instagram.com/binchoyaki" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors text-muted-foreground">Instagram</a>
           </div>
 
@@ -264,6 +321,176 @@ export default function Home() {
           </p>
         </FadeIn>
       </footer>
+
+      {panel && (
+        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/75 p-3 backdrop-blur-sm sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby={`${panel}-title`}>
+          <button type="button" aria-label="Close" onClick={closePanel} className="absolute inset-0 cursor-default" />
+          <motion.div
+            initial={{ opacity: 0, y: 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
+            className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto border border-white/15 bg-[#1a1816] p-6 text-foreground shadow-2xl sm:p-10"
+          >
+            <button type="button" aria-label="Close dialog" onClick={closePanel} className="absolute right-5 top-4 font-mono text-2xl leading-none text-muted-foreground hover:text-white">
+              ×
+            </button>
+
+            {panel === 'reserve' && reservationStep === 'details' && (
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  setReservationStep('confirmed');
+                }}
+                className="pr-8"
+              >
+                <p className="font-mono text-[10px] tracking-[0.28em] text-primary">RESERVATIONS / BINCHOYAKI</p>
+                <h2 id="reserve-title" className="mt-4 font-serif text-4xl font-bold uppercase leading-none sm:text-6xl">Reserve your seat.</h2>
+                <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">Choose your preferred time, then leave your details. This is an in-house reservation flow demo and does not place a live booking.</p>
+
+                <div className="mt-9 grid gap-5 sm:grid-cols-3">
+                  <label className="block">
+                    <span className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground">DATE</span>
+                    <select value={reservation.date} onChange={(event) => setReservation({ ...reservation, date: event.target.value })} className="mt-2 w-full border-b border-white/20 bg-transparent py-3 text-sm text-white outline-none focus:border-primary">
+                      <option>Friday, September 12</option>
+                      <option>Saturday, September 13</option>
+                      <option>Tuesday, September 16</option>
+                    </select>
+                  </label>
+                  <label className="block">
+                    <span className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground">TIME</span>
+                    <select value={reservation.time} onChange={(event) => setReservation({ ...reservation, time: event.target.value })} className="mt-2 w-full border-b border-white/20 bg-transparent py-3 text-sm text-white outline-none focus:border-primary">
+                      <option>5:30 PM</option>
+                      <option>6:15 PM</option>
+                      <option>7:00 PM</option>
+                      <option>7:45 PM</option>
+                      <option>8:30 PM</option>
+                    </select>
+                  </label>
+                  <label className="block">
+                    <span className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground">PARTY</span>
+                    <select value={reservation.party} onChange={(event) => setReservation({ ...reservation, party: event.target.value })} className="mt-2 w-full border-b border-white/20 bg-transparent py-3 text-sm text-white outline-none focus:border-primary">
+                      <option>2 guests</option>
+                      <option>3 guests</option>
+                      <option>4 guests</option>
+                      <option>5 guests</option>
+                      <option>6 guests</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div className="mt-8 grid gap-5 sm:grid-cols-2">
+                  <label className="block">
+                    <span className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground">YOUR NAME</span>
+                    <input required name="name" autoComplete="name" placeholder="Name" className="mt-2 w-full border-b border-white/20 bg-transparent py-3 text-sm text-white outline-none placeholder:text-muted-foreground focus:border-primary" />
+                  </label>
+                  <label className="block">
+                    <span className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground">MOBILE</span>
+                    <input required name="phone" autoComplete="tel" inputMode="tel" placeholder="(916) 000-0000" className="mt-2 w-full border-b border-white/20 bg-transparent py-3 text-sm text-white outline-none placeholder:text-muted-foreground focus:border-primary" />
+                  </label>
+                </div>
+
+                <button type="submit" className="mt-10 w-full bg-primary px-6 py-4 font-mono text-xs tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-background">REQUEST RESERVATION</button>
+              </form>
+            )}
+
+            {panel === 'reserve' && reservationStep === 'confirmed' && (
+              <div className="py-10 text-center sm:py-16">
+                <p className="font-mono text-[10px] tracking-[0.28em] text-primary">REQUEST RECEIVED</p>
+                <h2 id="reserve-title" className="mt-5 font-serif text-4xl font-bold uppercase leading-none sm:text-6xl">You are on the list.</h2>
+                <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">Your request for {reservation.party} on {reservation.date} at {reservation.time} is ready for confirmation. A live version would send this to the host team.</p>
+                <button type="button" onClick={closePanel} className="mt-10 border border-white/30 px-7 py-4 font-mono text-xs tracking-[0.2em] text-white transition-colors hover:border-primary hover:text-primary">BACK TO BINCHOYAKI</button>
+              </div>
+            )}
+
+            {panel === 'order' && orderStep === 'menu' && (
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.28em] text-primary">TAKEOUT / BINCHOYAKI</p>
+                <h2 id="order-title" className="mt-4 font-serif text-4xl font-bold uppercase leading-none sm:text-6xl">Order from the fire.</h2>
+                <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">A compact in-house ordering flow, built for pickup. Items and pricing are representative for this demo.</p>
+
+                <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
+                  {orderMenu.map((item) => {
+                    const quantity = order[item.id] ?? 0;
+                    return (
+                      <div key={item.id} className="flex gap-4 py-5">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-baseline justify-between gap-3">
+                            <h3 className="font-serif text-xl font-bold">{item.name}</h3>
+                            <span className="font-mono text-xs text-primary">${item.price}</span>
+                          </div>
+                          <p className="mt-2 max-w-md text-xs leading-relaxed text-muted-foreground">{item.description}</p>
+                        </div>
+                        {quantity === 0 ? (
+                          <button type="button" onClick={() => changeOrderQuantity(item.id, 1)} className="self-center border border-white/30 px-3 py-2 font-mono text-[10px] tracking-[0.16em] text-white transition-colors hover:border-primary hover:text-primary">ADD</button>
+                        ) : (
+                          <div className="flex h-9 self-center border border-white/30 font-mono text-xs">
+                            <button type="button" aria-label={`Remove ${item.name}`} onClick={() => changeOrderQuantity(item.id, -1)} className="w-9 text-muted-foreground hover:text-primary">−</button>
+                            <span className="grid w-8 place-items-center text-white">{quantity}</span>
+                            <button type="button" aria-label={`Add ${item.name}`} onClick={() => changeOrderQuantity(item.id, 1)} className="w-9 text-muted-foreground hover:text-primary">+</button>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-7 flex items-center justify-between border-b border-white/20 pb-5">
+                  <span className="font-mono text-xs tracking-[0.16em] text-muted-foreground">{orderCount} ITEM{orderCount === 1 ? '' : 'S'}</span>
+                  <strong className="font-serif text-2xl">${orderTotal.toFixed(2)}</strong>
+                </div>
+                <button type="button" disabled={!orderCount} onClick={() => setOrderStep('details')} className="mt-6 w-full bg-primary px-6 py-4 font-mono text-xs tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-background disabled:cursor-not-allowed disabled:opacity-30">CONTINUE TO PICKUP</button>
+              </div>
+            )}
+
+            {panel === 'order' && orderStep === 'details' && (
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  setOrderStep('confirmed');
+                }}
+                className="pr-8"
+              >
+                <p className="font-mono text-[10px] tracking-[0.28em] text-primary">PICKUP DETAILS</p>
+                <h2 id="order-title" className="mt-4 font-serif text-4xl font-bold uppercase leading-none sm:text-6xl">Almost there.</h2>
+                <div className="mt-9 grid gap-5 sm:grid-cols-2">
+                  <label className="block">
+                    <span className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground">YOUR NAME</span>
+                    <input required name="name" autoComplete="name" placeholder="Name" className="mt-2 w-full border-b border-white/20 bg-transparent py-3 text-sm text-white outline-none placeholder:text-muted-foreground focus:border-primary" />
+                  </label>
+                  <label className="block">
+                    <span className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground">MOBILE</span>
+                    <input required name="phone" autoComplete="tel" inputMode="tel" placeholder="(916) 000-0000" className="mt-2 w-full border-b border-white/20 bg-transparent py-3 text-sm text-white outline-none placeholder:text-muted-foreground focus:border-primary" />
+                  </label>
+                  <label className="block sm:col-span-2">
+                    <span className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground">PICKUP TIME</span>
+                    <select className="mt-2 w-full border-b border-white/20 bg-transparent py-3 text-sm text-white outline-none focus:border-primary">
+                      <option>Ready in 45 - 60 minutes</option>
+                      <option>Pick up at 6:15 PM</option>
+                      <option>Pick up at 6:45 PM</option>
+                      <option>Pick up at 7:15 PM</option>
+                    </select>
+                  </label>
+                </div>
+                <div className="mt-9 flex items-center justify-between border-y border-white/10 py-5">
+                  <span className="font-mono text-xs tracking-[0.16em] text-muted-foreground">{orderCount} ITEMS</span>
+                  <strong className="font-serif text-2xl">${orderTotal.toFixed(2)}</strong>
+                </div>
+                <button type="submit" className="mt-8 w-full bg-primary px-6 py-4 font-mono text-xs tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-background">PLACE DEMO ORDER</button>
+                <button type="button" onClick={() => setOrderStep('menu')} className="mt-4 w-full py-3 font-mono text-[10px] tracking-[0.18em] text-muted-foreground hover:text-white">BACK TO MENU</button>
+              </form>
+            )}
+
+            {panel === 'order' && orderStep === 'confirmed' && (
+              <div className="py-10 text-center sm:py-16">
+                <p className="font-mono text-[10px] tracking-[0.28em] text-primary">ORDER RECEIVED</p>
+                <h2 id="order-title" className="mt-5 font-serif text-4xl font-bold uppercase leading-none sm:text-6xl">Fire it up.</h2>
+                <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">Your demo order of {orderCount} item{orderCount === 1 ? '' : 's'} totaling ${orderTotal.toFixed(2)} is queued for pickup. A live version would now take payment and send the ticket to the kitchen.</p>
+                <button type="button" onClick={closePanel} className="mt-10 border border-white/30 px-7 py-4 font-mono text-xs tracking-[0.2em] text-white transition-colors hover:border-primary hover:text-primary">BACK TO BINCHOYAKI</button>
+              </div>
+            )}
+          </motion.div>
+        </div>
+      )}
     </div>
   );
 }
