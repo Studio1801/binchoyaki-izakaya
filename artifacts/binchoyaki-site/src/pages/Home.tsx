@@ -9,7 +9,9 @@ import HERO_URL from '@assets/image_1787930771585.png';
 import RAMEN_DETAIL_URL from '@assets/image_1787930787233.png';
 import POURING_URL from '@assets/image_1787930752664.png';
 import SANDWICH_URL from '@assets/image_1787930818852.png';
+import GRILL_URL from '@assets/binchoyaki/grill.jpg';
 import DINING_URL from '@assets/binchoyaki/dining.jpg';
+import CRAIG_URL from '@assets/binchoyaki/craig.jpg';
 
 type Panel = 'reserve' | 'order' | null;
 type ReservationStep = 'details' | 'confirmed';
@@ -174,20 +176,44 @@ export default function Home() {
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
           <div className="lg:col-span-5 flex flex-col justify-center gap-8">
             <FadeIn>
-              <h2 className="text-3xl md:text-5xl font-serif font-bold tracking-tight leading-none uppercase">
-                Imported Charcoal. <br />
-                <span className="text-muted-foreground italic normal-case font-normal text-2xl md:text-4xl">Uncompromising heat.</span>
+              <div className="flex items-center gap-3 text-primary">
+                <span className="h-px w-10 bg-primary" />
+                <span className="font-mono text-[10px] tracking-[0.28em]">THE STORY / SACRAMENTO</span>
+              </div>
+              <h2 className="mt-8 text-4xl font-semibold uppercase leading-[0.9] tracking-[-0.05em] sm:text-5xl md:text-7xl">
+                A restaurant <br />
+                <span className="text-primary italic">with roots.</span>
               </h2>
             </FadeIn>
             <FadeIn delay={0.2}>
               <p className="text-base sm:text-lg text-foreground/80 leading-relaxed">
-                At Binchoyaki, we specialize in sumiyaki: the art of Japanese charcoal grilling. We exclusively use binchotan, a white charcoal imported from Japan that burns at extraordinary temperatures, locking in juices and imparting a distinct, refined smokiness you can't get anywhere else.
+                Craig Takehara came home to Sacramento after training in fine-dining French and Japanese kitchens in Southern California. At culinary school in Pasadena, he met Tokiko Sawada, and the idea of building a restaurant together stayed with them.
+              </p>
+              <p className="mt-5 text-base sm:text-lg text-foreground/80 leading-relaxed">
+                They moved back in 2009, choosing a quieter life and a place close to family. After two years of planning, they opened Binchoyaki on 10th Street, near the remnants of Sacramento’s postwar Japantown.
+              </p>
+              <p className="mt-5 text-base sm:text-lg text-foreground/80 leading-relaxed">
+                Their answer to the usual Japanese restaurant template was an izakaya built around small cooked plates, fine-dining technique, and the glow of a 1,000-degree binchotan grill.
               </p>
             </FadeIn>
             <FadeIn delay={0.3}>
-              <div className="pt-4 flex flex-col gap-2 font-mono text-xs sm:text-sm text-muted-foreground uppercase tracking-wider">
-                <span>Founders</span>
-                <span className="text-foreground">Tokiko Sawada & Chef Craig Takehara</span>
+              <div className="grid grid-cols-3 gap-3 border-y border-white/10 py-5 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground sm:text-[10px]">
+                <div>
+                  <span className="block text-primary">2009</span>
+                  <span className="mt-2 block leading-relaxed">Back to Sacramento</span>
+                </div>
+                <div>
+                  <span className="block text-primary">2 YEARS</span>
+                  <span className="mt-2 block leading-relaxed">Building the dream</span>
+                </div>
+                <div>
+                  <span className="block text-primary">1,000°</span>
+                  <span className="mt-2 block leading-relaxed">Binchotan heat</span>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                <span>Tokiko Sawada + Chef Craig Takehara</span>
+                <a href="https://www.sacbee.com/food-drink/restaurants/carla-meyer/article89678597.html" target="_blank" rel="noreferrer" className="text-primary transition-colors hover:text-white">Read the Sacramento Bee story ↗</a>
               </div>
             </FadeIn>
           </div>
@@ -204,39 +230,120 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Founders Section */}
+      <section className="relative overflow-hidden border-y border-border/50 bg-card px-6 py-24 md:px-12 md:py-36 lg:px-24">
+        <div className="pointer-events-none absolute left-1/2 top-0 h-full w-px bg-white/5" />
+        <div className="relative mx-auto max-w-6xl">
+          <FadeIn>
+            <div className="flex items-center gap-3 text-primary">
+              <span className="h-px w-10 bg-primary" />
+              <span className="font-mono text-[10px] tracking-[0.28em]">THE PEOPLE / BEHIND THE FIRE</span>
+            </div>
+            <div className="mt-8 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+              <h2 className="max-w-2xl font-serif text-5xl font-semibold uppercase leading-[0.86] tracking-[-0.06em] sm:text-7xl md:text-8xl">
+                Two chefs. <br />
+                <span className="text-primary italic">One table.</span>
+              </h2>
+              <p className="max-w-xs text-sm leading-relaxed text-muted-foreground md:pb-2">
+                The room, the grill, and the welcome all begin with Tokiko and Craig.
+              </p>
+            </div>
+          </FadeIn>
+
+          <div className="mt-14 grid gap-5 md:mt-20 md:grid-cols-2 md:gap-8">
+            <FadeIn delay={0.1} className="group">
+              <div className="relative aspect-[1.18/1] overflow-hidden bg-background">
+                <img
+                  src={DINING_URL}
+                  alt="Tokiko Sawada in the Binchoyaki dining room"
+                  className="h-full w-full object-cover grayscale contrast-125 brightness-90 transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent px-5 pb-5 pt-24">
+                  <span className="font-mono text-[10px] tracking-[0.2em] text-white/75">TOKIKO / FRONT OF HOUSE</span>
+                </div>
+              </div>
+              <div className="mt-5 border-t border-white/15 pt-4">
+                <h3 className="font-serif text-3xl text-white">Tokiko Sawada</h3>
+                <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-primary">General Manager / Co-owner</p>
+                <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground">
+                  Born in Japan and raised in Southern California, Tokiko brings pastry training and years of guest-facing experience to the room. Her care shapes the pace, welcome, and details of the Binchoyaki experience.
+                </p>
+              </div>
+            </FadeIn>
+
+            <FadeIn delay={0.2} className="group md:mt-16">
+              <div className="relative aspect-[1.18/1] overflow-hidden bg-background">
+                <img
+                  src={CRAIG_URL}
+                  alt="Craig Takehara smiling in the Binchoyaki dining room"
+                  className="h-full w-full object-cover grayscale contrast-125 brightness-90 transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent px-5 pb-5 pt-24">
+                  <span className="font-mono text-[10px] tracking-[0.2em] text-white/75">CRAIG / AT THE GRILL</span>
+                </div>
+              </div>
+              <div className="mt-5 border-t border-white/15 pt-4">
+                <h3 className="font-serif text-3xl text-white">Craig Takehara</h3>
+                <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-primary">Chef / Owner</p>
+                <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground">
+                  A Sacramento native, Craig trained across French and Japanese kitchens before bringing his craft home. He treats the binchotan grill as both science and theater, building a menu with precision and personality.
+                </p>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
+      {/* Ritual Section */}
+      <section className="relative min-h-[68vh] overflow-hidden border-y border-border/50">
+        <div className="absolute inset-0">
+          <img
+            src={POURING_URL}
+            alt="Tea being poured over a ramen bowl"
+            className="h-full w-full object-cover object-center brightness-[0.65] contrast-125"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/60 to-background/15" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-background/20" />
+        </div>
+        <div className="relative z-10 mx-auto flex min-h-[68vh] max-w-6xl items-end px-6 py-24 md:px-12 md:py-32 lg:px-24">
+          <div className="grid w-full items-end gap-12 lg:grid-cols-[1fr_0.7fr] lg:gap-24">
+            <FadeIn>
+              <div className="flex items-center gap-3 text-primary">
+                <span className="h-px w-10 bg-primary" />
+                <span className="font-mono text-[10px] tracking-[0.28em]">THE RITUAL / FROM THE KITCHEN</span>
+              </div>
+              <h2 className="mt-8 max-w-3xl font-serif text-6xl font-semibold uppercase leading-[0.86] tracking-[-0.06em] text-white sm:text-8xl md:text-[8.5rem]">
+                Pour. <br />
+                <span className="text-primary italic">Plate. Pass.</span>
+              </h2>
+            </FadeIn>
+            <FadeIn delay={0.15} className="max-w-sm border-l border-primary/60 pl-6 lg:mb-2">
+              <p className="font-serif text-2xl leading-tight text-white sm:text-3xl">
+                Every bowl starts with attention.
+              </p>
+              <p className="mt-5 text-sm leading-relaxed text-white/65">
+                From the first pour to the last bite, our kitchen keeps the room moving with quiet intention.
+              </p>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
       {/* Vibe Section */}
       <section className="py-24 md:py-40 px-6 md:px-12 lg:px-24 bg-card relative overflow-hidden">
         <div className="absolute -left-1/4 -top-1/4 w-[150%] h-[150%] pointer-events-none opacity-20 filter blur-[100px] rounded-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 to-transparent" />
         
         <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
-          <div className="lg:col-span-7 order-2 lg:order-1 relative h-[62vh] md:h-[80vh] w-full mt-8 lg:mt-0 grid grid-cols-1 gap-3 overflow-hidden sm:grid-cols-[1.25fr_0.75fr]">
-            <motion.div style={{ y: imageY2, scale: 1.06 }} className="relative min-h-0 overflow-hidden">
+          <div className="lg:col-span-7 order-2 lg:order-1 relative h-[50vh] md:h-[80vh] w-full mt-8 lg:mt-0 overflow-hidden">
+            <motion.div style={{ y: imageY2, scale: 1.1 }} className="absolute inset-0 w-full h-full">
               <img 
-                src={POURING_URL} 
-                alt="Tea being poured over a ramen bowl" 
-                className="h-full w-full object-cover filter grayscale-[15%] contrast-125 brightness-90"
+                src={GRILL_URL} 
+                alt="Steaming mushroom miso soup" 
+                className="h-full w-full object-cover filter grayscale contrast-125 brightness-90"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-5 pb-5 pt-16">
-                <span className="font-mono text-[10px] tracking-[0.2em] text-white/75">THE RITUAL / POUR, PLATE, PASS</span>
-              </div>
             </motion.div>
-            <div className="grid min-h-0 grid-rows-2 gap-3">
-              <div className="relative min-h-0 overflow-hidden">
-                <img 
-                  src={DINING_URL} 
-                  alt="Chef Tokiko Sawada in the dining room" 
-                  className="h-full w-full object-cover filter grayscale contrast-125 brightness-90"
-                />
-                <span className="absolute bottom-4 left-4 font-mono text-[10px] tracking-[0.2em] text-white/75">THE ROOM</span>
-              </div>
-              <div className="relative min-h-0 overflow-hidden">
-                <img 
-                  src={SANDWICH_URL} 
-                  alt="Binchoyaki sandwich with fries and a drink" 
-                  className="h-full w-full object-cover filter grayscale-[20%] contrast-125 brightness-90"
-                />
-                <span className="absolute bottom-4 left-4 font-mono text-[10px] tracking-[0.2em] text-white/75">OFF THE GRILL</span>
-              </div>
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-5 pt-24">
+              <span className="font-mono text-[10px] tracking-[0.2em] text-white/75">THE ROOM / GOOD COMPANY</span>
             </div>
           </div>
 
@@ -264,6 +371,41 @@ export default function Home() {
               </a>
             </FadeIn>
           </div>
+        </div>
+      </section>
+
+      {/* Table Section */}
+      <section className="relative overflow-hidden px-6 py-24 md:px-12 md:py-36 lg:px-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
+          <FadeIn>
+            <div className="flex items-center gap-3 text-primary">
+              <span className="font-mono text-[10px] tracking-[0.28em]">LUNCH / DINNER / TAKEOUT</span>
+              <span className="h-px w-10 bg-primary" />
+            </div>
+            <h2 className="mt-8 font-serif text-5xl font-semibold uppercase leading-[0.86] tracking-[-0.06em] sm:text-7xl md:text-8xl">
+              Good food. <br />
+              <span className="text-primary italic">No rush.</span>
+            </h2>
+            <p className="mt-8 max-w-sm text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Come by for a quick bowl, stay for another round. The menu moves from charcoal to comfort food without losing its point of view.
+            </p>
+            <button type="button" onClick={openOrder} className="mt-8 inline-flex items-center gap-3 border-b border-primary/60 pb-2 font-mono text-[10px] tracking-[0.2em] text-primary transition-colors hover:border-primary hover:text-white">
+              BROWSE TAKEOUT <span aria-hidden="true">↗</span>
+            </button>
+          </FadeIn>
+          <FadeIn delay={0.15} className="relative">
+            <div className="relative aspect-[1.55/1] overflow-hidden">
+              <img
+                src={SANDWICH_URL}
+                alt="Binchoyaki sandwich with fries and a drink"
+                className="h-full w-full object-cover brightness-90 contrast-125 transition-transform duration-700 hover:scale-105"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-5 pt-24">
+                <span className="font-mono text-[10px] tracking-[0.2em] text-white/75">OFF THE GRILL / FOR THE TABLE</span>
+              </div>
+            </div>
+            <div className="pointer-events-none absolute -bottom-5 -right-5 h-24 w-24 border-b border-r border-primary/60" />
+          </FadeIn>
         </div>
       </section>
 
@@ -479,15 +621,17 @@ export default function Home() {
                                 </div>
                                 <p className="mt-2 max-w-md text-xs leading-relaxed text-muted-foreground">{item.description}</p>
                               </div>
-                              {quantity === 0 ? (
-                                <button type="button" onClick={() => changeOrderQuantity(item.id, 1)} className="self-center border border-white/30 px-3 py-2 font-mono text-[10px] tracking-[0.16em] text-white transition-colors hover:border-primary hover:text-primary">ADD</button>
-                              ) : (
-                                <div className="flex h-9 self-center border border-white/30 font-mono text-xs">
-                                  <button type="button" aria-label={`Remove ${item.name}`} onClick={() => changeOrderQuantity(item.id, -1)} className="w-9 text-muted-foreground hover:text-primary">−</button>
-                                  <span className="grid w-8 place-items-center text-white">{quantity}</span>
-                                  <button type="button" aria-label={`Add ${item.name}`} onClick={() => changeOrderQuantity(item.id, 1)} className="w-9 text-muted-foreground hover:text-primary">+</button>
-                                </div>
-                              )}
+                              <div className="flex w-[76px] shrink-0 self-center justify-end">
+                                {quantity === 0 ? (
+                                  <button type="button" onClick={() => changeOrderQuantity(item.id, 1)} className="h-9 w-[76px] border border-white/30 px-3 font-mono text-[10px] tracking-[0.16em] text-white transition-colors hover:border-primary hover:text-primary">ADD</button>
+                                ) : (
+                                  <div className="flex h-9 w-[76px] border border-white/30 font-mono text-xs">
+                                    <button type="button" aria-label={`Remove ${item.name}`} onClick={() => changeOrderQuantity(item.id, -1)} className="w-[25px] text-muted-foreground hover:text-primary">−</button>
+                                    <span className="grid flex-1 place-items-center text-white">{quantity}</span>
+                                    <button type="button" aria-label={`Add ${item.name}`} onClick={() => changeOrderQuantity(item.id, 1)} className="w-[25px] text-muted-foreground hover:text-primary">+</button>
+                                  </div>
+                                )}
+                              </div>
                             </div>
                           );
                         })}
