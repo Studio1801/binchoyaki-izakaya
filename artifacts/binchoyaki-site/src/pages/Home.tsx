@@ -5,8 +5,10 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 
 // Using @assets alias to import attached assets directly
 import LOGO_URL from '@assets/binchoyaki/logo-transparent.png';
-import HERO_URL from '@assets/binchoyaki/hero.jpg';
-import GRILL_URL from '@assets/binchoyaki/grill.jpg';
+import HERO_URL from '@assets/image_1787930771585.png';
+import RAMEN_DETAIL_URL from '@assets/image_1787930787233.png';
+import POURING_URL from '@assets/image_1787930752664.png';
+import SANDWICH_URL from '@assets/image_1787930818852.png';
 import DINING_URL from '@assets/binchoyaki/dining.jpg';
 
 type Panel = 'reserve' | 'order' | null;
@@ -121,7 +123,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent z-10" />
           <img 
             src={HERO_URL} 
-            alt="Spicy Tuna Crispy Rice" 
+            alt="Bowl of ramen with green onions and bean sprouts" 
             className="w-full h-full object-cover opacity-60 object-center"
           />
         </motion.div>
@@ -193,8 +195,8 @@ export default function Home() {
           <div className="lg:col-span-7 relative h-[50vh] md:h-[80vh] w-full overflow-hidden">
             <motion.div style={{ y: imageY1, scale: 1.1 }} className="absolute inset-0 w-full h-full">
               <img 
-                src={GRILL_URL} 
-                alt="Steaming mushroom soup" 
+                src={RAMEN_DETAIL_URL} 
+                alt="Close-up of a ramen bowl on a dark wood table" 
                 className="w-full h-full object-cover filter grayscale-[30%] contrast-125"
               />
             </motion.div>
@@ -207,14 +209,35 @@ export default function Home() {
         <div className="absolute -left-1/4 -top-1/4 w-[150%] h-[150%] pointer-events-none opacity-20 filter blur-[100px] rounded-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 to-transparent" />
         
         <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
-          <div className="lg:col-span-7 order-2 lg:order-1 relative h-[50vh] md:h-[80vh] w-full mt-8 lg:mt-0 overflow-hidden">
-            <motion.div style={{ y: imageY2, scale: 1.1 }} className="absolute inset-0 w-full h-full">
+          <div className="lg:col-span-7 order-2 lg:order-1 relative h-[62vh] md:h-[80vh] w-full mt-8 lg:mt-0 grid grid-cols-1 gap-3 overflow-hidden sm:grid-cols-[1.25fr_0.75fr]">
+            <motion.div style={{ y: imageY2, scale: 1.06 }} className="relative min-h-0 overflow-hidden">
               <img 
-                src={DINING_URL} 
-                alt="Chef Tokiko Sawada laughing" 
-                className="w-full h-full object-cover filter grayscale contrast-125 brightness-90"
+                src={POURING_URL} 
+                alt="Tea being poured over a ramen bowl" 
+                className="h-full w-full object-cover filter grayscale-[15%] contrast-125 brightness-90"
               />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-5 pb-5 pt-16">
+                <span className="font-mono text-[10px] tracking-[0.2em] text-white/75">THE RITUAL / POUR, PLATE, PASS</span>
+              </div>
             </motion.div>
+            <div className="grid min-h-0 grid-rows-2 gap-3">
+              <div className="relative min-h-0 overflow-hidden">
+                <img 
+                  src={DINING_URL} 
+                  alt="Chef Tokiko Sawada in the dining room" 
+                  className="h-full w-full object-cover filter grayscale contrast-125 brightness-90"
+                />
+                <span className="absolute bottom-4 left-4 font-mono text-[10px] tracking-[0.2em] text-white/75">THE ROOM</span>
+              </div>
+              <div className="relative min-h-0 overflow-hidden">
+                <img 
+                  src={SANDWICH_URL} 
+                  alt="Binchoyaki sandwich with fries and a drink" 
+                  className="h-full w-full object-cover filter grayscale-[20%] contrast-125 brightness-90"
+                />
+                <span className="absolute bottom-4 left-4 font-mono text-[10px] tracking-[0.2em] text-white/75">OFF THE GRILL</span>
+              </div>
+            </div>
           </div>
 
           <div className="lg:col-span-5 order-1 lg:order-2 flex flex-col justify-center gap-8">
