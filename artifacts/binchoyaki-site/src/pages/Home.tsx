@@ -244,70 +244,85 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Info Section */}
-      <section className="py-24 md:py-40 px-6 md:px-12 lg:px-24 border-t border-border/50">
-        <div className="max-w-6xl mx-auto">
-          <FadeIn>
-            <h2 className="text-[12vw] sm:text-6xl md:text-8xl font-serif font-bold tracking-tighter mb-16 md:mb-24 uppercase">
-              JOIN US.
-            </h2>
-          </FadeIn>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-8">
-            <FadeIn delay={0.1} className="flex flex-col gap-6">
+      {/* Visit Section */}
+      <section className="relative overflow-hidden border-t border-border/50 bg-[#171412] px-6 py-24 md:px-12 md:py-36 lg:px-24">
+        <div className="pointer-events-none absolute -right-24 top-12 h-72 w-72 rounded-full border border-primary/10 md:h-96 md:w-96" />
+        <div className="pointer-events-none absolute -right-12 top-24 h-48 w-48 rounded-full border border-primary/10 md:h-64 md:w-64" />
+        <div className="relative mx-auto max-w-6xl">
+          <div className="grid items-end gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-24">
+            <FadeIn>
               <div className="flex items-center gap-3 text-primary">
-                <span className="font-mono text-xs tracking-widest">01</span>
-                <h3 className="font-mono text-sm uppercase tracking-widest">Location</h3>
+                <span className="h-px w-10 bg-primary" />
+                <span className="font-mono text-[10px] tracking-[0.28em]">COME HUNGRY / LEAVE LATE</span>
               </div>
-              <div className="text-base sm:text-lg text-foreground/80">
-                2226 10th St<br />
-                Sacramento, CA 95818
-              </div>
+              <h2 className="mt-8 max-w-4xl font-serif text-[18vw] font-semibold uppercase leading-[0.78] tracking-[-0.08em] sm:text-8xl md:text-[9rem]">
+                JOIN <span className="text-primary italic">US.</span>
+              </h2>
             </FadeIn>
-            
-            <FadeIn delay={0.2} className="flex flex-col gap-6">
-              <div className="flex items-center gap-3 text-primary">
-                <span className="font-mono text-xs tracking-widest">02</span>
-                <h3 className="font-mono text-sm uppercase tracking-widest">Hours</h3>
-              </div>
-              <div className="text-base sm:text-lg text-foreground/80 flex flex-col gap-6">
-                <div>
-                  <div className="text-white font-medium mb-1">Tuesday</div>
-                  <div className="text-muted-foreground text-sm">Lunch: 11:00 AM - 2:00 PM</div>
-                  <div className="text-muted-foreground text-sm">Dinner: 4:00 PM - 9:00 PM</div>
-                </div>
-                <div>
-                  <div className="text-white font-medium mb-1">Wed - Sat</div>
-                  <div className="text-muted-foreground text-sm">Lunch: 11:00 AM - 2:00 PM</div>
-                  <div className="text-muted-foreground text-sm">Dinner: 4:00 PM - 10:00 PM</div>
-                </div>
-              </div>
-              <p className="text-xs sm:text-sm font-mono text-primary italic mt-2">
-                * Dinner reservations highly recommended.
+
+            <FadeIn delay={0.15} className="lg:pb-2">
+              <p className="max-w-sm font-serif text-2xl leading-tight text-foreground/90 sm:text-3xl">
+                Pull up a chair. Stay for one more skewer.
               </p>
+              <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                Find us in Sacramento’s Southside Park neighborhood for charcoal, cold drinks, and a room built around good company.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                <button type="button" onClick={openReserve} className="inline-flex items-center gap-3 bg-primary px-5 py-3 font-mono text-[10px] tracking-[0.18em] text-white transition-colors hover:bg-white hover:text-background">
+                  RESERVE A TABLE <span aria-hidden="true">↗</span>
+                </button>
+                <a href="tel:9164699448" className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground transition-colors hover:text-primary">
+                  CALL (916) 469-9448
+                </a>
+              </div>
             </FadeIn>
-            
-            <FadeIn delay={0.3} className="flex flex-col gap-6">
-              <div className="flex items-center gap-3 text-primary">
-                <span className="font-mono text-xs tracking-widest">03</span>
-                <h3 className="font-mono text-sm uppercase tracking-widest">Contact</h3>
+          </div>
+
+          <div className="mt-20 grid gap-px overflow-hidden border border-white/10 bg-white/10 md:mt-28 md:grid-cols-3">
+            <FadeIn delay={0.1} className="bg-[#1d1917] p-6 sm:p-8">
+              <div className="flex items-center justify-between text-primary">
+                <span className="font-mono text-[10px] tracking-[0.22em]">01 / FIND US</span>
+                <span className="font-serif text-2xl">↘</span>
               </div>
-              <div className="text-base sm:text-lg text-foreground/80">
-                <a href="tel:9164699448" className="hover:text-primary transition-colors">
-                  (916) 469-9448
-                </a>
+              <div className="mt-14 font-serif text-2xl leading-tight text-white">
+                2226 10th St<br />
+                <span className="text-muted-foreground">Sacramento, CA 95818</span>
               </div>
-              
-              <div className="mt-4 flex flex-col gap-4">
-                <a 
-                  href="https://instagram.com/binchoyaki" 
-                  target="_blank" 
-                  rel="noreferrer"
-                  className="font-mono text-sm uppercase tracking-widest hover:text-primary transition-colors flex items-center gap-2 w-fit"
-                >
-                  Instagram <span aria-hidden="true">↗</span>
-                </a>
+              <a href="https://maps.google.com/?q=2226+10th+St,+Sacramento,+CA+95818" target="_blank" rel="noreferrer" className="mt-8 inline-flex border-b border-primary/50 pb-1 font-mono text-[10px] tracking-[0.18em] text-primary transition-colors hover:border-primary hover:text-white">
+                OPEN IN MAPS <span className="ml-2" aria-hidden="true">↗</span>
+              </a>
+            </FadeIn>
+
+            <FadeIn delay={0.2} className="bg-[#1d1917] p-6 sm:p-8">
+              <div className="flex items-center justify-between text-primary">
+                <span className="font-mono text-[10px] tracking-[0.22em]">02 / THE HOURS</span>
+                <span className="font-serif text-2xl">◷</span>
               </div>
+              <div className="mt-10 space-y-6">
+                <div>
+                  <div className="font-serif text-xl text-white">Tuesday</div>
+                  <div className="mt-1 text-xs leading-relaxed text-muted-foreground">Lunch 11:00 AM - 2:00 PM<br />Dinner 4:00 PM - 9:00 PM</div>
+                </div>
+                <div>
+                  <div className="font-serif text-xl text-white">Wed - Sat</div>
+                  <div className="mt-1 text-xs leading-relaxed text-muted-foreground">Lunch 11:00 AM - 2:00 PM<br />Dinner 4:00 PM - 10:00 PM</div>
+                </div>
+              </div>
+              <p className="mt-8 font-mono text-[10px] italic tracking-wide text-primary">* Dinner reservations highly recommended.</p>
+            </FadeIn>
+
+            <FadeIn delay={0.3} className="bg-[#1d1917] p-6 sm:p-8">
+              <div className="flex items-center justify-between text-primary">
+                <span className="font-mono text-[10px] tracking-[0.22em]">03 / SAY HELLO</span>
+                <span className="font-serif text-2xl">↗</span>
+              </div>
+              <div className="mt-14">
+                <a href="tel:9164699448" className="font-serif text-3xl text-white transition-colors hover:text-primary">(916) 469-9448</a>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Questions, celebrations, or just deciding what to order.</p>
+              </div>
+              <a href="https://instagram.com/binchoyaki" target="_blank" rel="noreferrer" className="mt-8 inline-flex border-b border-primary/50 pb-1 font-mono text-[10px] tracking-[0.18em] text-primary transition-colors hover:border-primary hover:text-white">
+                FOLLOW ON INSTAGRAM <span className="ml-2" aria-hidden="true">↗</span>
+              </a>
             </FadeIn>
           </div>
         </div>
