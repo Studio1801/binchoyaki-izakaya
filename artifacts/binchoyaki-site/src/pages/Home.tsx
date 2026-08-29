@@ -13,7 +13,7 @@ import GRILL_URL from '@assets/binchoyaki/grill.jpg';
 import DINING_URL from '@assets/binchoyaki/dining.jpg';
 import CRAIG_URL from '@assets/binchoyaki/craig.jpg';
 
-type Panel = 'reserve' | 'order' | 'menu' | null;
+type Panel = 'reserve' | 'order' | null;
 type ReservationStep = 'details' | 'confirmed';
 type OrderStep = 'menu' | 'details' | 'confirmed';
 
@@ -79,10 +79,6 @@ export default function Home() {
     setPanel('order');
   }
 
-  function openMenu() {
-    setPanel('menu');
-  }
-
   function closePanel() {
     setPanel(null);
   }
@@ -116,7 +112,7 @@ export default function Home() {
           />
         </a>
         <div className="flex items-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs tracking-widest">
-          <button type="button" onClick={openMenu} className="hover:text-primary transition-colors">Menu</button>
+          <a href="#menu" className="hover:text-primary transition-colors">Menu</a>
           <button type="button" onClick={openOrder} className="hover:text-primary transition-colors">Takeout</button>
           <button type="button" onClick={openReserve} className="hover:text-primary transition-colors">Reserve</button>
         </div>
@@ -317,6 +313,59 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Menu Section */}
+      <section id="menu" className="relative overflow-hidden border-y border-border/50 bg-card px-6 py-24 md:px-12 md:py-36 lg:px-24">
+        <div className="pointer-events-none absolute -right-1/4 top-1/4 h-[40rem] w-[40rem] rounded-full bg-primary/5 blur-[120px]" />
+        <div className="relative mx-auto max-w-6xl">
+          <FadeIn>
+            <div className="flex items-center gap-3 text-primary">
+              <span className="h-px w-10 bg-primary" />
+              <span className="font-mono text-[10px] tracking-[0.28em]">THE MENU / FROM THE FIRE</span>
+            </div>
+            <div className="mt-8 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+              <h2 className="max-w-3xl font-serif text-5xl font-semibold uppercase leading-[0.86] tracking-[-0.06em] sm:text-7xl md:text-8xl">
+                Made to <br />
+                <span className="text-primary italic">share.</span>
+              </h2>
+              <p className="max-w-xs text-sm leading-relaxed text-muted-foreground md:pb-2">
+                Small plates, bentos, noodles, and sumiyaki for the whole table.
+              </p>
+            </div>
+          </FadeIn>
+
+          <div className="mt-14 grid gap-x-12 gap-y-12 md:mt-20 md:grid-cols-2 md:gap-x-16 md:gap-y-16">
+            {orderCategories.map((category, index) => (
+              <FadeIn key={category} delay={index * 0.05}>
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-[10px] tracking-[0.22em] text-primary">{category}</span>
+                  <span className="h-px flex-1 bg-white/10" />
+                </div>
+                <div className="mt-3 border-y border-white/10">
+                  {orderMenu.filter((item) => item.category === category).map((item) => (
+                    <article key={item.id} className="border-b border-white/10 py-5 last:border-b-0">
+                      <div className="flex items-baseline gap-4">
+                        <h3 className="min-w-0 flex-1 font-serif text-xl font-bold text-white">{item.name}</h3>
+                        <span className="w-[76px] shrink-0 text-right font-mono text-xs text-primary">${item.price.toFixed(2)}</span>
+                      </div>
+                      <p className="mt-2 max-w-lg text-xs leading-relaxed text-muted-foreground">{item.description}</p>
+                    </article>
+                  ))}
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+
+          <FadeIn delay={0.25} className="mt-14 flex flex-col items-start gap-5 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+              Pull up a seat, order a few things, and let the table take its time.
+            </p>
+            <button type="button" onClick={openOrder} className="inline-flex items-center gap-3 bg-primary px-6 py-4 font-mono text-[10px] tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-background">
+              ORDER TAKEOUT <span aria-hidden="true">↗</span>
+            </button>
+          </FadeIn>
+        </div>
+      </section>
+
       {/* Vibe Section */}
       <section className="py-24 md:py-40 px-6 md:px-12 lg:px-24 bg-card relative overflow-hidden">
         <div className="absolute -left-1/4 -top-1/4 w-[150%] h-[150%] pointer-events-none opacity-20 filter blur-[100px] rounded-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 to-transparent" />
@@ -349,13 +398,12 @@ export default function Home() {
               </p>
             </FadeIn>
             <FadeIn delay={0.3}>
-                <button
-                  type="button"
-                  onClick={openMenu}
+                <a
+                  href="#menu"
                 className="inline-flex items-center gap-3 font-mono text-sm text-primary uppercase tracking-widest hover:text-white transition-colors"
               >
                 View the Menu <span aria-hidden="true">↗</span>
-                </button>
+                </a>
             </FadeIn>
           </div>
         </div>
@@ -491,7 +539,7 @@ export default function Home() {
           />
           
           <div className="flex flex-wrap justify-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs uppercase tracking-widest mb-8">
-            <button type="button" onClick={openMenu} className="hover:text-primary transition-colors text-muted-foreground">Menu</button>
+            <a href="#menu" className="hover:text-primary transition-colors text-muted-foreground">Menu</a>
             <button type="button" onClick={openOrder} className="hover:text-primary transition-colors text-muted-foreground">Takeout</button>
             <button type="button" onClick={openReserve} className="hover:text-primary transition-colors text-muted-foreground">Reservations</button>
             <a href="https://instagram.com/binchoyaki" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors text-muted-foreground">Instagram</a>
@@ -515,40 +563,6 @@ export default function Home() {
             <button type="button" aria-label="Close dialog" onClick={closePanel} className="absolute right-5 top-4 font-mono text-2xl leading-none text-muted-foreground hover:text-white">
               ×
             </button>
-
-            {panel === 'menu' && (
-              <div>
-                <p className="font-mono text-[10px] tracking-[0.28em] text-primary">MENU / BINCHOYAKI</p>
-                <h2 id="menu-title" className="mt-4 font-serif text-4xl font-bold uppercase leading-none sm:text-6xl">From the fire.</h2>
-                <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">Small plates, bentos, noodles, and sumiyaki made for sharing. Browse the selection here, then order pickup when you are ready.</p>
-
-                <div className="mt-8 space-y-8">
-                  {orderCategories.map((category) => (
-                    <section key={category}>
-                      <div className="mb-3 flex items-center gap-3">
-                        <span className="font-mono text-[10px] tracking-[0.22em] text-primary">{category}</span>
-                        <span className="h-px flex-1 bg-white/10" />
-                      </div>
-                      <div className="divide-y divide-white/10 border-y border-white/10">
-                        {orderMenu.filter((item) => item.category === category).map((item) => (
-                          <div key={item.id} className="flex gap-4 py-5">
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-baseline justify-between gap-3">
-                                <h3 className="font-serif text-xl font-bold">{item.name}</h3>
-                                <span className="w-[76px] shrink-0 text-right font-mono text-xs text-primary">${item.price.toFixed(2)}</span>
-                              </div>
-                              <p className="mt-2 max-w-md text-xs leading-relaxed text-muted-foreground">{item.description}</p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </section>
-                  ))}
-                </div>
-
-                <button type="button" onClick={openOrder} className="mt-8 w-full bg-primary px-6 py-4 font-mono text-xs tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-background">ORDER TAKEOUT</button>
-              </div>
-            )}
 
             {panel === 'reserve' && reservationStep === 'details' && (
               <form
