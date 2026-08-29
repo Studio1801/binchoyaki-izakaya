@@ -4,7 +4,7 @@ import { FadeIn } from '@/components/fade-in';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
 // Using @assets alias to import attached assets directly
-import LOGO_URL from '@assets/binchoyaki/logo-transparent.png';
+import LOGO_URL from '@assets/binchoyaki/logo-color.png';
 import HERO_URL from '@assets/image_1787930771585.png';
 import RAMEN_DETAIL_URL from '@assets/image_1787930787233.png';
 import POURING_URL from '@assets/image_1787930752664.png';
@@ -104,7 +104,7 @@ export default function Home() {
 
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-40 px-6 py-6 md:px-12 flex flex-col md:flex-row items-center justify-between text-white gap-4">
-        <a href="#top" aria-label="Binchoyaki home" className="shrink-0 rounded-sm bg-white/90 px-2 py-1 shadow-sm">
+        <a href="#top" aria-label="Binchoyaki home" className="shrink-0">
           <img
             src={LOGO_URL}
             alt="Binchoyaki Izakaya Dining"
@@ -532,15 +532,13 @@ export default function Home() {
       <footer className="py-24 px-6 border-t border-border/50 flex flex-col items-center justify-center gap-8 bg-card relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom,_var(--tw-gradient-stops))] from-primary/5 to-transparent pointer-events-none" />
         <FadeIn direction="none" className="relative z-10 flex flex-col items-center gap-8 w-full max-w-md mx-auto text-center">
-          <div className="rounded-sm bg-white/90 px-3 py-2 shadow-sm">
-            <img
-              src={LOGO_URL}
-              alt="Binchoyaki Izakaya Dining"
-              className="h-16 w-auto object-contain sm:h-20 md:h-28"
-            />
-          </div>
+          <img
+            src={LOGO_URL}
+            alt="Binchoyaki Izakaya Dining"
+            className="h-16 w-auto object-contain sm:h-20 md:h-28"
+          />
           
-          <div className="flex flex-wrap justify-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs uppercase tracking-widest mb-8">
+          <div className="flex flex-wrap justify-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs tracking-widest mb-8">
             <a href="#menu" className="hover:text-primary transition-colors text-muted-foreground">Menu</a>
             <button type="button" onClick={openOrder} className="hover:text-primary transition-colors text-muted-foreground">Takeout</button>
             <button type="button" onClick={openReserve} className="hover:text-primary transition-colors text-muted-foreground">Reservations</button>
