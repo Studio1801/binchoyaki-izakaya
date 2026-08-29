@@ -1,0 +1,1 @@
+- [Logo rendering](logo-rendering.md) — use a scalable transparent logo for dark backgrounds; the supplied raster becomes visibly jagged when enlarged.

@@ -1,0 +1,17 @@
+<svg width="320" height="172" viewBox="0 0 320 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Binchoyaki Izakaya Dining</title>
+  <g aria-hidden="true">
+    <circle cx="160" cy="51" r="45" stroke="#F2ECE1" stroke-width="13"/>
+    <circle cx="160" cy="51" r="30" stroke="#F2ECE1" stroke-width="7"/>
+
+    <g transform="translate(145 36)">
+      <rect width="30" height="30" rx="1.5" fill="#D96A57"/>
+      <path d="M4 6H26M4 11H26M4 16H26M4 21H26M4 26H26M7 3V27M12 3V27M17 3V27M22 3V27" stroke="#F8D9C8" stroke-width="1.2" opacity=".95"/>
+      <path d="M5 8.5L10 6.5L14 9L19 6L25 9M5 18L10 15L15 18L20 15L25 18M6 24L11 21L16 24L21 21L25 24" stroke="#B94F43" stroke-width="1.1"/>
+      <path d="M13 3.5L15 8L18 3.5M13 27L15 22L18 27" stroke="#FFF0E8" stroke-width="1"/>
+    </g>
+
+    <text x="160" y="145" text-anchor="middle" fill="#F2ECE1" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" letter-spacing=".2">BINCHOYAKI</text>
+    <text x="160" y="161" text-anchor="middle" fill="#F2ECE1" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing=".5">IZAKAYA DINING</text>
+  </g>
+</svg>

@@ -4,7 +4,7 @@ import { FadeIn } from '@/components/fade-in';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
 // Using @assets alias to import attached assets directly
-import LOGO_URL from '@assets/binchoyaki/logo-color.png';
+import LOGO_URL from '@assets/binchoyaki/logo-color.svg';
 import HERO_URL from '@assets/image_1787930771585.png';
 import RAMEN_DETAIL_URL from '@assets/image_1787930787233.png';
 import POURING_URL from '@assets/image_1787930752664.png';
