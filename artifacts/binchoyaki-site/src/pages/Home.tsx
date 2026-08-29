@@ -13,7 +13,7 @@ import GRILL_URL from '@assets/binchoyaki/grill.jpg';
 import DINING_URL from '@assets/binchoyaki/dining.jpg';
 import CRAIG_URL from '@assets/binchoyaki/craig.jpg';
 
-type Panel = 'reserve' | 'order' | null;
+type Panel = 'reserve' | 'order' | 'menu' | null;
 type ReservationStep = 'details' | 'confirmed';
 type OrderStep = 'menu' | 'details' | 'confirmed';
 
@@ -79,6 +79,10 @@ export default function Home() {
     setPanel('order');
   }
 
+  function openMenu() {
+    setPanel('menu');
+  }
+
   function closePanel() {
     setPanel(null);
   }
@@ -99,16 +103,20 @@ export default function Home() {
   const orderCategories = [...new Set(orderMenu.map((item) => item.category))];
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground selection:bg-primary/30">
+    <div id="top" className="relative min-h-screen bg-background text-foreground selection:bg-primary/30">
       <div className="noise-overlay" />
 
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-40 px-6 py-6 md:px-12 flex flex-col md:flex-row items-center justify-between mix-blend-difference text-white gap-4">
-        <div className="text-2xl md:text-2xl font-serif font-bold tracking-tight uppercase">
-          BINCHOYAKI
-        </div>
-        <div className="flex items-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs uppercase tracking-widest">
-          <a href="https://binchoyaki.com/menu" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">Menu</a>
+        <a href="#top" aria-label="Binchoyaki home" className="shrink-0">
+          <img
+            src={LOGO_URL}
+            alt="Binchoyaki Izakaya Dining"
+            className="h-10 w-auto object-contain opacity-90 filter invert grayscale mix-blend-screen md:h-11"
+          />
+        </a>
+        <div className="flex items-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs tracking-widest">
+          <button type="button" onClick={openMenu} className="hover:text-primary transition-colors">Menu</button>
           <button type="button" onClick={openOrder} className="hover:text-primary transition-colors">Takeout</button>
           <button type="button" onClick={openReserve} className="hover:text-primary transition-colors">Reserve</button>
         </div>
@@ -181,7 +189,7 @@ export default function Home() {
                 <span className="font-mono text-[10px] tracking-[0.28em]">THE STORY / SACRAMENTO</span>
               </div>
               <h2 className="mt-8 text-4xl font-semibold uppercase leading-[0.9] tracking-[-0.05em] sm:text-5xl md:text-7xl">
-                A restaurant <br />
+                Restaurant <br />
                 <span className="text-primary italic">with roots.</span>
               </h2>
             </FadeIn>
@@ -195,26 +203,6 @@ export default function Home() {
               <p className="mt-5 text-base sm:text-lg text-foreground/80 leading-relaxed">
                 Their answer to the usual Japanese restaurant template was an izakaya built around small cooked plates, fine-dining technique, and the glow of a 1,000-degree binchotan grill.
               </p>
-            </FadeIn>
-            <FadeIn delay={0.3}>
-              <div className="grid grid-cols-3 gap-3 border-y border-white/10 py-5 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground sm:text-[10px]">
-                <div>
-                  <span className="block text-primary">2009</span>
-                  <span className="mt-2 block leading-relaxed">Back to Sacramento</span>
-                </div>
-                <div>
-                  <span className="block text-primary">2 YEARS</span>
-                  <span className="mt-2 block leading-relaxed">Building the dream</span>
-                </div>
-                <div>
-                  <span className="block text-primary">1,000°</span>
-                  <span className="mt-2 block leading-relaxed">Binchotan heat</span>
-                </div>
-              </div>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                <span>Tokiko Sawada + Chef Craig Takehara</span>
-                <a href="https://www.sacbee.com/food-drink/restaurants/carla-meyer/article89678597.html" target="_blank" rel="noreferrer" className="text-primary transition-colors hover:text-white">Read the Sacramento Bee story ↗</a>
-              </div>
             </FadeIn>
           </div>
           
@@ -231,7 +219,7 @@ export default function Home() {
       </section>
 
       {/* Founders Section */}
-      <section className="relative overflow-hidden border-y border-border/50 bg-card px-6 py-24 md:px-12 md:py-36 lg:px-24">
+      <section id="chefs" className="relative overflow-hidden border-y border-border/50 bg-card px-6 py-24 md:px-12 md:py-36 lg:px-24">
         <div className="pointer-events-none absolute left-1/2 top-0 h-full w-px bg-white/5" />
         <div className="relative mx-auto max-w-6xl">
           <FadeIn>
@@ -251,7 +239,7 @@ export default function Home() {
           </FadeIn>
 
           <div className="mt-14 grid gap-5 md:mt-20 md:grid-cols-2 md:gap-8">
-            <FadeIn delay={0.1} className="group">
+            <FadeIn delay={0.1} className="group order-2 md:order-2 md:mt-16">
               <div className="relative aspect-[1.18/1] overflow-hidden bg-background">
                 <img
                   src={DINING_URL}
@@ -271,7 +259,7 @@ export default function Home() {
               </div>
             </FadeIn>
 
-            <FadeIn delay={0.2} className="group md:mt-16">
+            <FadeIn delay={0.2} className="group order-1 md:order-1 md:mt-0">
               <div className="relative aspect-[1.18/1] overflow-hidden bg-background">
                 <img
                   src={CRAIG_URL}
@@ -361,14 +349,13 @@ export default function Home() {
               </p>
             </FadeIn>
             <FadeIn delay={0.3}>
-              <a 
-                href="https://binchoyaki.com/menu"
-                target="_blank"
-                rel="noreferrer"
+                <button
+                  type="button"
+                  onClick={openMenu}
                 className="inline-flex items-center gap-3 font-mono text-sm text-primary uppercase tracking-widest hover:text-white transition-colors"
               >
                 View the Menu <span aria-hidden="true">↗</span>
-              </a>
+                </button>
             </FadeIn>
           </div>
         </div>
@@ -504,7 +491,7 @@ export default function Home() {
           />
           
           <div className="flex flex-wrap justify-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs uppercase tracking-widest mb-8">
-            <a href="https://binchoyaki.com/menu" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors text-muted-foreground">Menu</a>
+            <button type="button" onClick={openMenu} className="hover:text-primary transition-colors text-muted-foreground">Menu</button>
             <button type="button" onClick={openOrder} className="hover:text-primary transition-colors text-muted-foreground">Takeout</button>
             <button type="button" onClick={openReserve} className="hover:text-primary transition-colors text-muted-foreground">Reservations</button>
             <a href="https://instagram.com/binchoyaki" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors text-muted-foreground">Instagram</a>
@@ -528,6 +515,40 @@ export default function Home() {
             <button type="button" aria-label="Close dialog" onClick={closePanel} className="absolute right-5 top-4 font-mono text-2xl leading-none text-muted-foreground hover:text-white">
               ×
             </button>
+
+            {panel === 'menu' && (
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.28em] text-primary">MENU / BINCHOYAKI</p>
+                <h2 id="menu-title" className="mt-4 font-serif text-4xl font-bold uppercase leading-none sm:text-6xl">From the fire.</h2>
+                <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">Small plates, bentos, noodles, and sumiyaki made for sharing. Browse the selection here, then order pickup when you are ready.</p>
+
+                <div className="mt-8 space-y-8">
+                  {orderCategories.map((category) => (
+                    <section key={category}>
+                      <div className="mb-3 flex items-center gap-3">
+                        <span className="font-mono text-[10px] tracking-[0.22em] text-primary">{category}</span>
+                        <span className="h-px flex-1 bg-white/10" />
+                      </div>
+                      <div className="divide-y divide-white/10 border-y border-white/10">
+                        {orderMenu.filter((item) => item.category === category).map((item) => (
+                          <div key={item.id} className="flex gap-4 py-5">
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-baseline justify-between gap-3">
+                                <h3 className="font-serif text-xl font-bold">{item.name}</h3>
+                                <span className="w-[76px] shrink-0 text-right font-mono text-xs text-primary">${item.price.toFixed(2)}</span>
+                              </div>
+                              <p className="mt-2 max-w-md text-xs leading-relaxed text-muted-foreground">{item.description}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </section>
+                  ))}
+                </div>
+
+                <button type="button" onClick={openOrder} className="mt-8 w-full bg-primary px-6 py-4 font-mono text-xs tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-background">ORDER TAKEOUT</button>
+              </div>
+            )}
 
             {panel === 'reserve' && reservationStep === 'details' && (
               <form
