@@ -103,12 +103,12 @@ export default function Home() {
       <div className="noise-overlay" />
 
       {/* Navigation */}
-      <nav className="fixed top-0 w-full z-40 px-6 py-6 md:px-12 flex flex-col md:flex-row items-center justify-between mix-blend-difference text-white gap-4">
-        <a href="#top" aria-label="Binchoyaki home" className="shrink-0">
+      <nav className="fixed top-0 w-full z-40 px-6 py-6 md:px-12 flex flex-col md:flex-row items-center justify-between text-white gap-4">
+        <a href="#top" aria-label="Binchoyaki home" className="shrink-0 rounded-sm bg-white/90 px-2 py-1 shadow-sm">
           <img
             src={LOGO_URL}
             alt="Binchoyaki Izakaya Dining"
-            className="h-10 w-auto object-contain opacity-90 filter invert grayscale mix-blend-screen md:h-11"
+            className="h-9 w-auto object-contain md:h-10"
           />
         </a>
         <div className="flex items-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs tracking-widest">
@@ -376,7 +376,7 @@ export default function Home() {
               <img 
                 src={GRILL_URL} 
                 alt="Steaming mushroom miso soup" 
-                className="h-full w-full object-cover filter grayscale contrast-125 brightness-90"
+                className="h-full w-full object-cover saturate-125 contrast-110 brightness-95"
               />
             </motion.div>
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-5 pt-24">
@@ -532,11 +532,13 @@ export default function Home() {
       <footer className="py-24 px-6 border-t border-border/50 flex flex-col items-center justify-center gap-8 bg-card relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom,_var(--tw-gradient-stops))] from-primary/5 to-transparent pointer-events-none" />
         <FadeIn direction="none" className="relative z-10 flex flex-col items-center gap-8 w-full max-w-md mx-auto text-center">
-          <img 
-            src={LOGO_URL} 
-            alt="Binchoyaki Logo" 
-            className="h-16 sm:h-20 md:h-28 opacity-80 filter invert grayscale mix-blend-screen mb-4" 
-          />
+          <div className="rounded-sm bg-white/90 px-3 py-2 shadow-sm">
+            <img
+              src={LOGO_URL}
+              alt="Binchoyaki Izakaya Dining"
+              className="h-16 w-auto object-contain sm:h-20 md:h-28"
+            />
+          </div>
           
           <div className="flex flex-wrap justify-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs uppercase tracking-widest mb-8">
             <a href="#menu" className="hover:text-primary transition-colors text-muted-foreground">Menu</a>
