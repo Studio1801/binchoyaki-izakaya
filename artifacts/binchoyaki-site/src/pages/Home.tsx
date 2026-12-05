@@ -23,11 +23,11 @@ export default function Home() {
         <img src={HERO_URL} alt="A Binchoyaki table: sashimi, skewers, tacos, onigiri, and small plates" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-sumi via-sumi/40 to-sumi/25" />
         <div className="relative z-10 w-full">
-          <h1 className="display max-w-[14ch] text-[clamp(3.5rem,9.6vw,10.5rem)] text-white">
-            Japanese soul food in the heart of Sacramento.
+          <h1 className="display max-w-[12ch] text-[clamp(3.75rem,11vw,12rem)] text-white">
+            The grill is the heartbeat.
           </h1>
           <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-md text-lg leading-relaxed text-white/85">Sumiyaki grilling over imported binchotan charcoal, small plates, noodles, and sake, at {CONTACT.street}.</p>
+            <p className="max-w-lg text-lg leading-relaxed text-white/85 md:text-xl">Japanese soul food in the heart of Sacramento. Sumiyaki grilling over imported binchotan charcoal.</p>
             <div className="flex flex-wrap gap-3">
               <PillButton href={LINKS.reserve} external>Reserve a table</PillButton>
               <PillButton href={LINKS.order} external tone="outline-light">Order online</PillButton>
