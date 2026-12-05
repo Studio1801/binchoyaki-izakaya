@@ -57,7 +57,8 @@ export function SiteFooter() {
           <a href={`${BASE}/accessibility`} className="hover:text-primary">ACCESSIBILITY</a>
         </div>
 
-        <p className="font-watermark text-sm text-muted-foreground tracking-wide mt-4">Built by Studio 1801</p>
+        <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} Takehara Concepts INC. All rights reserved.</p>
+        <p className="font-watermark text-sm text-muted-foreground tracking-wide mt-2">Built by Studio 1801</p>
       </FadeIn>
     </footer>
   );
