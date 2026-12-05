@@ -7,14 +7,15 @@ const UPDATED = 'December 2026';
 function LegalPage({ title, children }: { title: string; children: ReactNode }) {
   useEffect(() => {
     document.documentElement.classList.add('dark');
+    document.title = `${title} | Binchoyaki Sacramento`;
     window.scrollTo(0, 0);
-  }, []);
+  }, [title]);
 
   return (
     <div className="relative min-h-screen bg-background text-foreground">
       <div className="noise-overlay" />
       <SiteNav />
-      <main className="px-6 pb-24 pt-44 md:px-12 lg:px-24">
+      <main id="main" className="px-6 pb-24 pt-44 md:px-12 lg:px-24">
         <div className="mx-auto max-w-3xl">
           <span className="font-mono text-[10px] tracking-[0.28em] text-primary">LAST UPDATED / {UPDATED.toUpperCase()}</span>
           <h1 className="mt-8 font-serif text-6xl font-semibold uppercase leading-[0.86] tracking-[-0.05em] md:text-8xl">{title}</h1>
@@ -97,6 +98,25 @@ export function Terms() {
       </Block>
       <Block heading="Governing law and contact">
         <p>These terms are governed by the laws of the State of California. We may update them from time to time.</p>
+        {contactLine}
+      </Block>
+    </LegalPage>
+  );
+}
+
+export function Accessibility() {
+  return (
+    <LegalPage title="Accessibility">
+      <p>Binchoyaki wants everyone to be able to find our menu, hours, and location, and to order or book a table with ease. We aim for our website to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA.</p>
+      <Block heading="What we have done">
+        <p>The site can be used with a keyboard alone, and a skip link jumps straight to the main content. Text and buttons meet contrast guidelines. Photos have text descriptions. Pages can be zoomed, and they respect the reduced motion setting on your device. The moving photo strip on the homepage has a pause button.</p>
+        <p>Full menus are also offered as PDF downloads. If a PDF is hard to read with your device, contact us and we will read the menu to you or send it in another format.</p>
+      </Block>
+      <Block heading="Services from other companies">
+        <p>Online ordering, gift cards, rewards, and our email list run on Toast, and reservations run on Resy. These pages are managed by those companies. If you have trouble with them, call us and we will take your order or reservation by phone.</p>
+      </Block>
+      <Block heading="Tell us if something does not work">
+        <p>We review this site regularly, but some parts may still be hard to use. If you run into a problem, please tell us the page and what happened, and we will work to fix it and help you in the meantime.</p>
         {contactLine}
       </Block>
     </LegalPage>

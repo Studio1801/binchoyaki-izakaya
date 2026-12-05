@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { FadeIn } from '@/components/fade-in';
 import { SiteFooter, SiteNav } from '@/components/site-chrome';
 import { CONTACT, HOURS, LINKS } from '@/lib/site';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
 import HERO_URL from '@assets/binchoyaki/photos/full-table-spread-overhead.jpg';
 import RAMEN_DETAIL_URL from '@assets/binchoyaki/photos/binchotan-grill-skewers.jpg';
@@ -70,18 +70,22 @@ const grillLine = [
 
 export default function Home() {
   const { scrollYProgress } = useScroll();
-  const heroY = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
-  const imageY1 = useTransform(scrollYProgress, [0, 1], ['0%', '15%']);
-  const imageY2 = useTransform(scrollYProgress, [0, 1], ['0%', '-15%']);
+  const reduceMotion = useReducedMotion();
+  const [stripPaused, setStripPaused] = useState(false);
+  const heroY = useTransform(scrollYProgress, [0, 1], ['0%', reduceMotion ? '0%' : '30%']);
+  const imageY1 = useTransform(scrollYProgress, [0, 1], ['0%', reduceMotion ? '0%' : '15%']);
+  const imageY2 = useTransform(scrollYProgress, [0, 1], ['0%', reduceMotion ? '0%' : '-15%']);
 
   useEffect(() => {
     document.documentElement.classList.add('dark');
+    document.title = 'Binchoyaki Izakaya Dining | Sacramento';
   }, []);
 
   return (
     <div id="top" className="relative min-h-screen bg-background text-foreground selection:bg-primary/30">
       <div className="noise-overlay" />
       <SiteNav />
+      <main id="main">
 
       {/* Hero Section */}
       <section className="relative h-[100dvh] w-full flex flex-col justify-end overflow-hidden pb-12 md:pb-24 px-6 md:px-12 lg:px-24 pt-32">
@@ -99,7 +103,7 @@ export default function Home() {
           />
         </motion.div>
         <div className="absolute right-6 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-4 text-white/65 md:flex">
-          <span className="font-serif text-5xl font-light">炭</span>
+          <span lang="ja" className="font-serif text-5xl font-light">炭</span>
           <span className="[writing-mode:vertical-rl] font-mono text-[9px] tracking-[0.5em]">SUMI</span>
         </div>
 
@@ -128,7 +132,7 @@ export default function Home() {
                 Reserve a Table <span aria-hidden="true">↗</span>
               </span>
               <div className="absolute inset-0 bg-white/20 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-300 ease-out z-0" />
-            </a>
+            <span className="sr-only"> (opens in new tab)</span></a>
             
             <a
               href={LINKS.order}
@@ -137,7 +141,7 @@ export default function Home() {
               className="group relative inline-flex justify-center items-center gap-4 px-8 py-4 border border-white/35 bg-background/70 backdrop-blur-sm text-foreground font-mono text-sm uppercase tracking-widest hover:border-primary transition-colors text-center"
             >
               Order Online
-            </a>
+            <span className="sr-only"> (opens in new tab)</span></a>
           </div>
         </div>
       </section>
@@ -185,9 +189,11 @@ export default function Home() {
       <section aria-label="Dishes from the Binchoyaki kitchen" className="border-y border-white/10 bg-[#1d1917] py-10 md:py-14">
         <div className="mb-6 flex items-center justify-between px-6 md:px-12 lg:px-24">
           <span className="font-mono text-[10px] tracking-[0.28em] text-primary">OFF THE BINCHOTAN</span>
-          <span className="hidden font-mono text-[10px] tracking-[0.28em] text-white/40 sm:block">2226 10TH ST / SACRAMENTO</span>
+          <button type="button" onClick={() => setStripPaused((p) => !p)} aria-pressed={stripPaused} className="font-mono text-[10px] tracking-[0.28em] text-white/60 hover:text-white">
+            {stripPaused ? 'PLAY PHOTOS' : 'PAUSE PHOTOS'}
+          </button>
         </div>
-        <div className="grill-line overflow-hidden">
+        <div tabIndex={0} aria-label="Photo strip of dishes" className={`grill-line overflow-hidden${stripPaused ? ' is-paused' : ''}`}>
           <div className="grill-line-track flex w-max gap-3 md:gap-4">
             {[...grillLine, ...grillLine].map((photo, index) => (
               <figure key={index} className="shrink-0" aria-hidden={index >= grillLine.length}>
@@ -350,11 +356,11 @@ export default function Home() {
               A few favorites from lunch and dinner. See the full menus for everything, including kids, rolls, and dessert.
             </p>
             <div className="flex flex-wrap items-center gap-5">
-              <a href={LINKS.dinnerMenu} target="_blank" rel="noreferrer" className="border-b border-primary/60 pb-1 font-mono text-[10px] tracking-[0.2em] text-primary hover:text-white">DINNER MENU (PDF)</a>
-              <a href={LINKS.lunchMenu} target="_blank" rel="noreferrer" className="border-b border-primary/60 pb-1 font-mono text-[10px] tracking-[0.2em] text-primary hover:text-white">LUNCH MENU (PDF)</a>
-            <a href={LINKS.order} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 bg-primary px-6 py-4 font-mono text-[10px] tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-background">
+              <a href={LINKS.dinnerMenu} target="_blank" rel="noreferrer" className="border-b border-primary/60 pb-1 font-mono text-[10px] tracking-[0.2em] text-primary hover:text-white">DINNER MENU (PDF)<span className="sr-only"> (opens in new tab)</span></a>
+              <a href={LINKS.lunchMenu} target="_blank" rel="noreferrer" className="border-b border-primary/60 pb-1 font-mono text-[10px] tracking-[0.2em] text-primary hover:text-white">LUNCH MENU (PDF)<span className="sr-only"> (opens in new tab)</span></a>
+            <a href={LINKS.order} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 bg-primary px-6 py-4 font-mono text-[10px] tracking-[0.2em] text-primary-foreground transition-colors hover:bg-white hover:text-background">
               ORDER ONLINE <span aria-hidden="true">↗</span>
-            </a>
+            <span className="sr-only"> (opens in new tab)</span></a>
             </div>
           </FadeIn>
         </div>
@@ -446,7 +452,7 @@ export default function Home() {
             </p>
             <a href={LINKS.order} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-3 border-b border-primary/60 pb-2 font-mono text-[10px] tracking-[0.2em] text-primary transition-colors hover:border-primary hover:text-white">
               ORDER ONLINE <span aria-hidden="true">↗</span>
-            </a>
+            <span className="sr-only"> (opens in new tab)</span></a>
           </FadeIn>
           <FadeIn delay={0.15} className="relative">
             <div className="relative aspect-[1.55/1] overflow-hidden">
@@ -488,9 +494,9 @@ export default function Home() {
                 Find us in Sacramento’s Southside Park neighborhood for charcoal, cold drinks, and a room built around good company.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-5">
-                <a href={LINKS.reserve} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 bg-primary px-5 py-3 font-mono text-[10px] tracking-[0.18em] text-white transition-colors hover:bg-white hover:text-background">
+                <a href={LINKS.reserve} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 bg-primary px-5 py-3 font-mono text-[10px] tracking-[0.18em] text-primary-foreground transition-colors hover:bg-white hover:text-background">
                   RESERVE A TABLE <span aria-hidden="true">↗</span>
-                </a>
+                <span className="sr-only"> (opens in new tab)</span></a>
                 <a href="tel:9164699448" className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground transition-colors hover:text-primary">
                   CALL (916) 469-9448
                 </a>
@@ -510,7 +516,7 @@ export default function Home() {
               </div>
               <a href={LINKS.maps} target="_blank" rel="noreferrer" className="mt-8 inline-flex border-b border-primary/50 pb-1 font-mono text-[10px] tracking-[0.18em] text-primary transition-colors hover:border-primary hover:text-white">
                 OPEN IN MAPS <span className="ml-2" aria-hidden="true">↗</span>
-              </a>
+              <span className="sr-only"> (opens in new tab)</span></a>
             </FadeIn>
 
             <FadeIn delay={0.2} className="bg-[#1d1917] p-6 sm:p-8">
@@ -526,14 +532,14 @@ export default function Home() {
                       {day.lines.map((line) => (
                         <div key={line.label}>
                           {line.label} {line.time}
-                          {line.last && <span className="block text-[11px] text-white/45">{line.last}</span>}
+                          {line.last && <span className="block text-[11px] text-white/60">{line.last}</span>}
                         </div>
                       ))}
                     </div>
                   </div>
                 ))}
               </div>
-              <p className="mt-6 text-[11px] leading-relaxed text-white/45">Online ordering follows the hours above.</p>
+              <p className="mt-6 text-[11px] leading-relaxed text-white/60">Online ordering follows the hours above.</p>
               <p className="mt-4 font-mono text-[10px] italic tracking-wide text-primary">* Dinner reservations highly recommended.</p>
             </FadeIn>
 
@@ -549,12 +555,13 @@ export default function Home() {
               </div>
               <a href={LINKS.instagram} target="_blank" rel="noreferrer" className="mt-8 inline-flex border-b border-primary/50 pb-1 font-mono text-[10px] tracking-[0.18em] text-primary transition-colors hover:border-primary hover:text-white">
                 FOLLOW ON INSTAGRAM <span className="ml-2" aria-hidden="true">↗</span>
-              </a>
+              <span className="sr-only"> (opens in new tab)</span></a>
             </FadeIn>
           </div>
         </div>
       </section>
 
+      </main>
       <SiteFooter />
     </div>
   );

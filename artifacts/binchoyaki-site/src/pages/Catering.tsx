@@ -132,6 +132,7 @@ function ItemRow({ item }: { item: Item }) {
 export default function Catering() {
   useEffect(() => {
     document.documentElement.classList.add('dark');
+    document.title = 'Catering | Binchoyaki Sacramento';
     window.scrollTo(0, 0);
   }, []);
 
@@ -139,6 +140,7 @@ export default function Catering() {
     <div className="relative min-h-screen bg-background text-foreground selection:bg-primary/30">
       <div className="noise-overlay" />
       <SiteNav />
+      <main id="main">
 
       {/* Hero */}
       <section className="relative flex min-h-[88dvh] flex-col justify-end overflow-hidden px-6 pb-16 pt-40 md:px-12 md:pb-24 lg:px-24">
@@ -159,7 +161,7 @@ export default function Catering() {
               Trays from the Binchoyaki kitchen, sushi platters with Lou’s Sushi, and the Athletics Roll for game day. Call or email us to place an order.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <a href={CONTACT.phoneHref} className="bg-primary px-7 py-4 text-center font-mono text-xs tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-background">
+              <a href={CONTACT.phoneHref} className="bg-primary px-7 py-4 text-center font-mono text-xs tracking-[0.2em] text-primary-foreground transition-colors hover:bg-white hover:text-background">
                 CALL {CONTACT.phone}
               </a>
               <a href={mailto} className="border border-white/35 bg-background/60 px-7 py-4 text-center font-mono text-xs tracking-[0.2em] text-white transition-colors hover:border-primary">
@@ -197,7 +199,7 @@ export default function Catering() {
               </div>
               <a href={LINKS.cateringMenu} {...ext} className="mt-8 inline-flex border-b border-primary/60 pb-1 font-mono text-[10px] tracking-[0.2em] text-primary hover:text-white">
                 DOWNLOAD TRAY MENU (PDF) ↗
-              </a>
+              <span className="sr-only"> (opens in new tab)</span></a>
             </FadeIn>
 
             <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
@@ -258,7 +260,7 @@ export default function Catering() {
               </p>
               <a href={LINKS.lousMenu} {...ext} className="mt-8 inline-flex border-b border-primary/60 pb-1 font-mono text-[10px] tracking-[0.2em] text-primary hover:text-white">
                 DOWNLOAD PLATTER MENU (PDF) ↗
-              </a>
+              <span className="sr-only"> (opens in new tab)</span></a>
             </FadeIn>
             <FadeIn delay={0.1} className="grid gap-x-12 sm:grid-cols-2">
               {lousExtras.map((item) => <ItemRow key={item.name} item={item} />)}
@@ -292,7 +294,7 @@ export default function Catering() {
             </ul>
             <a href={LINKS.athleticsMenu} {...ext} className="mt-8 inline-flex border-b border-primary/60 pb-1 font-mono text-[10px] tracking-[0.2em] text-primary hover:text-white">
               DOWNLOAD ATHLETICS ROLL MENU (PDF) ↗
-            </a>
+            <span className="sr-only"> (opens in new tab)</span></a>
           </FadeIn>
 
           <FadeIn delay={0.15} className="border-y border-white/10">
@@ -318,7 +320,7 @@ export default function Catering() {
               Call <span className="text-primary italic">us.</span>
             </h2>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <a href={CONTACT.phoneHref} className="bg-primary px-7 py-4 text-center font-mono text-xs tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-background">
+              <a href={CONTACT.phoneHref} className="bg-primary px-7 py-4 text-center font-mono text-xs tracking-[0.2em] text-primary-foreground transition-colors hover:bg-white hover:text-background">
                 {CONTACT.phone}
               </a>
               <a href={mailto} className="border border-white/35 px-7 py-4 text-center font-mono text-xs tracking-[0.2em] text-white transition-colors hover:border-primary">
@@ -337,6 +339,7 @@ export default function Catering() {
         </div>
       </section>
 
+      </main>
       <SiteFooter />
     </div>
   );

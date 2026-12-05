@@ -69,7 +69,7 @@
   --popover-border: 20 10% 16%;
   
   --primary: 15 90% 55%; /* Ember orange */
-  --primary-foreground: 0 0% 100%;
+  --primary-foreground: 20 10% 8%;
   
   --secondary: 20 10% 15%;
   --secondary-foreground: 30 20% 90%;
@@ -109,7 +109,7 @@
   --popover-foreground: 30 20% 90%;
   --popover-border: 20 10% 16%;
   --primary: 15 90% 55%;
-  --primary-foreground: 0 0% 100%;
+  --primary-foreground: 20 10% 8%;
   --secondary: 20 10% 15%;
   --secondary-foreground: 30 20% 90%;
   --muted: 20 10% 15%;
@@ -147,3 +147,13 @@
   .grill-line { overflow-x: auto; }
   .grill-line-track { animation: none; }
 }
+
+/* Accessibility */
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 60; padding: 0.75rem 1.25rem; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; letter-spacing: 0.15em; }
+.skip-link:focus { top: 1rem; }
+a:focus-visible, button:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
+img.object-cover { background-color: #221d19; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+.grill-line.is-paused .grill-line-track { animation-play-state: paused; }

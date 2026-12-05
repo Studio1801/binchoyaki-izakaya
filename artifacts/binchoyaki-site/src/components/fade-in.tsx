@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { useRef, type ReactNode } from 'react';
 
 interface FadeInProps {
@@ -20,6 +20,7 @@ export function FadeIn({
 }: FadeInProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once, margin: '-10% 0px' });
+  const reduceMotion = useReducedMotion();
 
   const getDirectionOffset = () => {
     switch (direction) {
@@ -36,15 +37,15 @@ export function FadeIn({
     }
   };
 
-  const offset = getDirectionOffset();
+  const offset = reduceMotion ? { x: 0, y: 0 } : getDirectionOffset();
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, ...offset }}
+      initial={reduceMotion ? false : { opacity: 0, ...offset }}
       animate={isInView ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, ...offset }}
       transition={{
-        duration,
+        duration: reduceMotion ? 0 : duration,
         delay,
         ease: [0.21, 0.47, 0.32, 0.98], // cubic-bezier ease-out
       }}

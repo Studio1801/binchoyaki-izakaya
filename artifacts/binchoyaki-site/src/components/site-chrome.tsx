@@ -6,17 +6,20 @@ const ext = { target: '_blank', rel: 'noreferrer' } as const;
 
 export function SiteNav() {
   return (
-    <nav className="fixed top-0 w-full z-40 px-6 py-6 md:px-12 flex flex-col md:flex-row items-center justify-between text-white gap-4">
+    <>
+    <a href="#main" className="skip-link">SKIP TO CONTENT</a>
+    <nav aria-label="Main" className="fixed top-0 w-full z-40 px-6 py-6 md:px-12 flex flex-col md:flex-row items-center justify-between text-white gap-4">
       <a href={`${BASE}/`} aria-label="Binchoyaki home" className="shrink-0">
-        <img src={LOGO_URL} alt="Binchoyaki Izakaya Dining" className="h-10 w-auto object-contain md:h-12" />
+        <img src={LOGO_URL} alt="" className="h-10 w-auto object-contain md:h-12" />
       </a>
       <div className="flex flex-wrap justify-center items-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs tracking-widest">
         <a href={`${BASE}/#menu`} className="hover:text-primary transition-colors">Menu</a>
         <a href={`${BASE}/catering`} className="hover:text-primary transition-colors">Catering</a>
-        <a href={LINKS.order} {...ext} className="hover:text-primary transition-colors">Order Online</a>
-        <a href={LINKS.reserve} {...ext} className="hover:text-primary transition-colors">Reserve</a>
+        <a href={LINKS.order} {...ext} className="hover:text-primary transition-colors">Order Online<span className="sr-only"> (opens in new tab)</span></a>
+        <a href={LINKS.reserve} {...ext} className="hover:text-primary transition-colors">Reserve<span className="sr-only"> (opens in new tab)</span></a>
       </div>
     </nav>
+    </>
   );
 }
 
@@ -30,15 +33,15 @@ export function SiteFooter() {
         <div className="flex flex-wrap justify-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs tracking-widest">
           <a href={`${BASE}/#menu`} className={link}>Menu</a>
           <a href={`${BASE}/catering`} className={link}>Catering</a>
-          <a href={LINKS.order} {...ext} className={link}>Order Online</a>
-          <a href={LINKS.reserve} {...ext} className={link}>Reservations</a>
-          <a href={LINKS.instagram} {...ext} className={link}>Instagram</a>
+          <a href={LINKS.order} {...ext} className={link}>Order Online<span className="sr-only"> (opens in new tab)</span></a>
+          <a href={LINKS.reserve} {...ext} className={link}>Reservations<span className="sr-only"> (opens in new tab)</span></a>
+          <a href={LINKS.instagram} {...ext} className={link}>Instagram<span className="sr-only"> (opens in new tab)</span></a>
         </div>
 
         <div className="flex flex-wrap justify-center gap-4 md:gap-8 font-mono text-[10px] tracking-[0.18em] text-primary">
-          <a href={LINKS.giftCardBalance} {...ext} className="hover:text-white transition-colors">GIFT CARDS: CHECK OR ADD VALUE ↗</a>
-          <a href={LINKS.rewards} {...ext} className="hover:text-white transition-colors">JOIN BINCHO BUCKS ↗</a>
-          <a href={LINKS.emailSignup} {...ext} className="hover:text-white transition-colors">EMAIL LIST ↗</a>
+          <a href={LINKS.giftCardBalance} {...ext} className="hover:text-white transition-colors">GIFT CARDS: CHECK OR ADD VALUE <span aria-hidden="true">↗</span><span className="sr-only"> (opens in new tab)</span></a>
+          <a href={LINKS.rewards} {...ext} className="hover:text-white transition-colors">JOIN BINCHO BUCKS <span aria-hidden="true">↗</span><span className="sr-only"> (opens in new tab)</span></a>
+          <a href={LINKS.emailSignup} {...ext} className="hover:text-white transition-colors">EMAIL LIST <span aria-hidden="true">↗</span><span className="sr-only"> (opens in new tab)</span></a>
         </div>
 
         <p className="text-xs leading-relaxed text-muted-foreground">
@@ -51,6 +54,7 @@ export function SiteFooter() {
         <div className="flex gap-6 font-mono text-[10px] tracking-[0.18em] text-muted-foreground">
           <a href={`${BASE}/privacy`} className="hover:text-primary">PRIVACY</a>
           <a href={`${BASE}/terms`} className="hover:text-primary">TERMS</a>
+          <a href={`${BASE}/accessibility`} className="hover:text-primary">ACCESSIBILITY</a>
         </div>
 
         <p className="font-watermark text-sm text-muted-foreground tracking-wide mt-4">Built by Studio 1801</p>
