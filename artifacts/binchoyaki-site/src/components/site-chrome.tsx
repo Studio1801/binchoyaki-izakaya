@@ -48,6 +48,11 @@ export function SiteFooter() {
           <a href={`mailto:${CONTACT.email}`} className="hover:text-primary">{CONTACT.email}</a>
         </p>
 
+        <div className="flex gap-6 font-mono text-[10px] tracking-[0.18em] text-muted-foreground">
+          <a href={`${BASE}/privacy`} className="hover:text-primary">PRIVACY</a>
+          <a href={`${BASE}/terms`} className="hover:text-primary">TERMS</a>
+        </div>
+
         <p className="font-watermark text-sm text-muted-foreground tracking-wide mt-4">Built by Studio 1801</p>
       </FadeIn>
     </footer>
