@@ -98,28 +98,34 @@ export function SiteFooter() {
             ))}
           </dl>
         </div>
-        <div className="text-[15px] md:col-span-4">
-          <p className="label text-white/70">Visit</p>
+        <div className="text-[15px] md:col-span-2">
+          <p className="label text-white/70">Explore</p>
           <ul className="mt-5 space-y-2">
             <li><a href={`${BASE}/menu`} className={link}>Menu</a></li>
             <li><a href={`${BASE}/story`} className={link}>Our Story</a></li>
             <li><a href={`${BASE}/catering`} className={link}>Catering</a></li>
+          </ul>
+        </div>
+        <div className="text-[15px] md:col-span-2">
+          <p className="label text-white/70">Order and book</p>
+          <ul className="mt-5 space-y-2">
             <li><a href={LINKS.order} {...ext} className={link}>Order online<NewTab /></a></li>
             <li><a href={LINKS.reserve} {...ext} className={link}>Reservations<NewTab /></a></li>
-            <li><a href={LINKS.giftCardBuy} {...ext} className={link}>Buy a gift card<NewTab /></a></li>
-            <li><a href={LINKS.giftCardBalance} {...ext} className={link}>Gift card balance<NewTab /></a></li>
-            <li><a href={LINKS.rewards} {...ext} className={link}>Join Bincho Bucks<NewTab /></a></li>
-            <li><a href={LINKS.emailSignup} {...ext} className={link}>Email list<NewTab /></a></li>
-            <li><a href={LINKS.instagram} {...ext} className={link}>Instagram<NewTab /></a></li>
+            <li><a href={LINKS.giftCardBuy} {...ext} className={link}>Gift cards<NewTab /></a></li>
           </ul>
         </div>
       </div>
       <div className="mt-20 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs md:flex-row md:items-center md:justify-between">
-        <p>© {new Date().getFullYear()} Takehara Concepts INC. All rights reserved.</p>
+        <div className="flex flex-wrap gap-6">
+          <a href={LINKS.rewards} {...ext} className={link}>Join Bincho Bucks<NewTab /></a>
+          <a href={LINKS.emailSignup} {...ext} className={link}>Email list<NewTab /></a>
+          <a href={LINKS.instagram} {...ext} className={link}>Instagram<NewTab /></a>
+        </div>
         <div className="flex flex-wrap gap-6">
           <a href={`${BASE}/privacy`} className={link}>Privacy</a>
           <a href={`${BASE}/terms`} className={link}>Terms</a>
           <a href={`${BASE}/accessibility`} className={link}>Accessibility</a>
+          <span>© {new Date().getFullYear()} Takehara Concepts INC.</span>
           <span>Built by Studio 1801</span>
         </div>
       </div>
