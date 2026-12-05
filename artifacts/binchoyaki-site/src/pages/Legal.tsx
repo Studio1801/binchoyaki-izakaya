@@ -1,36 +1,27 @@
-import { useEffect, type ReactNode } from 'react';
-import { SiteFooter, SiteNav } from '@/components/site-chrome';
+import type { ReactNode } from 'react';
+import { SitePage } from '@/components/site-chrome';
 import { BASE, CONTACT } from '@/lib/site';
 
 const UPDATED = 'December 2026';
 
 function LegalPage({ title, children }: { title: string; children: ReactNode }) {
-  useEffect(() => {
-    document.documentElement.classList.add('dark');
-    document.title = `${title} | Binchoyaki Sacramento`;
-    window.scrollTo(0, 0);
-  }, [title]);
-
   return (
-    <div className="relative min-h-screen bg-background text-foreground">
-      <div className="noise-overlay" />
-      <SiteNav />
-      <main id="main" className="px-6 pb-24 pt-44 md:px-12 lg:px-24">
+    <SitePage title={`${title} | Binchoyaki Sacramento`}>
+      <div className="px-5 pb-24 pt-52 md:px-10">
         <div className="mx-auto max-w-3xl">
-          <span className="font-mono text-[10px] tracking-[0.28em] text-primary">LAST UPDATED / {UPDATED.toUpperCase()}</span>
-          <h1 className="mt-8 font-serif text-6xl font-semibold uppercase leading-[0.86] tracking-[-0.05em] md:text-8xl">{title}</h1>
-          <div className="legal mt-14 space-y-8 text-sm leading-relaxed text-foreground/80 md:text-base">{children}</div>
+          <p className="label text-ash">Last updated {UPDATED}</p>
+          <h1 className="display mt-6 text-[clamp(3.5rem,8vw,7rem)] text-white">{title}</h1>
+          <div className="mt-14 space-y-8 text-[15px] leading-relaxed text-white/80 md:text-base">{children}</div>
         </div>
-      </main>
-      <SiteFooter />
-    </div>
+      </div>
+    </SitePage>
   );
 }
 
 function Block({ heading, children }: { heading: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="font-serif text-2xl text-white">{heading}</h2>
+      <h2 className="text-2xl text-white">{heading}</h2>
       <div className="mt-3 space-y-3">{children}</div>
     </section>
   );
@@ -39,19 +30,19 @@ function Block({ heading, children }: { heading: string; children: ReactNode }) 
 const contactLine = (
   <p>
     Binchoyaki, {CONTACT.street}, {CONTACT.city}. Phone {CONTACT.phone}. Email{' '}
-    <a href={`mailto:${CONTACT.email}`} className="text-primary underline underline-offset-4">{CONTACT.email}</a>.
+    <a href={`mailto:${CONTACT.email}`} className="text-white underline underline-offset-4">{CONTACT.email}</a>.
   </p>
 );
 
 const OWNER = 'Takehara Concepts INC';
 
 function H3({ children }: { children: ReactNode }) {
-  return <h3 className="pt-2 font-serif text-lg text-white">{children}</h3>;
+  return <h3 className="pt-2 text-lg text-white">{children}</h3>;
 }
 
 function List({ items }: { items: ReactNode[] }) {
   return (
-    <ul className="list-disc space-y-1 pl-5 marker:text-primary">
+    <ul className="list-disc space-y-1 pl-5 marker:text-ash">
       {items.map((item, i) => <li key={i}>{item}</li>)}
     </ul>
   );
@@ -59,7 +50,7 @@ function List({ items }: { items: ReactNode[] }) {
 
 const ext = { target: '_blank', rel: 'noreferrer' } as const;
 const NewTab = () => <span className="sr-only"> (opens in new tab)</span>;
-const linkCls = 'text-primary underline underline-offset-4';
+const linkCls = 'text-white underline underline-offset-4';
 
 export function Privacy() {
   return (
