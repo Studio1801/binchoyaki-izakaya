@@ -36,8 +36,8 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-wrap justify-center gap-4 md:gap-8 font-mono text-[10px] tracking-[0.18em] text-primary">
-          <a href={LINKS.giftCardBalance} {...ext} className="hover:text-white transition-colors">GIFT CARD BALANCE ↗</a>
-          <a href={LINKS.rewards} {...ext} className="hover:text-white transition-colors">JOIN REWARDS ↗</a>
+          <a href={LINKS.giftCardBalance} {...ext} className="hover:text-white transition-colors">GIFT CARDS: CHECK OR ADD VALUE ↗</a>
+          <a href={LINKS.rewards} {...ext} className="hover:text-white transition-colors">JOIN BINCHO BUCKS ↗</a>
           <a href={LINKS.emailSignup} {...ext} className="hover:text-white transition-colors">EMAIL LIST ↗</a>
         </div>
 
