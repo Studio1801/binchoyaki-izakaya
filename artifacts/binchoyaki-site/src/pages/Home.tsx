@@ -11,6 +11,21 @@ import SANDWICH_URL from '@assets/binchoyaki/photos/skewer-platter-overhead.jpg'
 import GRILL_URL from '@assets/binchoyaki/photos/dining-room-koi-mural.jpg';
 import DINING_URL from '@assets/binchoyaki/dining.jpg';
 import CRAIG_URL from '@assets/binchoyaki/craig.jpg';
+import SKEWER_CLOSE_URL from '@assets/binchoyaki/photos/skewers-closeup-shishito-shiitake.jpg';
+import TACOS_URL from '@assets/binchoyaki/photos/tempura-tacos.jpg';
+import TACO_CLOSE_URL from '@assets/binchoyaki/photos/tempura-taco-closeup.jpg';
+import SASHIMI_URL from '@assets/binchoyaki/photos/sashimi-platter.jpg';
+import ONIGIRI_URL from '@assets/binchoyaki/photos/yaki-onigiri.jpg';
+import PEPPERS_URL from '@assets/binchoyaki/photos/shishito-peppers-bonito.jpg';
+import KARAAGE_URL from '@assets/binchoyaki/photos/karaage.jpg';
+import TRIO_URL from '@assets/binchoyaki/photos/appetizer-trio-tuna-tomato.jpg';
+import UNI_URL from '@assets/binchoyaki/photos/uni-ikura-noodles.jpg';
+import CURRY_URL from '@assets/binchoyaki/photos/curry-udon-shrimp-tempura.jpg';
+import SPREAD_URL from '@assets/binchoyaki/photos/table-spread-overhead.jpg';
+import COUNTER_URL from '@assets/binchoyaki/photos/counter-seats-tulips.jpg';
+import STOREFRONT_URL from '@assets/binchoyaki/photos/storefront-night.jpg';
+import SAKE_URL from '@assets/binchoyaki/photos/rihaku-nigori-sake.jpg';
+import TEAPOT_URL from '@assets/binchoyaki/photos/teapot.jpg';
 
 // Highlights from the 2026 dinner and lunch menus. Full menus are linked as PDFs.
 const menuHighlights = [
@@ -33,6 +48,25 @@ const menuHighlights = [
   { category: 'Lunch Sets', name: 'Karaage Chicken', description: 'Japanese style fried chicken, kewpie mayo, shichimi pepper. With salad, rice, miso soup, potato salad, pickles.', price: '$22' },
 ];
 const menuCategories = [...new Set(menuHighlights.map((item) => item.category))];
+const categoryPhotos: Record<string, { src: string; alt: string }> = {
+  'Sara Plates': { src: TACOS_URL, alt: 'Beeru ebi tacos with cabbage and microgreens' },
+  'Shime Rice': { src: ONIGIRI_URL, alt: 'Two grilled yakiniku onigiri' },
+  'Shime Noodles': { src: CURRY_URL, alt: 'Curry udon with shrimp tempura' },
+  'Lunch Sets': { src: SKEWER_CLOSE_URL, alt: 'Yakitori, stuffed shiitake, and shishito peppers' },
+};
+
+// The grill line: a slow strip of plates, like skewers moving along the binchotan.
+const grillLine = [
+  { src: SKEWER_CLOSE_URL, label: 'Yakitori / shiitake / shishito' },
+  { src: SASHIMI_URL, label: 'Sashimi' },
+  { src: PEPPERS_URL, label: 'Blistered peppers' },
+  { src: TACO_CLOSE_URL, label: 'Beeru ebi tacos' },
+  { src: KARAAGE_URL, label: 'Tori karapon' },
+  { src: TRIO_URL, label: 'Small plates' },
+  { src: UNI_URL, label: 'Uni and ikura' },
+  { src: SPREAD_URL, label: 'For the table' },
+  { src: TEAPOT_URL, label: 'Tea service' },
+];
 
 export default function Home() {
   const { scrollYProgress } = useScroll();
@@ -143,6 +177,24 @@ export default function Home() {
                 className="w-full h-full object-cover contrast-110"
               />
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Grill Line (signature photo strip) */}
+      <section aria-label="Dishes from the Binchoyaki kitchen" className="border-y border-white/10 bg-[#1d1917] py-10 md:py-14">
+        <div className="mb-6 flex items-center justify-between px-6 md:px-12 lg:px-24">
+          <span className="font-mono text-[10px] tracking-[0.28em] text-primary">OFF THE BINCHOTAN</span>
+          <span className="hidden font-mono text-[10px] tracking-[0.28em] text-white/40 sm:block">2226 10TH ST / SACRAMENTO</span>
+        </div>
+        <div className="grill-line overflow-hidden">
+          <div className="grill-line-track flex w-max gap-3 md:gap-4">
+            {[...grillLine, ...grillLine].map((photo, index) => (
+              <figure key={index} className="shrink-0" aria-hidden={index >= grillLine.length}>
+                <img src={photo.src} alt={index < grillLine.length ? photo.label : ''} loading="lazy" className="h-[260px] w-auto object-cover md:h-[400px]" />
+                <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">{photo.label}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
@@ -269,6 +321,11 @@ export default function Home() {
           <div className="mt-14 grid gap-x-12 gap-y-12 md:mt-20 md:grid-cols-2 md:gap-x-16 md:gap-y-16">
             {menuCategories.map((category, index) => (
               <FadeIn key={category} delay={index * 0.05}>
+                {categoryPhotos[category] && (
+                  <div className="mb-6 aspect-[16/10] overflow-hidden">
+                    <img src={categoryPhotos[category].src} alt={categoryPhotos[category].alt} loading="lazy" className="h-full w-full object-cover" />
+                  </div>
+                )}
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-[10px] tracking-[0.22em] text-primary uppercase">{category}</span>
                   <span className="h-px flex-1 bg-white/10" />
@@ -305,7 +362,6 @@ export default function Home() {
 
       {/* Vibe Section */}
       <section className="py-24 md:py-40 px-6 md:px-12 lg:px-24 bg-card relative overflow-hidden">
-        <div className="absolute -left-1/4 -top-1/4 w-[150%] h-[150%] pointer-events-none opacity-20 filter blur-[100px] rounded-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 to-transparent" />
         
         <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
           <div className="lg:col-span-7 order-2 lg:order-1 relative h-[50vh] md:h-[80vh] w-full mt-8 lg:mt-0 overflow-hidden">
@@ -343,6 +399,33 @@ export default function Home() {
                 </a>
             </FadeIn>
           </div>
+        </div>
+
+        <div className="relative z-10 mx-auto mt-16 grid max-w-6xl grid-cols-2 gap-3 md:mt-24 md:grid-cols-12 md:gap-4">
+          <FadeIn className="col-span-2 md:col-span-7">
+            <figure>
+              <div className="aspect-[4/3] overflow-hidden">
+                <img src={COUNTER_URL} alt="Counter seats facing the open kitchen" loading="lazy" className="h-full w-full object-cover" />
+              </div>
+              <figcaption className="mt-3 font-mono text-[10px] tracking-[0.2em] text-white/50">THE COUNTER / FRONT ROW TO THE GRILL</figcaption>
+            </figure>
+          </FadeIn>
+          <FadeIn delay={0.1} className="md:col-span-5 md:mt-24">
+            <figure>
+              <div className="aspect-[3/4] overflow-hidden">
+                <img src={STOREFRONT_URL} alt="Binchoyaki storefront at night on 10th Street" loading="lazy" className="h-full w-full object-cover" />
+              </div>
+              <figcaption className="mt-3 font-mono text-[10px] tracking-[0.2em] text-white/50">10TH STREET / AFTER DARK</figcaption>
+            </figure>
+          </FadeIn>
+          <FadeIn delay={0.2} className="md:col-span-4 md:col-start-3 md:-mt-32">
+            <figure>
+              <div className="aspect-[3/4] overflow-hidden">
+                <img src={SAKE_URL} alt="Rihaku nigori sake" loading="lazy" className="h-full w-full object-cover" />
+              </div>
+              <figcaption className="mt-3 font-mono text-[10px] tracking-[0.2em] text-white/50">SAKE / NIGORI</figcaption>
+            </figure>
+          </FadeIn>
         </div>
       </section>
 
