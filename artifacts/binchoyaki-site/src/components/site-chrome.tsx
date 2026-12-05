@@ -52,7 +52,6 @@ export function SiteNav() {
             })}
           </ul>
           <div className="order-2 flex items-center gap-5 md:order-3">
-            <a href={LINKS.giftCardBuy} {...ext} className="hidden text-[15px] underline-offset-4 hover:underline lg:inline">Gift cards<NewTab /></a>
             <a href={LINKS.order} {...ext} className="hidden text-[15px] underline-offset-4 hover:underline sm:inline">Order online<NewTab /></a>
             <PillButton href={LINKS.reserve} external>Reserve</PillButton>
           </div>
