@@ -52,6 +52,7 @@ export function SiteNav() {
             })}
           </ul>
           <div className="order-2 flex items-center gap-5 md:order-3">
+            <a href={LINKS.giftCardBuy} {...ext} className="hidden text-[15px] underline-offset-4 hover:underline lg:inline">Gift cards<NewTab /></a>
             <a href={LINKS.order} {...ext} className="hidden text-[15px] underline-offset-4 hover:underline sm:inline">Order online<NewTab /></a>
             <PillButton href={LINKS.reserve} external>Reserve</PillButton>
           </div>
@@ -106,7 +107,8 @@ export function SiteFooter() {
             <li><a href={`${BASE}/catering`} className={link}>Catering</a></li>
             <li><a href={LINKS.order} {...ext} className={link}>Order online<NewTab /></a></li>
             <li><a href={LINKS.reserve} {...ext} className={link}>Reservations<NewTab /></a></li>
-            <li><a href={LINKS.giftCardBalance} {...ext} className={link}>Gift cards: check or add value<NewTab /></a></li>
+            <li><a href={LINKS.giftCardBuy} {...ext} className={link}>Buy a gift card<NewTab /></a></li>
+            <li><a href={LINKS.giftCardBalance} {...ext} className={link}>Gift card balance<NewTab /></a></li>
             <li><a href={LINKS.rewards} {...ext} className={link}>Join Bincho Bucks<NewTab /></a></li>
             <li><a href={LINKS.emailSignup} {...ext} className={link}>Email list<NewTab /></a></li>
             <li><a href={LINKS.instagram} {...ext} className={link}>Instagram<NewTab /></a></li>

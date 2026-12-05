@@ -4,6 +4,7 @@ export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const LINKS = {
   order: 'https://order.toasttab.com/online/binchoyaki-2226-10th-st',
   reserve: 'https://resy.com/cities/sacramento-ca/venues/binchoyaki',
+  giftCardBuy: 'https://order.toasttab.com/egiftcards/binchoyaki-2226-10th-st',
   giftCardBalance: 'https://www.toasttab.com/binchoyaki-2226-10th-st/findcard',
   rewards: 'https://www.toasttab.com/binchoyaki-2226-10th-st/rewardsSignup',
   emailSignup: 'https://www.toasttab.com/binchoyaki-2226-10th-st/marketing-signup',

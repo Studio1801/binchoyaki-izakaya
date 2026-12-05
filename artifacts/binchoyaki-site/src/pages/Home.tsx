@@ -166,6 +166,18 @@ export default function Home() {
         </FadeIn>
       </section>
 
+      {/* Gift cards band */}
+      <section className="flex flex-col items-start justify-between gap-8 border-y border-white/10 px-5 py-14 md:flex-row md:items-center md:px-10">
+        <div>
+          <h2 className="display-md text-[clamp(1.9rem,3.4vw,3rem)] text-white">Give a night at the grill.</h2>
+          <p className="mt-3 max-w-md text-ash">Digital gift cards from $5 to $500, sent by email or text, today or on the day you choose.</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <PillButton href={LINKS.giftCardBuy} external>Buy a gift card</PillButton>
+          <PillButton href={LINKS.giftCardBalance} external tone="outline-light">Check a balance</PillButton>
+        </div>
+      </section>
+
       {/* Visit: hours dominate, rotated label down the left */}
       <section className="bg-concrete px-5 py-24 text-sumi md:px-10 md:py-32">
         <div className="grid gap-14 md:grid-cols-12">
