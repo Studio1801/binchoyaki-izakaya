@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Yuji+Syuku&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -40,18 +40,19 @@
   --color-destructive-foreground: hsl(var(--destructive-foreground));
   --color-destructive-border: var(--destructive-border);
 
-  --font-sans: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
-  --font-serif: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
-  --font-mono: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
-  --font-watermark: 'Zen Kaku Gothic New', sans-serif;
+  --font-sans: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --font-serif: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --font-mono: 'Shippori Mincho', 'Hiragino Mincho ProN', serif;
+  --font-watermark: 'Shippori Mincho', serif;
   --font-jp: 'Shippori Mincho', serif;
+  --font-brush: 'Yuji Syuku', 'Shippori Mincho', serif;
 
-  /* Chopstick sleeve palette: one job each */
-  --color-sumi: #131110;     /* dark bands, text on light */
-  --color-concrete: #e4e1dc; /* light bands */
-  --color-ember: #e5582a;    /* buttons only */
-  --color-ash: #a39c94;      /* secondary text on dark */
-  --color-slate: #5e5953;    /* secondary text on light */
+  /* Washi and ai (indigo) palette: one job each */
+  --color-sumi: #15202a;     /* ai indigo: dark bands, text on paper */
+  --color-concrete: #ede9e2; /* washi paper: light bands */
+  --color-ember: #a3352c;    /* shu seal red: primary action only */
+  --color-ash: #b3ada4;      /* secondary text on indigo */
+  --color-slate: #625c55;    /* secondary text on paper */
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -167,7 +168,12 @@ img.object-cover { background-color: #221d19; }
 .grill-line.is-paused .grill-line-track { animation-play-state: paused; }
 
 /* Display type: crushed leading, tight tracking, weight 400 */
-.display { font-weight: 400; line-height: 0.9; letter-spacing: -0.045em; }
-.display-md { font-weight: 400; line-height: 1; letter-spacing: -0.025em; }
+.display { font-weight: 500; line-height: 1.02; letter-spacing: -0.02em; }
+.display-md { font-weight: 500; line-height: 1.12; letter-spacing: -0.01em; }
 .label { font-size: 0.6875rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; }
 .noise-overlay { display: none; }
+
+/* Vertical Japanese labels */
+.tate { writing-mode: vertical-rl; text-orientation: mixed; }
+.brush { font-family: var(--font-brush); font-weight: 400; line-height: 1; }
+body { font-feature-settings: "palt"; }

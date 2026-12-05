@@ -33,9 +33,10 @@ type Page =
   | { kind: 'notes' }
   | { kind: 'end' };
 
-/* Rough height of a dish line, so each page is filled like a printed menu. */
-const weight = (d: Dish) => 1 + (d.desc && d.desc.length > 62 ? 0.45 : 0) + (d.add?.length ?? 0) * 0.3;
-const CAPACITY = 10;
+/* Estimated printed height of a dish (px at the fixed page size), so pages fill evenly and never overflow. */
+const PAGE_H = 820;
+const weight = (d: Dish) => 28 + (d.desc ? Math.ceil(d.desc.length / 64) * 20 : 0) + (d.add?.length ?? 0) * 19 + 18;
+const CAPACITY = 600;
 
 function buildPages(sections: Section[]): Page[] {
   const pages: Page[] = [{ kind: 'cover' }, { kind: 'contents' }];
@@ -48,7 +49,7 @@ function buildPages(sections: Section[]): Page[] {
     let cont = false;
     for (const dish of section.dishes) {
       const w = weight(dish);
-      if (used + w > CAPACITY && chunk.length) {
+      if (used + w > CAPACITY - (cont ? 34 : 0) && chunk.length) {
         pages.push({ kind: 'dishes', section, dishes: chunk, cont });
         chunk = []; used = 0; cont = true;
       }
@@ -113,16 +114,27 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
     );
   } else if (page.kind === 'title') {
     const photo = photos[page.section.id];
+    if (photo) {
+      return (
+        <div className={`relative overflow-hidden bg-sumi ${fill ? 'h-full' : 'min-h-[620px]'}`}>
+          <img src={photo.src} alt={photo.alt} className="absolute inset-0 h-full w-full object-cover opacity-80" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-sumi via-sumi/30 to-sumi/10" />
+          {page.section.jp && <span lang="ja" aria-hidden="true" className="brush tate absolute right-8 top-8 text-[clamp(4.5rem,8vw,7.5rem)] text-white">{page.section.jp}</span>}
+          <div className="absolute inset-x-8 bottom-10 text-white md:inset-x-10">
+            <p className="text-[11px] uppercase tracking-[0.3em] text-white/75">Binchoyaki · {book === 'dinner' ? 'Dinner' : 'Lunch'}</p>
+            <h2 className="display mt-3 text-[clamp(2.25rem,3.6vw,3.5rem)]">{page.section.title}</h2>
+            {page.section.note && <p className="mt-3 max-w-xs text-[15px] text-white/80">{page.section.note}</p>}
+          </div>
+        </div>
+      );
+    }
     body = (
       <div className="flex h-full flex-col">
         <RunningHead book={book} side={side} title={page.section.title} />
-        <div className="mt-8 flex flex-1 flex-col justify-between">
-          <div>
-            {page.section.jp && <span lang="ja" aria-hidden="true" className={`block font-[family-name:var(--font-jp)] text-7xl ${ink}`}>{page.section.jp}</span>}
-            <h2 className={`display mt-6 text-[clamp(2.75rem,4.4vw,4.5rem)] ${ink}`}>{page.section.title}</h2>
-            {page.section.note && <p className={`mt-4 max-w-xs text-[15px] ${faded}`}>{page.section.note}</p>}
-          </div>
-          {photo && <img src={photo.src} alt={photo.alt} className="mt-6 aspect-[4/3] w-full object-cover" />}
+        <div className="flex flex-1 flex-col justify-center">
+          {page.section.jp && <span lang="ja" aria-hidden="true" className={`brush block text-8xl ${ink}`}>{page.section.jp}</span>}
+          <h2 className={`display mt-8 text-[clamp(2.25rem,3.6vw,3.5rem)] ${ink}`}>{page.section.title}</h2>
+          {page.section.note && <p className={`mt-4 max-w-xs text-[15px] ${faded}`}>{page.section.note}</p>}
         </div>
       </div>
     );
@@ -170,7 +182,7 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#e9e5df] px-8 pb-14 pt-8 md:px-10 ${fill ? 'h-full' : 'min-h-[620px]'} ${gutter}`}>
+    <div className={`relative overflow-hidden bg-[#f3f0ea] px-8 pb-14 pt-8 md:px-10 ${fill ? 'h-full' : 'min-h-[620px]'} ${gutter}`}>
       {body}
       {page.kind !== 'cover' && page.kind !== 'end' && <Folio n={index + 1} side={side} />}
     </div>
@@ -258,7 +270,7 @@ export default function Menu() {
   }, [at, goTo, step, view]);
 
   const pageProps = { book, pages, onJump: goTo };
-  const blank = <div className="h-full bg-[#e9e5df]" />;
+  const blank = <div className="h-full bg-[#f3f0ea]" />;
   const render = (i: number, side: 'left' | 'right') => (pages[i] ? <PageView page={pages[i]} index={i} side={side} {...pageProps} /> : blank);
 
   // During a forward turn the new right page sits underneath; backward, the new left page does.
@@ -270,9 +282,9 @@ export default function Menu() {
 
   return (
     <SitePage title="Menu | Binchoyaki Sacramento">
-      <section className="px-5 pb-20 pt-40 md:px-10 md:pt-44">
+      <section className="bg-sumi px-5 pb-20 pt-14 text-white md:px-10 md:pt-20">
         <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6">
-          <h1 className="display text-[clamp(3.5rem,8vw,7.5rem)] text-white">Menu</h1>
+          <div className="flex items-end gap-5"><span lang="ja" aria-hidden="true" className="brush tate text-5xl text-white/85">品書</span><h1 className="display text-[clamp(3rem,6vw,5.5rem)] text-white">Menu</h1></div>
           <div className="flex flex-wrap items-center gap-3">
             <div role="group" aria-label="Choose a menu" className="flex gap-2">
               {(['dinner', 'lunch'] as const).map((b) => (
@@ -294,13 +306,13 @@ export default function Menu() {
           <div className="mx-auto mt-14 max-w-6xl">
             <div aria-roledescription="menu book" aria-label={`${book === 'dinner' ? 'Dinner' : 'Lunch'} menu`} className="relative mx-auto [perspective:2400px]">
               {/* Page edges: stacked hairlines suggest the book's thickness */}
-              <div aria-hidden="true" className="pointer-events-none absolute -bottom-[6px] left-[6px] right-[6px] top-[6px] border border-[#cfcac2] bg-[#dcd7d0]" />
-              <div aria-hidden="true" className="pointer-events-none absolute -bottom-[3px] left-[3px] right-[3px] top-[3px] border border-[#d6d1ca] bg-[#e2ded8]" />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-[6px] left-[6px] right-[6px] top-[6px] border border-[#cfc9bf] bg-[#ddd7cd]" />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-[3px] left-[3px] right-[3px] top-[3px] border border-[#d9d3ca] bg-[#e8e3da]" />
 
               {wide ? (
-                <div className="relative grid h-[min(80svh,860px)] min-h-[700px] grid-cols-2">
-                  <div className="relative">{render(leftIndex, 'left')}</div>
-                  <div className="relative">{render(rightIndex, 'right')}</div>
+                <div className="relative grid grid-cols-2 [grid-template-rows:100%]" style={{ height: PAGE_H }}>
+                  <div className="relative min-h-0 overflow-hidden">{render(leftIndex, 'left')}</div>
+                  <div className="relative min-h-0 overflow-hidden">{render(rightIndex, 'right')}</div>
                   <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-sumi/15" />
                   {turn && (
                     <div
