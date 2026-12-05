@@ -29,14 +29,9 @@ export function PillButton({ href, children, external = false, tone = 'ember' }:
   );
 }
 
-/** Vertical section label: Japanese title with a small English name beside it. */
-export function TateLabel({ jp, en, light = false, className = '' }: { jp: string; en: string; light?: boolean; className?: string }) {
-  return (
-    <div className={`flex items-start gap-2 ${className}`}>
-      <span lang="ja" aria-hidden="true" className={`tate text-[22px] tracking-[0.3em] md:text-[26px] ${light ? 'text-white' : 'text-sumi'}`}>{jp}</span>
-      <span className={`tate text-[10px] uppercase tracking-[0.3em] ${light ? 'text-ash' : 'text-slate'}`}>{en}</span>
-    </div>
-  );
+/** Small section label (English only). */
+export function TateLabel({ en, light = false, className = '' }: { jp?: string; en: string; light?: boolean; className?: string }) {
+  return <p className={`label ${light ? 'text-ash' : 'text-slate'} ${className}`}>{en}</p>;
 }
 
 /**
@@ -48,40 +43,26 @@ export function SiteNav() {
   return (
     <>
       <a href="#main" className="skip-link">SKIP TO CONTENT</a>
-      <header className="relative z-40 bg-concrete px-5 pb-6 pt-6 text-sumi md:px-10 md:pt-8">
-        <nav aria-label="Main" className="relative flex items-start justify-between gap-6">
-          <p className="hidden pt-1 text-[11px] tracking-[0.4em] text-slate md:block md:tate">SACRAMENTO · 10TH ST</p>
-
-          <a href={`${BASE}/`} aria-label="Binchoyaki home" className="md:absolute md:left-1/2 md:-translate-x-1/2">
-            <img src={LOGO_DARK} alt="" className="h-14 w-auto md:h-24" />
+      <header className="relative z-40 bg-concrete px-5 py-5 text-sumi md:px-10 md:py-6">
+        <nav aria-label="Main" className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+          <a href={`${BASE}/`} aria-label="Binchoyaki home" className="shrink-0">
+            <img src={LOGO_DARK} alt="" className="h-12 w-auto md:h-14" />
           </a>
-
-          <div className="flex items-start gap-5 md:gap-7">
-            <ul className="hidden gap-5 md:flex md:flex-row-reverse">
-              {pages.map((page) => {
-                const current = location === page.href;
-                return (
-                  <li key={page.href}>
-                    <a href={`${BASE}${page.href}`} aria-current={current ? 'page' : undefined} className="group flex gap-1.5">
-                      <span lang="ja" aria-hidden="true" className={`tate text-[15px] tracking-[0.25em] ${current ? 'text-ember' : 'group-hover:text-ember'}`}>{page.jp}</span>
-                      <span className={`tate text-[10px] uppercase tracking-[0.25em] ${current ? 'text-sumi' : 'text-slate'}`}>{page.en}</span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="flex flex-col items-end gap-3">
-              <PillButton href={LINKS.reserve} external>Reserve</PillButton>
-              <a href={LINKS.order} {...ext} className="text-sm underline underline-offset-4">Order online<NewTab /></a>
-            </div>
+          <ul className="order-3 flex w-full gap-6 text-[15px] md:order-2 md:w-auto md:gap-9">
+            {pages.map((page) => {
+              const current = location === page.href;
+              return (
+                <li key={page.href}>
+                  <a href={`${BASE}${page.href}`} aria-current={current ? 'page' : undefined} className={`border-b pb-1 transition-colors ${current ? 'border-sumi' : 'border-transparent hover:border-sumi/50'}`}>{page.en}</a>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="order-2 flex items-center gap-5 md:order-3">
+            <a href={LINKS.order} {...ext} className="hidden text-[15px] underline-offset-4 hover:underline sm:inline">Order online<NewTab /></a>
+            <PillButton href={LINKS.reserve} external>Reserve</PillButton>
           </div>
         </nav>
-        {/* Phone: page names in a row */}
-        <ul className="mt-5 flex gap-6 border-t border-sumi/15 pt-4 text-[15px] md:hidden">
-          {pages.map((page) => (
-            <li key={page.href}><a href={`${BASE}${page.href}`} aria-current={location === page.href ? 'page' : undefined} className={location === page.href ? 'underline underline-offset-4' : ''}>{page.en}</a></li>
-          ))}
-        </ul>
       </header>
     </>
   );
@@ -150,20 +131,18 @@ export function SitePage({ title, children }: { title: string; children: ReactNo
 }
 
 /** Inner page header: vertical label, title on paper, wide photo below. */
-export function PageHero({ image, alt, title, intro, jp, en, brush, position = 'center' }: { image: string; alt: string; title: ReactNode; intro?: ReactNode; jp: string; en: string; brush?: string; position?: string }) {
+export function PageHero({ image, alt, title, intro, en, position = 'center' }: { image: string; alt: string; title: ReactNode; intro?: ReactNode; en: string; position?: string }) {
   return (
     <section>
-      <div className="grid gap-8 px-5 pb-14 pt-10 md:grid-cols-12 md:px-10 md:pt-16">
-        <TateLabel jp={jp} en={en} className="md:col-span-2" />
-        <div className="md:col-span-8">
+      <div className="px-5 pb-14 pt-10 md:px-10 md:pt-16">
+        <TateLabel en={en} />
+        <div className="mt-5 max-w-4xl">
           <h1 className="display text-[clamp(2.75rem,6vw,5.5rem)]">{title}</h1>
           {intro && <div className="mt-6 max-w-2xl text-lg leading-relaxed text-slate">{intro}</div>}
         </div>
       </div>
       <div className="relative h-[62svh] min-h-[380px] overflow-hidden">
         <img src={image} alt={alt} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: position }} />
-        {brush && <div aria-hidden="true" className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-black/45 to-transparent" />}
-        {brush && <span lang="ja" aria-hidden="true" className="brush tate absolute right-6 top-8 text-[clamp(3.5rem,8vw,7.5rem)] text-white md:right-14">{brush}</span>}
       </div>
     </section>
   );

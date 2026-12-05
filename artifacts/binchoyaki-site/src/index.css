@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Yuji+Syuku&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -45,7 +45,6 @@
   --font-mono: 'Shippori Mincho', 'Hiragino Mincho ProN', serif;
   --font-watermark: 'Shippori Mincho', serif;
   --font-jp: 'Shippori Mincho', serif;
-  --font-brush: 'Yuji Syuku', 'Shippori Mincho', serif;
 
   /* Washi and ai (indigo) palette: one job each */
   --color-sumi: #15202a;     /* ai indigo: dark bands, text on paper */

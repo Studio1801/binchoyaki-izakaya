@@ -133,7 +133,6 @@ export default function Catering() {
         <div className="absolute inset-0">
           <img src={HERO_URL} alt="A Binchoyaki spread of skewers, tacos, salad, and noodles" className="h-full w-full object-cover opacity-60" />
           <div className="absolute inset-0 bg-gradient-to-t from-sumi via-sumi/50 to-sumi/30" />
-          <span lang="ja" aria-hidden="true" className="brush tate absolute right-6 top-10 text-[clamp(4rem,8vw,7.5rem)] text-white md:right-14">仕出し</span>
         </div>
         <div className="relative z-10 mx-auto w-full max-w-6xl">
           <FadeIn>

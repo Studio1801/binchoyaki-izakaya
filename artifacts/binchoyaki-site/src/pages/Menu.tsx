@@ -119,7 +119,6 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
         <div className={`relative overflow-hidden bg-sumi ${fill ? 'h-full' : 'min-h-[620px]'}`}>
           <img src={photo.src} alt={photo.alt} className="absolute inset-0 h-full w-full object-cover opacity-80" />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-sumi via-sumi/30 to-sumi/10" />
-          {page.section.jp && <span lang="ja" aria-hidden="true" className="brush tate absolute right-8 top-8 text-[clamp(4.5rem,8vw,7.5rem)] text-white">{page.section.jp}</span>}
           <div className="absolute inset-x-8 bottom-10 text-white md:inset-x-10">
             <p className="text-[11px] uppercase tracking-[0.3em] text-white/75">Binchoyaki · {book === 'dinner' ? 'Dinner' : 'Lunch'}</p>
             <h2 className="display mt-3 text-[clamp(2.25rem,3.6vw,3.5rem)]">{page.section.title}</h2>
@@ -132,7 +131,6 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
       <div className="flex h-full flex-col">
         <RunningHead book={book} side={side} title={page.section.title} />
         <div className="flex flex-1 flex-col justify-center">
-          {page.section.jp && <span lang="ja" aria-hidden="true" className={`brush block text-8xl ${ink}`}>{page.section.jp}</span>}
           <h2 className={`display mt-8 text-[clamp(2.25rem,3.6vw,3.5rem)] ${ink}`}>{page.section.title}</h2>
           {page.section.note && <p className={`mt-4 max-w-xs text-[15px] ${faded}`}>{page.section.note}</p>}
         </div>
@@ -284,7 +282,7 @@ export default function Menu() {
     <SitePage title="Menu | Binchoyaki Sacramento">
       <section className="bg-sumi px-5 pb-20 pt-14 text-white md:px-10 md:pt-20">
         <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6">
-          <div className="flex items-end gap-5"><span lang="ja" aria-hidden="true" className="brush tate text-5xl text-white/85">品書</span><h1 className="display text-[clamp(3rem,6vw,5.5rem)] text-white">Menu</h1></div>
+          <div className="flex items-end gap-5"><h1 className="display text-[clamp(3rem,6vw,5.5rem)] text-white">Menu</h1></div>
           <div className="flex flex-wrap items-center gap-3">
             <div role="group" aria-label="Choose a menu" className="flex gap-2">
               {(['dinner', 'lunch'] as const).map((b) => (
