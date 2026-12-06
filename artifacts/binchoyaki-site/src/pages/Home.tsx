@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FadeIn } from '@/components/fade-in';
 import { SiteFooter, SiteNav } from '@/components/site-chrome';
-import { CONTACT, HOURS, LINKS } from '@/lib/site';
+import { BASE, CONTACT, HOURS, LINKS } from '@/lib/site';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
 import HERO_URL from '@assets/binchoyaki/photos/full-table-spread-overhead.jpg';
@@ -241,7 +241,7 @@ export default function Home() {
                 <h3 className="font-serif text-3xl text-white">Tokiko Sawada</h3>
                 <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-primary">General Manager / Co-owner</p>
                 <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground">
-                  Born in Japan and raised in Southern California, Tokiko brings pastry training and years of guest-facing experience to the room. Her care shapes the pace, welcome, and details of the Binchoyaki experience.
+                  A Le Cordon Bleu graduate with 14 years spanning sous chef, pastry chef, and management roles across Orange County, LA, and beyond. She is the reason the whole operation runs as smoothly as it does.
                 </p>
               </div>
             </FadeIn>
@@ -261,7 +261,7 @@ export default function Home() {
                 <h3 className="font-serif text-3xl text-white">Craig Takehara</h3>
                 <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-primary">Chef / Owner</p>
                 <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground">
-                  A Sacramento native, Craig trained across French and Japanese kitchens before bringing his craft home. He treats the binchotan grill as both science and theater, building a menu with precision and personality.
+                  Craig trained at Le Cordon Bleu, worked across a range of kitchens, and studied sumiyaki in Japan. His efforts earned a James Beard Award semifinalist nod for Best Chef: California.
                 </p>
               </div>
             </FadeIn>
@@ -398,7 +398,7 @@ export default function Home() {
             </FadeIn>
             <FadeIn delay={0.3}>
                 <a
-                  href="#menu"
+                  href={`${BASE}/menu`}
                 className="inline-flex items-center gap-3 font-mono text-sm text-primary uppercase tracking-widest hover:text-white transition-colors"
               >
                 View the Menu <span aria-hidden="true">↗</span>
