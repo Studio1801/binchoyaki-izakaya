@@ -177,18 +177,22 @@ export default function Catering() {
       </section>
 
       {/* Photo collage */}
-      <section aria-label="Catering dishes" className="grid grid-cols-2 gap-1 md:grid-cols-4">
-        {[
-          { src: PLATTER_URL, alt: 'A platter of yakitori and vegetable skewers', label: 'Off the grill' },
-          { src: TACOS_URL, alt: 'Beeru ebi tacos', label: 'Beeru ebi tacos' },
-          { src: PEPPERS_URL, alt: 'Blistered shishito peppers', label: 'Blistered peppers' },
-          { src: TRIO_URL, alt: 'Tuna, pickled greens, and tomatoes', label: 'Small plates' },
-        ].map((p) => (
-          <figure key={p.label} className="group relative aspect-square overflow-hidden">
-            <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover saturate-[1.1] transition-transform duration-700 group-hover:scale-105" />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-4 pb-3 pt-10 font-mono text-[10px] uppercase tracking-[0.2em] text-white/90">{p.label}</figcaption>
-          </figure>
-        ))}
+      <section aria-label="Catering dishes" className="px-6 pb-16 pt-16 md:px-12 md:pb-24 md:pt-20 lg:px-24">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-6">
+          {[
+            { src: PLATTER_URL, alt: 'A platter of yakitori and vegetable skewers', label: 'Off the grill' },
+            { src: TACOS_URL, alt: 'Beeru ebi tacos', label: 'Beeru ebi tacos' },
+            { src: PEPPERS_URL, alt: 'Blistered shishito peppers', label: 'Blistered peppers' },
+            { src: TRIO_URL, alt: 'Tuna, pickled greens, and tomatoes', label: 'Small plates' },
+          ].map((p) => (
+            <figure key={p.label} className="group">
+              <div className="aspect-[4/5] overflow-hidden bg-card">
+                <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover saturate-[1.1] transition-transform duration-700 group-hover:scale-105" />
+              </div>
+              <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{p.label}</figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
 
       {/* Jump links */}

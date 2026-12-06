@@ -16,20 +16,15 @@ import SASHIMI_URL from '@assets/binchoyaki/photos/sashimi-platter.jpg';
 import KARAAGE_URL from '@assets/binchoyaki/photos/karaage.jpg';
 import PEPPERS_URL from '@assets/binchoyaki/photos/shishito-peppers-bonito.jpg';
 import TRIO_URL from '@assets/binchoyaki/photos/appetizer-trio-tuna-tomato.jpg';
-import SKEWERS_URL from '@assets/binchoyaki/photos/skewers-closeup-shishito-shiitake.jpg';
-import UNI_URL from '@assets/binchoyaki/photos/uni-ikura-noodles.jpg';
 import TACO_CLOSE_URL from '@assets/binchoyaki/photos/tempura-taco-closeup.jpg';
-import SAKE_URL from '@assets/binchoyaki/photos/rihaku-nigori-sake.jpg';
 
 const plates = [
-  { src: SKEWERS_URL, alt: 'Yakitori, stuffed shiitake, and shishito peppers', name: 'Off the binchotan', price: '', span: 'md:col-span-2 md:row-span-2' },
-  { src: TACO_CLOSE_URL, alt: 'Beeru ebi taco close up', name: 'Beeru Ebi Tacos', price: '15', span: '' },
-  { src: PEPPERS_URL, alt: 'Blistered shishito peppers with bonito flakes', name: 'Blistered Peppers', price: '16', span: '' },
-  { src: KARAAGE_URL, alt: 'Tori karapon fried chicken', name: 'Tori Karapon', price: '21', span: '' },
-  { src: UNI_URL, alt: 'Noodles with uni and ikura', name: 'From the specials', price: '', span: 'md:row-span-2' },
-  { src: SASHIMI_URL, alt: 'Sashimi platter', name: 'Sashimi', price: '32 / 45', span: '' },
-  { src: ONIGIRI_URL, alt: 'Grilled yakiniku onigiri', name: 'Yakiniku Onigiri', price: '8', span: '' },
-  { src: SAKE_URL, alt: 'Rihaku nigori sake', name: 'Sake', price: '', span: '' },
+  { src: TACO_CLOSE_URL, alt: 'Beeru ebi taco close up', name: 'Beeru Ebi Tacos', note: 'Beer battered shrimp, kimchee aioli', price: '15' },
+  { src: PEPPERS_URL, alt: 'Blistered shishito peppers with bonito flakes', name: 'Blistered Peppers', note: 'Shishito, garlic soy, bonito flakes', price: '16' },
+  { src: KARAAGE_URL, alt: 'Tori karapon fried chicken with ponzu', name: 'Tori Karapon', note: 'Japanese fried chicken, ponzu, grain mustard', price: '21' },
+  { src: SASHIMI_URL, alt: 'Sashimi platter with edible flowers', name: 'Sashimi', note: 'Seasonal fish selections, ponzu', price: 'Half 32 / Full 45' },
+  { src: ONIGIRI_URL, alt: 'Grilled yakiniku onigiri', name: 'Yakiniku Onigiri', note: 'Sliced ribeye, tare, kewpie, nori', price: '8' },
+  { src: CURRY_URL, alt: 'Curry udon with shrimp tempura', name: 'Curry Ramen or Udon', note: 'Shrimp tempura, beef and veggie curry broth', price: '25' },
 ];
 
 type Book = 'dinner' | 'lunch';
@@ -374,7 +369,7 @@ export default function Menu() {
               <button type="button" onClick={() => goTo(at - step)} disabled={!canPrev} className="border border-white/35 px-5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-white transition-colors hover:border-white disabled:opacity-30">
                 <span aria-hidden="true">←</span> Previous
               </button>
-              <p aria-live="polite" className="text-sm text-muted-foreground">{status}</p>
+              <div className="text-center"><p aria-live="polite" className="text-sm text-white">{status}</p><p className="mt-1 hidden text-xs text-muted-foreground lg:block">Tip: use the arrow keys, or pick a section from Contents</p></div>
               <button type="button" onClick={() => goTo(at + step)} disabled={!canNext} className="border border-white/35 px-5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-white transition-colors hover:border-white disabled:opacity-30">
                 Next <span aria-hidden="true">→</span>
               </button>
@@ -383,15 +378,20 @@ export default function Menu() {
         )}
 
         <div className="mx-auto mt-24 max-w-6xl">
-          <div className="flex items-center gap-3 text-primary"><span className="h-px w-10 bg-primary" /><span className="font-mono text-[10px] tracking-[0.28em]">FROM THE KITCHEN</span></div>
-          <h2 className="mt-6 font-serif text-5xl font-semibold uppercase leading-[0.88] tracking-[-0.05em] text-white md:text-6xl">What hits <span className="text-primary italic">the table.</span></h2>
-          <div className="mt-10 grid auto-rows-[200px] grid-cols-2 gap-2 md:auto-rows-[220px] md:grid-cols-4">
+          <div className="flex items-center gap-3 text-primary"><span className="h-px w-10 bg-primary" /><span className="font-mono text-[10px] tracking-[0.28em]">FROM THE KITCHEN / MOST ORDERED</span></div>
+          <h2 className="mt-6 font-serif text-5xl font-semibold uppercase leading-[0.88] tracking-[-0.05em] text-white md:text-6xl">Guest <span className="text-primary italic">favorites.</span></h2>
+          <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {plates.map((p) => (
-              <figure key={p.name} className={`group relative overflow-hidden ${p.span}`}>
-                <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover saturate-[1.1] transition-transform duration-700 group-hover:scale-105" />
-                <figcaption className="absolute inset-x-0 bottom-0 flex items-baseline justify-between gap-2 bg-gradient-to-t from-black/85 to-transparent px-4 pb-3 pt-12">
-                  <span className="font-serif text-lg text-white">{p.name}</span>
-                  {p.price && <span className="font-mono text-xs text-primary">{p.price}</span>}
+              <figure key={p.name} className="group">
+                <div className="aspect-[4/3] overflow-hidden bg-card">
+                  <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover saturate-[1.1] transition-transform duration-700 group-hover:scale-105" />
+                </div>
+                <figcaption className="mt-5 border-t border-white/15 pt-4">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <span className="font-serif text-xl text-white">{p.name}</span>
+                    <span className="shrink-0 font-mono text-xs text-primary">{p.price}</span>
+                  </div>
+                  <p className="mt-1.5 text-sm text-muted-foreground">{p.note}</p>
                 </figcaption>
               </figure>
             ))}
