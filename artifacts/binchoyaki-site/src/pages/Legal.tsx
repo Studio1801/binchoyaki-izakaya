@@ -7,11 +7,11 @@ const UPDATED = 'December 2026';
 function LegalPage({ title, children }: { title: string; children: ReactNode }) {
   return (
     <SitePage title={`${title} | Binchoyaki Sacramento`}>
-      <div className="px-5 pb-24 pt-14 md:pt-20 md:px-10">
+      <div className="px-5 pb-24 pt-40 md:pt-44 md:px-10">
         <div className="mx-auto max-w-3xl">
-          <p className="label text-slate">Last updated {UPDATED}</p>
-          <h1 className="display mt-6 text-[clamp(3.5rem,8vw,7rem)] text-sumi">{title}</h1>
-          <div className="mt-14 space-y-8 text-[15px] leading-relaxed text-sumi/85 md:text-base">{children}</div>
+          <p className="label text-ash">Last updated {UPDATED}</p>
+          <h1 className="display mt-6 text-[clamp(3.5rem,8vw,7rem)] text-[#efe9e1]">{title}</h1>
+          <div className="mt-14 space-y-8 text-[15px] leading-relaxed text-white/85 md:text-base">{children}</div>
         </div>
       </div>
     </SitePage>
@@ -21,7 +21,7 @@ function LegalPage({ title, children }: { title: string; children: ReactNode }) 
 function Block({ heading, children }: { heading: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="text-2xl text-sumi">{heading}</h2>
+      <h2 className="text-2xl text-[#efe9e1]">{heading}</h2>
       <div className="mt-3 space-y-3">{children}</div>
     </section>
   );
@@ -30,19 +30,19 @@ function Block({ heading, children }: { heading: string; children: ReactNode }) 
 const contactLine = (
   <p>
     Binchoyaki, {CONTACT.street}, {CONTACT.city}. Phone {CONTACT.phone}. Email{' '}
-    <a href={`mailto:${CONTACT.email}`} className="text-sumi underline underline-offset-4">{CONTACT.email}</a>.
+    <a href={`mailto:${CONTACT.email}`} className="text-[#efe9e1] underline underline-offset-4">{CONTACT.email}</a>.
   </p>
 );
 
 const OWNER = 'Takehara Concepts INC';
 
 function H3({ children }: { children: ReactNode }) {
-  return <h3 className="pt-2 text-lg text-sumi">{children}</h3>;
+  return <h3 className="pt-2 text-lg text-[#efe9e1]">{children}</h3>;
 }
 
 function List({ items }: { items: ReactNode[] }) {
   return (
-    <ul className="list-disc space-y-1 pl-5 marker:text-slate">
+    <ul className="list-disc space-y-1 pl-5 marker:text-ash">
       {items.map((item, i) => <li key={i}>{item}</li>)}
     </ul>
   );
@@ -50,7 +50,7 @@ function List({ items }: { items: ReactNode[] }) {
 
 const ext = { target: '_blank', rel: 'noreferrer' } as const;
 const NewTab = () => <span className="sr-only"> (opens in new tab)</span>;
-const linkCls = 'text-sumi underline underline-offset-4';
+const linkCls = 'text-[#efe9e1] underline underline-offset-4';
 
 export function Privacy() {
   return (
@@ -61,11 +61,11 @@ export function Privacy() {
       <Block heading="1. Information we collect and why">
         <p>The Site itself has no accounts, sign-in, or forms. We collect the following categories of personal information:</p>
         <List items={[
-          <><strong className="text-sumi">Identifiers and contact details</strong>, such as your name, email address, and phone number, when you call, email, or message us, place a catering order, or make a request. We use these to respond to you, fulfil orders and bookings, and provide customer service.</>,
-          <><strong className="text-sumi">Commercial information</strong>, such as what you ordered or booked, when you order or book with us directly. We use this to fulfil your order, handle refunds, and keep business records.</>,
-          <><strong className="text-sumi">Internet and device activity</strong>, such as IP address, browser and device type, pages viewed, and time on the Site, collected automatically. We use this to keep the Site secure and working, and to understand how it is used.</>,
-          <><strong className="text-sumi">Approximate location</strong> inferred from your IP address (city or region level only). We use this for analytics. We do not collect precise location through the Site.</>,
-          <><strong className="text-sumi">Employment information</strong>, if you contact us about a job or as a vendor. We use this only to consider your application or manage the business relationship.</>,
+          <><strong className="text-[#efe9e1]">Identifiers and contact details</strong>, such as your name, email address, and phone number, when you call, email, or message us, place a catering order, or make a request. We use these to respond to you, fulfil orders and bookings, and provide customer service.</>,
+          <><strong className="text-[#efe9e1]">Commercial information</strong>, such as what you ordered or booked, when you order or book with us directly. We use this to fulfil your order, handle refunds, and keep business records.</>,
+          <><strong className="text-[#efe9e1]">Internet and device activity</strong>, such as IP address, browser and device type, pages viewed, and time on the Site, collected automatically. We use this to keep the Site secure and working, and to understand how it is used.</>,
+          <><strong className="text-[#efe9e1]">Approximate location</strong> inferred from your IP address (city or region level only). We use this for analytics. We do not collect precise location through the Site.</>,
+          <><strong className="text-[#efe9e1]">Employment information</strong>, if you contact us about a job or as a vendor. We use this only to consider your application or manage the business relationship.</>,
         ]} />
         <p>We do not collect sensitive personal information through the Site, and we do not use any personal information to infer characteristics about you. Payment card details are entered on our ordering and reservation partners’ pages, not on the Site, and we do not receive full card numbers from them.</p>
         <p>We may also use or disclose information when required by law, court order, or government request; to protect the rights, safety, and property of our guests, staff, and business; to enforce our terms; and in connection with a sale or transfer of the business.</p>
@@ -90,10 +90,10 @@ export function Privacy() {
       <Block heading="5. Who we share it with">
         <p>We share personal information only with service providers who help us run the restaurant and are bound to use it only for that purpose:</p>
         <List items={[
-          <><strong className="text-sumi">Toast</strong>: online ordering, payments, gift cards, the Bincho Bucks rewards program, and our email list.</>,
-          <><strong className="text-sumi">Resy</strong>: reservations.</>,
-          <><strong className="text-sumi">Google</strong>: website analytics.</>,
-          <><strong className="text-sumi">SiteGround</strong>: website hosting and our email.</>,
+          <><strong className="text-[#efe9e1]">Toast</strong>: online ordering, payments, gift cards, the Bincho Bucks rewards program, and our email list.</>,
+          <><strong className="text-[#efe9e1]">Resy</strong>: reservations.</>,
+          <><strong className="text-[#efe9e1]">Google</strong>: website analytics.</>,
+          <><strong className="text-[#efe9e1]">SiteGround</strong>: website hosting and our email.</>,
         ]} />
         <p>When you use Toast or Resy you leave our Site, and the information you give them is also handled under their own privacy policies.</p>
         <H3>We do not sell or share your personal information</H3>
@@ -103,12 +103,12 @@ export function Privacy() {
       <Block heading="6. Your California privacy rights">
         <p>If you live in California, the California Consumer Privacy Act (CCPA), as amended, gives you these rights:</p>
         <List items={[
-          <><strong className="text-sumi">Right to know.</strong> Ask what personal information we have collected about you, the sources, why we collected it, who we disclosed it to, and the specific pieces we hold.</>,
-          <><strong className="text-sumi">Right to delete.</strong> Ask us to delete personal information we collected from you, subject to legal exceptions.</>,
-          <><strong className="text-sumi">Right to correct.</strong> Ask us to correct inaccurate information.</>,
-          <><strong className="text-sumi">Right to opt out of sale or sharing.</strong> We do not sell or share personal information, but you may still send us a request, and we honor the Global Privacy Control signal.</>,
-          <><strong className="text-sumi">Right to limit use of sensitive personal information.</strong> We do not use sensitive personal information for any purpose that this right applies to.</>,
-          <><strong className="text-sumi">Right to non-discrimination.</strong> We will not deny you service, charge you a different price, or give you a different level of service for using your rights.</>,
+          <><strong className="text-[#efe9e1]">Right to know.</strong> Ask what personal information we have collected about you, the sources, why we collected it, who we disclosed it to, and the specific pieces we hold.</>,
+          <><strong className="text-[#efe9e1]">Right to delete.</strong> Ask us to delete personal information we collected from you, subject to legal exceptions.</>,
+          <><strong className="text-[#efe9e1]">Right to correct.</strong> Ask us to correct inaccurate information.</>,
+          <><strong className="text-[#efe9e1]">Right to opt out of sale or sharing.</strong> We do not sell or share personal information, but you may still send us a request, and we honor the Global Privacy Control signal.</>,
+          <><strong className="text-[#efe9e1]">Right to limit use of sensitive personal information.</strong> We do not use sensitive personal information for any purpose that this right applies to.</>,
+          <><strong className="text-[#efe9e1]">Right to non-discrimination.</strong> We will not deny you service, charge you a different price, or give you a different level of service for using your rights.</>,
         ]} />
         <H3>Shine the Light</H3>
         <p>Under California Civil Code Section 1798.83, California residents may ask for a list of third parties we disclosed personal information to for their direct marketing in the prior calendar year. We do not make such disclosures, but you may ask us to confirm this by contacting us and asking for “The California Shine the Light Notice.”</p>

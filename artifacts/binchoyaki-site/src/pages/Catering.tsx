@@ -129,7 +129,7 @@ export default function Catering() {
       <div className="bg-sumi text-white">
 
       {/* Hero */}
-      <section className="relative flex min-h-[80dvh] flex-col justify-end overflow-hidden px-6 pb-16 pt-24 md:px-12 md:pb-24 lg:px-24">
+      <section className="relative flex min-h-[80dvh] flex-col justify-end overflow-hidden px-6 pb-16 pt-40 md:px-12 md:pb-24 lg:px-24">
         <div className="absolute inset-0">
           <img src={HERO_URL} alt="A Binchoyaki spread of skewers, tacos, salad, and noodles" className="h-full w-full object-cover opacity-60" />
           <div className="absolute inset-0 bg-gradient-to-t from-sumi via-sumi/50 to-sumi/30" />
@@ -146,7 +146,7 @@ export default function Catering() {
               Trays from the Binchoyaki kitchen, sushi platters with Lou’s Sushi, and the Athletics Roll for game day. Call or email us to place an order.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <a href={CONTACT.phoneHref} className="rounded-full bg-ember px-7 py-3.5 text-center text-sm font-medium text-concrete transition-colors hover:bg-[#8e2c24]">
+              <a href={CONTACT.phoneHref} className="rounded-full bg-ember px-7 py-3.5 text-center text-sm font-medium text-sumi transition-colors hover:bg-[#f0703f]">
                 Call {CONTACT.phone}
               </a>
               <a href={mailto} className="rounded-full border border-white/50 px-7 py-3.5 text-center text-sm font-medium text-white transition-colors hover:border-white">
@@ -205,7 +205,7 @@ export default function Catering() {
       </section>
 
       {/* Lou's Sushi */}
-      <section id="lous" className="scroll-mt-16 border-y border-white/10 bg-[#1b2833] px-6 py-24 md:px-12 md:py-32 lg:px-24">
+      <section id="lous" className="scroll-mt-16 border-y border-white/10 bg-[#1c1814] px-6 py-24 md:px-12 md:py-32 lg:px-24">
         <div className="mx-auto max-w-6xl">
           <FadeIn className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <div>
@@ -224,7 +224,7 @@ export default function Catering() {
 
           <div className="mt-16 grid gap-px border border-white/10 bg-white/10 md:grid-cols-2">
             {lousPlatters.map((platter, index) => (
-              <FadeIn key={platter.name} delay={index * 0.05} className="bg-[#1b2833] p-6 sm:p-10">
+              <FadeIn key={platter.name} delay={index * 0.05} className="bg-[#1c1814] p-6 sm:p-10">
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="text-3xl text-white sm:text-4xl">{platter.name}</h3>
                   <span className="text-3xl text-ash">{platter.price}</span>
@@ -297,7 +297,7 @@ export default function Catering() {
       </section>
 
       {/* Order */}
-      <section className="relative overflow-hidden border-t border-white/10 bg-[#111a22] px-6 py-24 md:px-12 md:py-32 lg:px-24">
+      <section className="relative overflow-hidden border-t border-white/10 bg-[#0f0d0c] px-6 py-24 md:px-12 md:py-32 lg:px-24">
         <div className="mx-auto grid max-w-6xl items-end gap-14 lg:grid-cols-[1.2fr_0.8fr]">
           <FadeIn>
             <Eyebrow>Place a catering order</Eyebrow>
@@ -305,7 +305,7 @@ export default function Catering() {
               Call <span className="text-ash">us.</span>
             </h2>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <a href={CONTACT.phoneHref} className="rounded-full bg-ember px-7 py-3.5 text-center text-sm font-medium text-concrete transition-colors hover:bg-[#8e2c24]">
+              <a href={CONTACT.phoneHref} className="rounded-full bg-ember px-7 py-3.5 text-center text-sm font-medium text-sumi transition-colors hover:bg-[#f0703f]">
                 {CONTACT.phone}
               </a>
               <a href={mailto} className="rounded-full border border-white/50 px-7 py-3.5 text-center text-sm font-medium text-white transition-colors hover:border-white">

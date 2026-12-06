@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { BASE, CONTACT, HOURS, LINKS } from '@/lib/site';
-import LOGO_DARK from '@assets/binchoyaki/logo-transparent.png';
 import LOGO_LIGHT from '@assets/binchoyaki/logo-light.png';
 
 export const ext = { target: '_blank', rel: 'noreferrer' } as const;
@@ -17,7 +16,7 @@ const pages = [
 /** Pill links. Shu (seal red) fill is reserved for the main action. */
 export function PillButton({ href, children, external = false, tone = 'ember' }: { href: string; children: ReactNode; external?: boolean; tone?: 'ember' | 'outline-light' | 'outline-dark' }) {
   const styles = {
-    ember: 'bg-ember text-concrete hover:bg-[#8e2c24]',
+    ember: 'bg-ember text-sumi hover:bg-[#f0703f]',
     'outline-light': 'border border-white/50 text-white hover:border-white',
     'outline-dark': 'border border-sumi/40 text-sumi hover:border-sumi',
   }[tone];
@@ -31,7 +30,7 @@ export function PillButton({ href, children, external = false, tone = 'ember' }:
 
 /** Small section label (English only). */
 export function TateLabel({ en, light = false, className = '' }: { jp?: string; en: string; light?: boolean; className?: string }) {
-  return <p className={`label ${light ? 'text-ash' : 'text-slate'} ${className}`}>{en}</p>;
+  return <p className={`label ${light ? 'text-white/75' : 'text-ash'} ${className}`}>{en}</p>;
 }
 
 /**
@@ -43,17 +42,17 @@ export function SiteNav() {
   return (
     <>
       <a href="#main" className="skip-link">SKIP TO CONTENT</a>
-      <header className="relative z-40 bg-concrete px-5 py-5 text-sumi md:px-10 md:py-6">
+      <header className="absolute inset-x-0 top-0 z-40 bg-gradient-to-b from-black/70 to-transparent px-5 pb-12 pt-5 text-white md:px-10 md:pt-6">
         <nav aria-label="Main" className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
           <a href={`${BASE}/`} aria-label="Binchoyaki home" className="shrink-0">
-            <img src={LOGO_DARK} alt="" className="h-12 w-auto md:h-14" />
+            <img src={LOGO_LIGHT} alt="" className="h-12 w-auto md:h-14" />
           </a>
           <ul className="order-3 flex w-full gap-6 text-[15px] md:order-2 md:w-auto md:gap-9">
             {pages.map((page) => {
               const current = location === page.href;
               return (
                 <li key={page.href}>
-                  <a href={`${BASE}${page.href}`} aria-current={current ? 'page' : undefined} className={`border-b pb-1 transition-colors ${current ? 'border-sumi' : 'border-transparent hover:border-sumi/50'}`}>{page.en}</a>
+                  <a href={`${BASE}${page.href}`} aria-current={current ? 'page' : undefined} className={`border-b pb-1 transition-colors ${current ? 'border-white' : 'border-transparent hover:border-white/50'}`}>{page.en}</a>
                 </li>
               );
             })}
@@ -71,7 +70,7 @@ export function SiteNav() {
 export function SiteFooter() {
   const link = 'transition-colors hover:text-white';
   return (
-    <footer className="bg-sumi px-5 pb-10 pt-20 text-ash md:px-10">
+    <footer className="bg-[#0c0a09] px-5 pb-10 pt-20 text-ash md:px-10">
       <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
         <img src={LOGO_LIGHT} alt="Binchoyaki Izakaya Dining" className="h-20 w-auto" />
         <p className="mt-8 text-[15px] leading-relaxed">
@@ -122,7 +121,7 @@ export function SitePage({ title, children }: { title: string; children: ReactNo
     window.scrollTo(0, 0);
   }, [title]);
   return (
-    <div className="min-h-screen bg-concrete text-sumi">
+    <div className="min-h-screen bg-sumi text-[#efe9e1]">
       <SiteNav />
       <main id="main">{children}</main>
       <SiteFooter />
@@ -130,19 +129,16 @@ export function SitePage({ title, children }: { title: string; children: ReactNo
   );
 }
 
-/** Inner page header: vertical label, title on paper, wide photo below. */
+/** Inner page header: full-bleed photo, title over a charcoal fade. */
 export function PageHero({ image, alt, title, intro, en, position = 'center' }: { image: string; alt: string; title: ReactNode; intro?: ReactNode; en: string; position?: string }) {
   return (
-    <section>
-      <div className="px-5 pb-14 pt-10 md:px-10 md:pt-16">
-        <TateLabel en={en} />
-        <div className="mt-5 max-w-4xl">
-          <h1 className="display text-[clamp(2.75rem,6vw,5.5rem)]">{title}</h1>
-          {intro && <div className="mt-6 max-w-2xl text-lg leading-relaxed text-slate">{intro}</div>}
-        </div>
-      </div>
-      <div className="relative h-[62svh] min-h-[380px] overflow-hidden">
-        <img src={image} alt={alt} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: position }} />
+    <section className="relative flex min-h-[78svh] items-end overflow-hidden px-5 pb-14 pt-40 md:px-10 md:pb-20">
+      <img src={image} alt={alt} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: position }} />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-sumi via-sumi/55 to-sumi/25" />
+      <div className="relative z-10 max-w-4xl">
+        <TateLabel en={en} light />
+        <h1 className="display mt-5 text-[clamp(2.75rem,6.5vw,6rem)] text-white">{title}</h1>
+        {intro && <div className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">{intro}</div>}
       </div>
     </section>
   );

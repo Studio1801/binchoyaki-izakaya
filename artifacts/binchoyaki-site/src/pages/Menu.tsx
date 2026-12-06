@@ -280,9 +280,9 @@ export default function Menu() {
 
   return (
     <SitePage title="Menu | Binchoyaki Sacramento">
-      <section className="bg-sumi px-5 pb-20 pt-14 text-white md:px-10 md:pt-20">
+      <section className="bg-sumi px-5 pb-20 pt-40 text-white md:px-10 md:pt-44">
         <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6">
-          <div className="flex items-end gap-5"><h1 className="display text-[clamp(3rem,6vw,5.5rem)] text-white">Menu</h1></div>
+          <div><h1 className="display text-[clamp(3rem,6vw,5.5rem)] text-white">Menu</h1></div>
           <div className="flex flex-wrap items-center gap-3">
             <div role="group" aria-label="Choose a menu" className="flex gap-2">
               {(['dinner', 'lunch'] as const).map((b) => (

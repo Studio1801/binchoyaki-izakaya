@@ -46,12 +46,12 @@
   --font-watermark: 'Shippori Mincho', serif;
   --font-jp: 'Shippori Mincho', serif;
 
-  /* Washi and ai (indigo) palette: one job each */
-  --color-sumi: #15202a;     /* ai indigo: dark bands, text on paper */
-  --color-concrete: #ede9e2; /* washi paper: light bands */
-  --color-ember: #a3352c;    /* shu seal red: primary action only */
-  --color-ash: #b3ada4;      /* secondary text on indigo */
-  --color-slate: #625c55;    /* secondary text on paper */
+  /* Izakaya after dark: one job each */
+  --color-sumi: #141110;     /* charcoal: page and bands, ink on menu paper */
+  --color-concrete: #f1ece4; /* paper: menu book pages only */
+  --color-ember: #e5582a;    /* ember: main buttons only */
+  --color-ash: #a8a097;      /* secondary text on charcoal */
+  --color-slate: #5f5850;    /* secondary text on menu paper */
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

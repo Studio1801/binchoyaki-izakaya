@@ -21,12 +21,12 @@ export default function Story() {
 
       {/* The charcoal: paper meets indigo */}
       <section className="relative">
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 top-1/2 bg-sumi md:left-[55%] md:top-0" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 top-1/2 bg-[#1c1814] md:left-[55%] md:top-0" />
         <div className="relative grid gap-10 px-5 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <FadeIn className="md:col-span-5">
             <TateLabel en="Binchotan" />
             <h2 className="display-md mt-8 text-[clamp(2rem,3.6vw,3.25rem)]">The charcoal that started it all.</h2>
-            <p className="mt-6 text-lg leading-relaxed text-slate">Binchotan is a dense white charcoal imported from Japan that burns upward of 1,000 degrees, giving every skewer a flavor that is genuinely hard to put into words.</p>
+            <p className="mt-6 text-lg leading-relaxed text-ash">Binchotan is a dense white charcoal imported from Japan that burns upward of 1,000 degrees, giving every skewer a flavor that is genuinely hard to put into words.</p>
           </FadeIn>
           <FadeIn delay={0.1} className="md:col-span-5 md:col-start-7">
             <img src={SKEWERS_URL} alt="Grilled chicken, stuffed shiitake, and shishito peppers" loading="lazy" className="aspect-[4/5] w-full object-cover" />
@@ -35,7 +35,7 @@ export default function Story() {
       </section>
 
       {/* Craig on indigo: portrait left, words right */}
-      <section className="bg-sumi px-5 py-24 text-white md:px-10 md:py-32">
+      <section className="bg-[#1c1814] px-5 py-24 text-white md:px-10 md:py-32">
         <div className="grid items-end gap-12 md:grid-cols-12">
           <FadeIn className="md:col-span-4 md:col-start-2">
             <img src={CRAIG_URL} alt="Chef Craig Takehara" loading="lazy" className="aspect-[4/5] w-full object-cover" />
@@ -54,7 +54,7 @@ export default function Story() {
           <FadeIn className="order-2 md:order-1 md:col-span-5 md:col-start-2">
             <TateLabel en="Co-owner and GM" />
             <h2 className="display-md mt-8 text-[clamp(2rem,3.6vw,3.25rem)]">Tokiko’s side of the kitchen.</h2>
-            <p className="mt-6 text-lg leading-relaxed text-slate">Co-owner and GM Tokiko Sawada is a Le Cordon Bleu graduate with 14 years spanning sous chef, pastry chef, and management roles across Orange County, LA, and beyond. She is the reason the whole operation runs as smoothly as it does.</p>
+            <p className="mt-6 text-lg leading-relaxed text-ash">Co-owner and GM Tokiko Sawada is a Le Cordon Bleu graduate with 14 years spanning sous chef, pastry chef, and management roles across Orange County, LA, and beyond. She is the reason the whole operation runs as smoothly as it does.</p>
           </FadeIn>
           <FadeIn delay={0.1} className="order-1 md:order-2 md:col-span-4 md:col-start-8">
             <img src={TOKIKO_URL} alt="Tokiko Sawada in the Binchoyaki kitchen" loading="lazy" className="aspect-[4/5] w-full object-cover" />
