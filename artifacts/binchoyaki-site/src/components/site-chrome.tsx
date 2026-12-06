@@ -54,6 +54,8 @@ export function SiteFooter() {
           <a href={`${BASE}/story`} className={link}>Our Story</a>
           <a href={`${BASE}/grill`} className={link}>The Grill</a>
           <a href={`${BASE}/visit`} className={link}>Visit</a>
+          <a href={`${BASE}/press`} className={link}>Press</a>
+          <a href={`${BASE}/careers`} className={link}>We’re Hiring</a>
           <a href={`${BASE}/catering`} className={link}>Catering</a>
           <a href={LINKS.order} {...ext} className={link}>Order Online<span className="sr-only"> (opens in new tab)</span></a>
           <a href={LINKS.reserve} {...ext} className={link}>Reservations<span className="sr-only"> (opens in new tab)</span></a>

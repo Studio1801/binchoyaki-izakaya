@@ -209,6 +209,17 @@ export default function Story() {
         </div>
       </section>
 
+      {/* More of us */}
+      <section className="border-t border-white/10 px-6 py-14 md:px-12 lg:px-24">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-serif text-2xl text-white">James Beard semifinalist. Covered by KCRA, Eater and the Sacramento Bee.</p>
+          <div className="flex gap-6 font-mono text-xs tracking-[0.2em]">
+            <a href={`${BASE}/press`} className="border-b border-primary pb-1 text-primary hover:text-white">PRESS →</a>
+            <a href={`${BASE}/careers`} className="border-b border-white/40 pb-1 text-white hover:text-primary">WE’RE HIRING →</a>
+          </div>
+        </div>
+      </section>
+
       {/* People teaser */}
       <section className="px-6 py-24 md:px-12 md:py-32 lg:px-24">
         <a href={`${BASE}/people`} className="group mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-12">

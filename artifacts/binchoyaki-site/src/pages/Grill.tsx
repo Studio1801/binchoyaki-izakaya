@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { FadeIn } from '@/components/fade-in';
 import { SiteFooter, SiteNav } from '@/components/site-chrome';
 import { BASE, CONTACT, HOURS, LINKS } from '@/lib/site';
+import { skewerGroups, skewerSets } from '@/lib/skewers';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
 import HERO_URL from '@assets/binchoyaki/photos/full-table-spread-overhead.jpg';
@@ -94,9 +95,73 @@ export default function Grill() {
         <FadeIn className="relative z-10">
           <p className="font-mono text-[10px] tracking-[0.3em] text-primary">THE CHARCOAL GRILL</p>
           <h1 className="mt-6 font-serif text-[17vw] font-semibold uppercase leading-[0.8] tracking-[-0.07em] text-white md:text-[11rem]">Binchotan</h1>
-          <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-white/85">A dense white charcoal imported from Japan that burns upward of 1,000 degrees, giving every skewer a flavor that is genuinely hard to put into words.</p>
+          <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-white/85">Sumiyaki is the centuries-old Japanese art of grilling over charcoal. At Binchoyaki, that means imported binchotan, a white charcoal that burns clean and hot.</p>
           <p className="mt-10 font-mono text-[11px] tracking-[0.3em] text-white/70">1,000°F · NO FLAME · CLEAN HEAT</p>
         </FadeIn>
+      </section>
+
+      {/* What sumiyaki is */}
+      <section className="px-6 py-24 md:px-12 md:py-32 lg:px-24">
+        <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:gap-20">
+          <FadeIn>
+            <p className="font-mono text-[10px] tracking-[0.28em] text-primary">01 / WHAT SUMIYAKI ACTUALLY IS</p>
+            <p className="mt-6 font-serif text-3xl leading-snug text-white md:text-4xl">Sumiyaki is the centuries-old Japanese art of grilling over charcoal.</p>
+            <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">At Binchoyaki, that means imported binchotan, a white charcoal that burns clean and hot.</p>
+          </FadeIn>
+          <FadeIn delay={0.1} className="md:pt-16">
+            <p className="font-mono text-[10px] tracking-[0.28em] text-primary">02 / 1,000 DEGREES</p>
+            <p className="mt-6 font-serif text-3xl leading-snug text-white md:text-4xl">Hotter than a standard grill.</p>
+            <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">Imported binchotan charcoal reaches upward of 1,000 degrees. That extreme heat is what gives every skewer its signature char and depth of flavor.</p>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Skewer menu: a menu board, not a book */}
+      <section aria-labelledby="skewers-title" className="border-y border-white/10 bg-[#171412] px-6 py-24 md:px-12 md:py-32 lg:px-24">
+        <div className="mx-auto max-w-6xl">
+          <FadeIn className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <div className="flex items-center gap-3 text-primary"><span className="h-px w-10 bg-primary" /><span className="font-mono text-[10px] tracking-[0.28em]">03 / OFF THE BINCHOTAN</span></div>
+              <h2 id="skewers-title" className="mt-6 font-serif text-5xl font-semibold uppercase leading-[0.88] tracking-[-0.05em] text-white sm:text-6xl md:text-7xl">The skewer <span className="text-primary italic">board.</span></h2>
+            </div>
+            <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">Priced per skewer. Tuesday to Saturday, 11 AM to 10 PM. Order a few of each and share.</p>
+          </FadeIn>
+
+          <div className="mt-14 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+            {skewerSets.map((set) => (
+              <div key={set.name} className="bg-[#1d1917] p-6">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="font-serif text-xl text-white">{set.name}</h3>
+                  <span className="font-mono text-sm text-primary">${set.price}</span>
+                </div>
+                {set.desc && <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{set.desc}</p>}
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-16 grid gap-x-12 gap-y-14 md:grid-cols-2">
+            {skewerGroups.map((group) => (
+              <FadeIn key={group.title}>
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-primary">{group.title}</span>
+                  <span className="h-px flex-1 bg-white/10" />
+                </div>
+                <ul className="mt-2">
+                  {group.items.map((item) => (
+                    <li key={item.name} className="flex items-baseline gap-3 border-b border-white/10 py-3.5">
+                      <span className="flex-1">
+                        <span className="font-serif text-lg text-white">{item.name}</span>
+                        {item.desc && <span className="block text-xs text-muted-foreground">{item.desc}</span>}
+                      </span>
+                      <span className="font-mono text-sm text-primary">{item.price}</span>
+                    </li>
+                  ))}
+                </ul>
+              </FadeIn>
+            ))}
+          </div>
+          <p className="mt-10 text-xs text-muted-foreground">Chef Craig Takehara trained at Le Cordon Bleu and studied Japanese cuisine in Japan. Every skewer off this grill carries that work.</p>
+        </div>
       </section>
 
       {/* Grill Line (signature photo strip) */}
