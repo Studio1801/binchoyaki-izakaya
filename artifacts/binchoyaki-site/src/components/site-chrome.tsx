@@ -1,5 +1,6 @@
 import { FadeIn } from '@/components/fade-in';
 import { useLocation } from 'wouter';
+import { useEffect, useState } from 'react';
 import { BASE, CONTACT, LINKS } from '@/lib/site';
 import LOGO_URL from '@assets/binchoyaki/logo-light.png';
 
@@ -26,10 +27,16 @@ function NavLinks() {
 }
 
 export function SiteNav() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 40);
+    on(); window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
   return (
     <>
     <a href="#main" className="skip-link">SKIP TO CONTENT</a>
-    <nav aria-label="Main" className="fixed top-0 w-full z-40 px-6 py-6 md:px-12 flex flex-col md:flex-row items-center justify-between text-white gap-4">
+    <nav aria-label="Main" className={`fixed top-0 w-full z-40 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between text-white gap-4 transition-[background-color,padding] duration-300 ${scrolled ? 'bg-[#141110]/95 py-3 backdrop-blur border-b border-white/10' : 'py-6'}`}>
       <a href={`${BASE}/`} aria-label="Binchoyaki home" className="shrink-0">
         <img src={LOGO_URL} alt="" className="h-10 w-auto object-contain md:h-12" />
       </a>

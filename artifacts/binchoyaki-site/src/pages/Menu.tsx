@@ -9,6 +9,8 @@ const NewTab = () => <span className="sr-only"> (opens in new tab)</span>;
 const mono = 'font-mono text-[10px] uppercase tracking-[0.24em]';
 
 import MARK_URL from '@assets/binchoyaki/logo-light.png';
+import COVER_DINNER from '@assets/binchoyaki/photos/full-table-spread-overhead.jpg';
+import COVER_LUNCH from '@assets/binchoyaki/photos/table-spread-overhead.jpg';
 import MARK_INK from '@assets/binchoyaki/logo-transparent.png';
 import TACOS_URL from '@assets/binchoyaki/photos/tempura-tacos.jpg';
 import ONIGIRI_URL from '@assets/binchoyaki/photos/yaki-onigiri.jpg';
@@ -98,12 +100,19 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
   let body: ReactNode = null;
 
   if (page.kind === 'cover') {
-    body = (
-      <div className="flex h-full flex-col items-center justify-center text-center">
-        <img src={MARK_URL} alt="" className="w-40" />
-        <p className={`mt-14 font-serif text-5xl italic text-[#d9b98a]`}>{book === 'dinner' ? 'Dinner' : 'Lunch'}</p>
-        <p className={`mt-4 text-sm text-[#cfc6bb]`}>{book === 'dinner' ? 'Tuesday to Saturday from 4:00 PM' : 'Tuesday to Saturday, 11:00 AM to 2:00 PM'}</p>
-        <p className={`${mono} mt-16 text-[#a59d94]`}>2226 10th St · Sacramento</p>
+    return (
+      <div className={`relative overflow-hidden bg-black ${fill ? 'h-full' : 'min-h-[620px]'}`}>
+        <img src={book === 'dinner' ? COVER_DINNER : COVER_LUNCH} alt="" className="absolute inset-0 h-full w-full object-cover saturate-[1.1]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,8,7,0.55)_0%,rgba(10,8,7,0.25)_40%,rgba(10,8,7,0.9)_100%)]" />
+        <div className="absolute inset-x-0 top-10 flex justify-center"><img src={MARK_URL} alt="" className="w-28" /></div>
+        <div className="absolute inset-x-6 bottom-10 text-white md:inset-x-10 md:bottom-12">
+          <p className={`${mono} text-white/75`}>Binchoyaki · Izakaya dining</p>
+          <p className="mt-3 font-serif text-6xl italic leading-none text-[#e8c99a] md:text-[5.5rem]">{book === 'dinner' ? 'Dinner' : 'Lunch'}</p>
+          <div className="mt-5 flex flex-col gap-1 border-t border-white/30 pt-4 text-sm text-white/85 sm:flex-row sm:items-center sm:justify-between">
+            <span>{book === 'dinner' ? 'Tuesday to Saturday from 4 PM' : 'Tuesday to Saturday, 11 AM to 2 PM'}</span>
+            <span className={`${mono} text-white/70`}>2226 10th St</span>
+          </div>
+        </div>
       </div>
     );
   } else if (page.kind === 'contents') {
@@ -111,14 +120,19 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
     body = (
       <div className="flex h-full flex-col">
         <RunningHead book={book} side={side} title="Contents" />
-        <h2 className={`mt-10 font-serif text-5xl font-semibold uppercase leading-[0.9] tracking-[-0.05em] ${ink}`}>Contents</h2>
-        <ol className="mt-10 space-y-4">
-          {entries.map((e) => ({ label: e.p.section.title, i: e.i })).map((e) => (
-            <li key={e.label}>
-              <button type="button" onClick={() => onJump(e.i)} className={`group flex w-full items-baseline gap-3 text-left text-lg ${ink}`}>
-                <span className="group-hover:underline underline-offset-4">{e.label}</span>
-                <span aria-hidden="true" className="flex-1 border-b border-dotted border-[#1c1714]/30" />
-                <span className="text-base">{e.i + 1}</span>
+        <h2 className={`mt-8 font-serif text-4xl italic ${ink}`}>Contents</h2>
+        <ol className="mt-8 divide-y divide-[#1c1714]/15 border-y border-[#1c1714]/15">
+          {entries.map((e) => (
+            <li key={e.p.section.id}>
+              <button type="button" onClick={() => onJump(e.i)} className={`group flex w-full items-center gap-4 py-3 text-left ${ink}`}>
+                {photos[e.p.section.id]
+                  ? <img src={photos[e.p.section.id].src} alt="" className="h-12 w-12 shrink-0 object-cover" />
+                  : <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#1c1714]/20 font-serif text-lg italic text-[#b2401c]">{e.p.section.title.charAt(0)}</span>}
+                <span className="flex-1">
+                  <span className="block font-serif text-xl group-hover:text-[#b2401c]">{e.p.section.title}</span>
+                  <span className={`block text-xs ${faded}`}>{e.p.section.dishes.length} dishes</span>
+                </span>
+                <span className="font-serif text-lg">{e.i + 1}</span>
               </button>
             </li>
           ))}
@@ -201,14 +215,14 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
   }
 
   return (
-    <div className={`relative overflow-hidden px-8 pb-14 pt-8 md:px-10 ${page.kind === 'cover' ? 'bg-[#1a1512] [background-image:radial-gradient(ellipse_at_center,rgba(255,255,255,0.05),transparent_70%)]' : 'bg-[#f2ece1] [background-image:radial-gradient(ellipse_at_50%_40%,rgba(255,255,255,0.55),transparent_75%)]'} ${fill ? 'h-full' : 'min-h-[620px]'} ${page.kind === 'cover' ? '' : gutter}`}>
+    <div className={`relative overflow-hidden px-8 pb-14 pt-8 md:px-10 bg-[#f2ece1] [background-image:radial-gradient(ellipse_at_50%_40%,rgba(255,255,255,0.55),transparent_75%)] ${fill ? 'h-full' : 'min-h-[620px]'} ${gutter}`}>
       {body}
       {page.kind === 'dishes' && (
         <p className={`absolute inset-x-8 bottom-12 text-[11.5px] leading-snug md:inset-x-10 ${faded}`}>
           (v) vegetarian · (gf) gluten free · Please tell us about any allergy. Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness.
         </p>
       )}
-      {page.kind !== 'cover' && page.kind !== 'end' && <Folio n={index + 1} side={side} />}
+      {page.kind !== 'end' && <Folio n={index + 1} side={side} />}
     </div>
   );
 }
@@ -298,6 +312,12 @@ export default function Menu() {
   const blank = <div className="h-full bg-[#f2ece1]" />;
   const render = (i: number, side: 'left' | 'right') => (pages[i] ? <PageView page={pages[i]} index={i} side={side} {...pageProps} /> : blank);
 
+  const currentSection = (() => {
+    let id = '';
+    for (let i = 0; i <= Math.min(at + 1, pages.length - 1); i++) { const p = pages[i]; if (p.kind === 'title') id = p.section.id; }
+    return id;
+  })();
+
   // During a forward turn the new right page sits underneath; backward, the new left page does.
   const leftIndex = turn?.dir === -1 ? at - 2 : at;
   const rightIndex = turn?.dir === 1 ? at + 3 : at + 1;
@@ -312,29 +332,58 @@ export default function Menu() {
       <section className="px-6 pb-24 pt-44 md:px-12 lg:px-24">
         <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6">
           <div>
-            <div className="flex items-center gap-3 text-primary"><span className="h-px w-10 bg-primary" /><span className="font-mono text-[10px] tracking-[0.28em]">THE MENU / FROM THE FIRE</span></div>
-            <h1 className="mt-6 font-serif text-6xl font-semibold uppercase leading-[0.86] tracking-[-0.06em] text-white sm:text-7xl md:text-8xl">Open the <br /><span className="text-primary italic">menu.</span></h1>
+            <p className="font-mono text-[10px] tracking-[0.28em] text-primary">THE MENU</p>
+            <h1 className="mt-4 font-serif text-5xl text-white md:text-6xl">From the fire, <span className="italic text-primary">to the table.</span></h1>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <div role="group" aria-label="Choose a menu" className="flex gap-2">
-              {(['dinner', 'lunch'] as const).map((b) => (
-                <button key={b} type="button" aria-pressed={book === b} onClick={() => setBook(b)}
-                  className={`px-5 py-2 font-mono text-xs tracking-[0.2em] uppercase transition-colors ${book === b ? 'bg-primary text-primary-foreground' : 'border border-white/35 text-white hover:border-white'}`}>
-                  {b === 'dinner' ? 'Dinner' : 'Lunch'}
-                </button>
-              ))}
-            </div>
-            <button type="button" onClick={() => setView(view === 'book' ? 'list' : 'book')} className="px-2 text-sm text-muted-foreground underline underline-offset-4 hover:text-white">
+          <div className="flex flex-wrap items-center gap-5 text-sm">
+            <button type="button" onClick={() => setView(view === 'book' ? 'list' : 'book')} className="text-muted-foreground underline underline-offset-4 hover:text-white">
               {view === 'book' ? 'Read as a list' : 'Open as a book'}
             </button>
+            <a href={LINKS.dinnerMenu} {...ext} className="text-muted-foreground underline underline-offset-4 hover:text-white">Dinner PDF<NewTab /></a>
+            <a href={LINKS.lunchMenu} {...ext} className="text-muted-foreground underline underline-offset-4 hover:text-white">Lunch PDF<NewTab /></a>
           </div>
         </div>
+
+        {view === 'list' && (
+          <div role="group" aria-label="Choose a menu" className="mx-auto mt-10 flex max-w-6xl gap-2">
+            {(['dinner', 'lunch'] as const).map((b) => (
+              <button key={b} type="button" aria-pressed={book === b} onClick={() => setBook(b)}
+                className={`px-5 py-2 font-mono text-xs uppercase tracking-[0.2em] ${book === b ? 'bg-primary text-primary-foreground' : 'border border-white/35 text-white'}`}>{b}</button>
+            ))}
+          </div>
+        )}
 
         {view === 'list' ? (
           <div className="mt-14"><ListView sections={sections} book={book} /></div>
         ) : (
-          <div className="mx-auto mt-14 max-w-6xl">
+          <div className="mx-auto mt-24 max-w-6xl">
             <div aria-roledescription="menu book" aria-label={`${book === 'dinner' ? 'Dinner' : 'Lunch'} menu`} className="relative mx-auto [perspective:2400px]">
+              {/* Bookmark tabs: Dinner and Lunch stick out of the top edge */}
+              <div role="group" aria-label="Choose a menu" className="absolute -top-11 right-8 z-10 flex gap-1.5">
+                {(['dinner', 'lunch'] as const).map((b) => (
+                  <button key={b} type="button" aria-pressed={book === b} onClick={() => setBook(b)}
+                    className={`h-11 px-6 font-serif text-lg italic transition-colors ${book === b ? 'bg-[#f2ece1] text-[#1c1714]' : 'bg-[#3a312a] text-[#d8cfc4] hover:bg-[#4a3f36]'}`}>
+                    {b === 'dinner' ? 'Dinner' : 'Lunch'}
+                  </button>
+                ))}
+              </div>
+
+              {/* Thumb index: section tabs on the right edge, like a real menu book */}
+              {wide && (
+                <nav aria-label="Menu sections" className="absolute left-full top-16 z-10 hidden flex-col gap-1.5 xl:flex">
+                  {pages.map((p, i) => ({ p, i })).filter((x) => x.p.kind === 'title').map(({ p, i }) => {
+                    const sec = (p as Extract<Page, { kind: 'title' }>).section;
+                    const active = currentSection === sec.id;
+                    return (
+                      <button key={sec.id} type="button" onClick={() => goTo(i)} aria-current={active ? 'true' : undefined}
+                        className={`w-32 py-2.5 pl-3 pr-2 text-left font-serif text-[15px] leading-tight transition-colors ${active ? 'bg-primary text-[#140f0c]' : 'bg-[#2a2420] text-[#d8cfc4] hover:bg-[#3a312a]'}`}>
+                        {sec.title}
+                      </button>
+                    );
+                  })}
+                </nav>
+              )}
+
               {/* Page edges: stacked hairlines suggest the book's thickness */}
               <div aria-hidden="true" className="pointer-events-none absolute -bottom-[6px] left-[6px] right-[6px] top-[6px] border border-[#cbbfa9] bg-[#ddd2c0]" />
               <div aria-hidden="true" className="pointer-events-none absolute -bottom-[3px] left-[3px] right-[3px] top-[3px] border border-[#d8cdb9] bg-[#e7dece]" />
@@ -369,7 +418,7 @@ export default function Menu() {
               <button type="button" onClick={() => goTo(at - step)} disabled={!canPrev} className="border border-white/35 px-5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-white transition-colors hover:border-white disabled:opacity-30">
                 <span aria-hidden="true">←</span> Previous
               </button>
-              <div className="text-center"><p aria-live="polite" className="text-sm text-white">{status}</p><p className="mt-1 hidden text-xs text-muted-foreground lg:block">Tip: use the arrow keys, or pick a section from Contents</p></div>
+              <div className="text-center"><p aria-live="polite" className="text-sm text-white">{status}</p><p className="mt-1 hidden text-xs text-muted-foreground lg:block">Use the tabs on the right, or the arrow keys</p></div>
               <button type="button" onClick={() => goTo(at + step)} disabled={!canNext} className="border border-white/35 px-5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-white transition-colors hover:border-white disabled:opacity-30">
                 Next <span aria-hidden="true">→</span>
               </button>
@@ -400,8 +449,7 @@ export default function Menu() {
 
         <div className="mx-auto mt-16 flex max-w-6xl flex-wrap items-center gap-6 border-t border-white/10 pt-10">
           <a href={LINKS.order} {...ext} className="bg-primary px-6 py-3 font-mono text-xs tracking-[0.2em] text-primary-foreground transition-colors hover:bg-white hover:text-background">ORDER ONLINE <span aria-hidden="true">↗</span><NewTab /></a>
-          <a href={LINKS.dinnerMenu} {...ext} className="text-[15px] text-white underline underline-offset-4">Dinner menu (PDF)<NewTab /></a>
-          <a href={LINKS.lunchMenu} {...ext} className="text-[15px] text-white underline underline-offset-4">Lunch menu (PDF)<NewTab /></a>
+
         </div>
       </section>
       </main>
