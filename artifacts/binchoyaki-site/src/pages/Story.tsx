@@ -132,7 +132,7 @@ export default function Story() {
             <motion.div style={{ y: imageY1, scale: 1.1 }} className="absolute inset-0 w-full h-full">
               <img 
                 src={TRIO_URL} 
-                alt="Skewers cooking over binchotan charcoal" 
+                alt="Tuna, pickled greens, and tomatoes on a long plate" 
                 className="w-full h-full object-cover contrast-110"
               />
             </motion.div>
