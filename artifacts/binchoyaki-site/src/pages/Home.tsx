@@ -94,12 +94,12 @@ export default function Home() {
           className="absolute inset-0 z-0 w-full h-full"
           style={{ y: heroY }}
         >
-          <div className="absolute inset-0 bg-background/60 z-10" />
+          <div className="absolute inset-0 bg-background/35 z-10" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent z-10" />
           <img 
             src={HERO_URL} 
             alt="A full Binchoyaki table: sashimi, skewers, tacos, and small plates" 
-            className="w-full h-full object-cover opacity-60 object-center"
+            className="w-full h-full object-cover opacity-90 object-center saturate-[1.15]"
           />
         </motion.div>
         <div className="absolute right-6 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-4 text-white/65 md:flex">
@@ -231,7 +231,7 @@ export default function Home() {
                 <img
                   src={DINING_URL}
                   alt="Tokiko Sawada in the Binchoyaki dining room"
-                  className="h-full w-full object-cover grayscale contrast-125 brightness-90 transition-transform duration-700 group-hover:scale-105"
+                  className="h-full w-full object-cover contrast-110 transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent px-5 pb-5 pt-24">
                   <span className="font-mono text-[10px] tracking-[0.2em] text-white/75">TOKIKO / FRONT OF HOUSE</span>
@@ -251,7 +251,7 @@ export default function Home() {
                 <img
                   src={CRAIG_URL}
                   alt="Craig Takehara smiling in the Binchoyaki dining room"
-                  className="h-full w-full object-cover grayscale contrast-125 brightness-90 transition-transform duration-700 group-hover:scale-105"
+                  className="h-full w-full object-cover contrast-110 transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent px-5 pb-5 pt-24">
                   <span className="font-mono text-[10px] tracking-[0.2em] text-white/75">CRAIG / AT THE GRILL</span>
@@ -275,7 +275,7 @@ export default function Home() {
           <img
             src={POURING_URL}
             alt="The open kitchen counter at Binchoyaki"
-            className="h-full w-full object-cover object-center brightness-[0.65] contrast-125"
+            className="h-full w-full object-cover object-center brightness-[0.8] contrast-110 saturate-[1.1]"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/60 to-background/15" />
           <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-background/20" />
@@ -459,7 +459,7 @@ export default function Home() {
               <img
                 src={SANDWICH_URL}
                 alt="Skewers, shishito peppers, and shiitake on a black platter"
-                className="h-full w-full object-cover brightness-90 contrast-125 transition-transform duration-700 hover:scale-105"
+                className="h-full w-full object-cover saturate-[1.1] contrast-110 transition-transform duration-700 hover:scale-105"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-5 pt-24">
                 <span className="font-mono text-[10px] tracking-[0.2em] text-white/75">OFF THE GRILL / FOR THE TABLE</span>

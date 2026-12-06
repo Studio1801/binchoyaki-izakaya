@@ -16,6 +16,21 @@ import SASHIMI_URL from '@assets/binchoyaki/photos/sashimi-platter.jpg';
 import KARAAGE_URL from '@assets/binchoyaki/photos/karaage.jpg';
 import PEPPERS_URL from '@assets/binchoyaki/photos/shishito-peppers-bonito.jpg';
 import TRIO_URL from '@assets/binchoyaki/photos/appetizer-trio-tuna-tomato.jpg';
+import SKEWERS_URL from '@assets/binchoyaki/photos/skewers-closeup-shishito-shiitake.jpg';
+import UNI_URL from '@assets/binchoyaki/photos/uni-ikura-noodles.jpg';
+import TACO_CLOSE_URL from '@assets/binchoyaki/photos/tempura-taco-closeup.jpg';
+import SAKE_URL from '@assets/binchoyaki/photos/rihaku-nigori-sake.jpg';
+
+const plates = [
+  { src: SKEWERS_URL, alt: 'Yakitori, stuffed shiitake, and shishito peppers', name: 'Off the binchotan', price: '', span: 'md:col-span-2 md:row-span-2' },
+  { src: TACO_CLOSE_URL, alt: 'Beeru ebi taco close up', name: 'Beeru Ebi Tacos', price: '15', span: '' },
+  { src: PEPPERS_URL, alt: 'Blistered shishito peppers with bonito flakes', name: 'Blistered Peppers', price: '16', span: '' },
+  { src: KARAAGE_URL, alt: 'Tori karapon fried chicken', name: 'Tori Karapon', price: '21', span: '' },
+  { src: UNI_URL, alt: 'Noodles with uni and ikura', name: 'From the specials', price: '', span: 'md:row-span-2' },
+  { src: SASHIMI_URL, alt: 'Sashimi platter', name: 'Sashimi', price: '32 / 45', span: '' },
+  { src: ONIGIRI_URL, alt: 'Grilled yakiniku onigiri', name: 'Yakiniku Onigiri', price: '8', span: '' },
+  { src: SAKE_URL, alt: 'Rihaku nigori sake', name: 'Sake', price: '', span: '' },
+];
 
 type Book = 'dinner' | 'lunch';
 
@@ -127,7 +142,7 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
     if (photo) {
       return (
         <div className={`relative overflow-hidden bg-black ${fill ? 'h-full' : 'min-h-[620px]'}`}>
-          <img src={photo.src} alt={photo.alt} className="absolute inset-0 h-full w-full object-cover opacity-80" />
+          <img src={photo.src} alt={photo.alt} className="absolute inset-0 h-full w-full object-cover saturate-[1.1]" />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-sumi via-sumi/30 to-sumi/10" />
           <div className="absolute inset-x-8 bottom-10 text-white md:inset-x-10">
             <p className={`${mono} text-primary`}>Binchoyaki · {book === 'dinner' ? 'Dinner' : 'Lunch'}</p>
@@ -366,6 +381,22 @@ export default function Menu() {
             </div>
           </div>
         )}
+
+        <div className="mx-auto mt-24 max-w-6xl">
+          <div className="flex items-center gap-3 text-primary"><span className="h-px w-10 bg-primary" /><span className="font-mono text-[10px] tracking-[0.28em]">FROM THE KITCHEN</span></div>
+          <h2 className="mt-6 font-serif text-5xl font-semibold uppercase leading-[0.88] tracking-[-0.05em] text-white md:text-6xl">What hits <span className="text-primary italic">the table.</span></h2>
+          <div className="mt-10 grid auto-rows-[200px] grid-cols-2 gap-2 md:auto-rows-[220px] md:grid-cols-4">
+            {plates.map((p) => (
+              <figure key={p.name} className={`group relative overflow-hidden ${p.span}`}>
+                <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover saturate-[1.1] transition-transform duration-700 group-hover:scale-105" />
+                <figcaption className="absolute inset-x-0 bottom-0 flex items-baseline justify-between gap-2 bg-gradient-to-t from-black/85 to-transparent px-4 pb-3 pt-12">
+                  <span className="font-serif text-lg text-white">{p.name}</span>
+                  {p.price && <span className="font-mono text-xs text-primary">{p.price}</span>}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
 
         <div className="mx-auto mt-16 flex max-w-6xl flex-wrap items-center gap-6 border-t border-white/10 pt-10">
           <a href={LINKS.order} {...ext} className="bg-primary px-6 py-3 font-mono text-xs tracking-[0.2em] text-primary-foreground transition-colors hover:bg-white hover:text-background">ORDER ONLINE <span aria-hidden="true">↗</span><NewTab /></a>

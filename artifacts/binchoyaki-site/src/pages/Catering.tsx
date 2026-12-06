@@ -7,6 +7,10 @@ import HERO_URL from '@assets/binchoyaki/photos/table-spread-overhead.jpg';
 import SASHIMI_URL from '@assets/binchoyaki/photos/sashimi-platter.jpg';
 import KARAAGE_URL from '@assets/binchoyaki/photos/karaage.jpg';
 import ONIGIRI_URL from '@assets/binchoyaki/photos/yaki-onigiri.jpg';
+import PLATTER_URL from '@assets/binchoyaki/photos/skewer-platter-overhead.jpg';
+import PEPPERS_URL from '@assets/binchoyaki/photos/shishito-peppers-bonito.jpg';
+import TACOS_URL from '@assets/binchoyaki/photos/tempura-tacos.jpg';
+import TRIO_URL from '@assets/binchoyaki/photos/appetizer-trio-tuna-tomato.jpg';
 
 type Item = { name: string; price: string; note?: string };
 
@@ -145,7 +149,7 @@ export default function Catering() {
       {/* Hero */}
       <section className="relative flex min-h-[88dvh] flex-col justify-end overflow-hidden px-6 pb-16 pt-40 md:px-12 md:pb-24 lg:px-24">
         <div className="absolute inset-0">
-          <img src={HERO_URL} alt="A Binchoyaki spread of skewers, tacos, salad, and noodles" className="h-full w-full object-cover opacity-60" />
+          <img src={HERO_URL} alt="A Binchoyaki spread of skewers, tacos, salad, and noodles" className="h-full w-full object-cover saturate-[1.1] opacity-60" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/30" />
         </div>
         <div className="relative z-10 mx-auto w-full max-w-6xl">
@@ -170,6 +174,21 @@ export default function Catering() {
             </div>
           </FadeIn>
         </div>
+      </section>
+
+      {/* Photo collage */}
+      <section aria-label="Catering dishes" className="grid grid-cols-2 gap-1 md:grid-cols-4">
+        {[
+          { src: PLATTER_URL, alt: 'A platter of yakitori and vegetable skewers', label: 'Off the grill' },
+          { src: TACOS_URL, alt: 'Beeru ebi tacos', label: 'Beeru ebi tacos' },
+          { src: PEPPERS_URL, alt: 'Blistered shishito peppers', label: 'Blistered peppers' },
+          { src: TRIO_URL, alt: 'Tuna, pickled greens, and tomatoes', label: 'Small plates' },
+        ].map((p) => (
+          <figure key={p.label} className="group relative aspect-square overflow-hidden">
+            <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover saturate-[1.1] transition-transform duration-700 group-hover:scale-105" />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-4 pb-3 pt-10 font-mono text-[10px] uppercase tracking-[0.2em] text-white/90">{p.label}</figcaption>
+          </figure>
+        ))}
       </section>
 
       {/* Jump links */}
