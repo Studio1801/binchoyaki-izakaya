@@ -7,6 +7,7 @@ import NotFound from '@/pages/not-found';
 import Home from '@/pages/Home';
 import Catering from '@/pages/Catering';
 import Menu from '@/pages/Menu';
+import Story from '@/pages/Story';
 import { Accessibility, Privacy, Terms } from '@/pages/Legal';
 import {
   Route,
@@ -23,6 +24,7 @@ function Router() {
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/menu" component={Menu} />
+        <Route path="/story" component={Story} />
         <Route path="/catering" component={Catering} />
         <Route path="/privacy" component={Privacy} />
         <Route path="/terms" component={Terms} />

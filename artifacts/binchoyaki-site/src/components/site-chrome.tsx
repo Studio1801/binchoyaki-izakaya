@@ -14,6 +14,7 @@ export function SiteNav() {
       </a>
       <div className="flex flex-wrap justify-center items-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs tracking-widest">
         <a href={`${BASE}/menu`} className="hover:text-primary transition-colors">Menu</a>
+        <a href={`${BASE}/story`} className="hover:text-primary transition-colors">Our Story</a>
         <a href={`${BASE}/catering`} className="hover:text-primary transition-colors">Catering</a>
         <a href={LINKS.order} {...ext} className="hover:text-primary transition-colors">Order Online<span className="sr-only"> (opens in new tab)</span></a>
         <a href={LINKS.reserve} {...ext} className="hover:text-primary transition-colors">Reserve<span className="sr-only"> (opens in new tab)</span></a>
@@ -32,6 +33,7 @@ export function SiteFooter() {
 
         <div className="flex flex-wrap justify-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs tracking-widest">
           <a href={`${BASE}/menu`} className={link}>Menu</a>
+          <a href={`${BASE}/story`} className={link}>Our Story</a>
           <a href={`${BASE}/catering`} className={link}>Catering</a>
           <a href={LINKS.order} {...ext} className={link}>Order Online<span className="sr-only"> (opens in new tab)</span></a>
           <a href={LINKS.reserve} {...ext} className={link}>Reservations<span className="sr-only"> (opens in new tab)</span></a>

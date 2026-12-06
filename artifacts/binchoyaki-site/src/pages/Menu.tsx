@@ -9,6 +9,7 @@ const NewTab = () => <span className="sr-only"> (opens in new tab)</span>;
 const mono = 'font-mono text-[10px] uppercase tracking-[0.24em]';
 
 import MARK_URL from '@assets/binchoyaki/logo-light.png';
+import MARK_INK from '@assets/binchoyaki/logo-transparent.png';
 import TACOS_URL from '@assets/binchoyaki/photos/tempura-tacos.jpg';
 import ONIGIRI_URL from '@assets/binchoyaki/photos/yaki-onigiri.jpg';
 import CURRY_URL from '@assets/binchoyaki/photos/curry-udon-shrimp-tempura.jpg';
@@ -75,8 +76,8 @@ function buildPages(sections: Section[]): Page[] {
   return pages;
 }
 
-const ink = 'text-[#f2ede6]';
-const faded = 'text-[#a59d94]';
+const ink = 'text-[#1c1714]';
+const faded = 'text-[#6b6157]';
 
 function Folio({ n, side }: { n: number; side: 'left' | 'right' }) {
   return <p className={`absolute bottom-6 ${side === 'left' ? 'left-8' : 'right-8'} text-xs ${faded}`}>{n}</p>;
@@ -84,7 +85,7 @@ function Folio({ n, side }: { n: number; side: 'left' | 'right' }) {
 
 function RunningHead({ book, side, title }: { book: Book; side: 'left' | 'right'; title?: string }) {
   return (
-    <p className={`${mono} text-primary ${side === 'right' ? 'text-right' : ''}`}>
+    <p className={`${mono} text-[#b2401c] ${side === 'right' ? 'text-right' : ''}`}>
       {side === 'left' ? `Binchoyaki · ${book === 'dinner' ? 'Dinner' : 'Lunch'}` : title}
     </p>
   );
@@ -92,17 +93,17 @@ function RunningHead({ book, side, title }: { book: Book; side: 'left' | 'right'
 
 function PageView({ page, index, side, book, pages, onJump, fill = true }: { page: Page; index: number; side: 'left' | 'right'; book: Book; pages: Page[]; onJump: (i: number) => void; fill?: boolean }) {
   const gutter = side === 'left'
-    ? 'bg-[linear-gradient(to_left,rgba(0,0,0,0.5),rgba(0,0,0,0)_10%)]'
-    : 'bg-[linear-gradient(to_right,rgba(0,0,0,0.5),rgba(0,0,0,0)_10%)]';
+    ? 'bg-[linear-gradient(to_left,rgba(60,40,20,0.22),rgba(60,40,20,0)_11%)]'
+    : 'bg-[linear-gradient(to_right,rgba(60,40,20,0.22),rgba(60,40,20,0)_11%)]';
   let body: ReactNode = null;
 
   if (page.kind === 'cover') {
     body = (
       <div className="flex h-full flex-col items-center justify-center text-center">
         <img src={MARK_URL} alt="" className="w-40" />
-        <p className={`mt-14 font-serif text-5xl italic text-primary`}>{book === 'dinner' ? 'Dinner' : 'Lunch'}</p>
-        <p className={`mt-4 text-sm ${faded}`}>{book === 'dinner' ? 'Tuesday to Saturday from 4:00 PM' : 'Tuesday to Saturday, 11:00 AM to 2:00 PM'}</p>
-        <p className={`${mono} mt-16 ${faded}`}>2226 10th St · Sacramento</p>
+        <p className={`mt-14 font-serif text-5xl italic text-[#d9b98a]`}>{book === 'dinner' ? 'Dinner' : 'Lunch'}</p>
+        <p className={`mt-4 text-sm text-[#cfc6bb]`}>{book === 'dinner' ? 'Tuesday to Saturday from 4:00 PM' : 'Tuesday to Saturday, 11:00 AM to 2:00 PM'}</p>
+        <p className={`${mono} mt-16 text-[#a59d94]`}>2226 10th St · Sacramento</p>
       </div>
     );
   } else if (page.kind === 'contents') {
@@ -116,14 +117,14 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
             <li key={e.label}>
               <button type="button" onClick={() => onJump(e.i)} className={`group flex w-full items-baseline gap-3 text-left text-lg ${ink}`}>
                 <span className="group-hover:underline underline-offset-4">{e.label}</span>
-                <span aria-hidden="true" className="flex-1 border-b border-dotted border-white/20" />
+                <span aria-hidden="true" className="flex-1 border-b border-dotted border-[#1c1714]/30" />
                 <span className="text-base">{e.i + 1}</span>
               </button>
             </li>
           ))}
         </ol>
-        <div className="mt-auto border-t border-white/15 pt-5">
-          <p className={`${mono} text-primary`}>House notes</p>
+        <div className="mt-auto border-t border-[#1c1714]/20 pt-5">
+          <p className={`${mono} text-[#b2401c]`}>House notes</p>
           <ul className={`mt-3 space-y-1.5 text-[13.5px] leading-snug ${faded}`}>
             {book === 'dinner' && <li>$25 minimum per person (excluding children). Up to 2 split checks per table.</li>}
             {book === 'dinner' && <li>An automatic 20% gratuity is added to all bills.</li>}
@@ -166,8 +167,8 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
             <li key={dish.name}>
               <div className={`flex items-baseline gap-2 ${ink}`}>
                 <h3 className="font-serif text-[18px]">{dish.name}</h3>
-                <span aria-hidden="true" className="min-w-6 flex-1 border-b border-dotted border-white/20" />
-                <span className="font-mono text-[13px] text-primary">{dish.price}</span>
+                <span aria-hidden="true" className="min-w-6 flex-1 border-b border-dotted border-[#1c1714]/30" />
+                <span className="font-serif text-[17px] text-[#1c1714]">{dish.price}</span>
               </div>
               {dish.desc && <p className={`mt-0.5 text-[13.5px] leading-snug ${faded}`}>{dish.desc}</p>}
               {dish.add?.map((a) => <p key={a} className={`text-[13px] leading-snug ${faded}`}>{a}</p>)}
@@ -194,13 +195,13 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
   } else {
     body = (
       <div className="flex h-full items-center justify-center">
-        <img src={MARK_URL} alt="" className="w-16 opacity-25" />
+        <img src={MARK_INK} alt="" className="w-16 opacity-20" />
       </div>
     );
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#1e1a17] px-8 pb-14 pt-8 md:px-10 ${fill ? 'h-full' : 'min-h-[620px]'} ${gutter}`}>
+    <div className={`relative overflow-hidden px-8 pb-14 pt-8 md:px-10 ${page.kind === 'cover' ? 'bg-[#1a1512] [background-image:radial-gradient(ellipse_at_center,rgba(255,255,255,0.05),transparent_70%)]' : 'bg-[#f2ece1] [background-image:radial-gradient(ellipse_at_50%_40%,rgba(255,255,255,0.55),transparent_75%)]'} ${fill ? 'h-full' : 'min-h-[620px]'} ${page.kind === 'cover' ? '' : gutter}`}>
       {body}
       {page.kind === 'dishes' && (
         <p className={`absolute inset-x-8 bottom-12 text-[11.5px] leading-snug md:inset-x-10 ${faded}`}>
@@ -294,7 +295,7 @@ export default function Menu() {
   }, [at, goTo, step, view]);
 
   const pageProps = { book, pages, onJump: goTo };
-  const blank = <div className="h-full bg-[#1e1a17]" />;
+  const blank = <div className="h-full bg-[#f2ece1]" />;
   const render = (i: number, side: 'left' | 'right') => (pages[i] ? <PageView page={pages[i]} index={i} side={side} {...pageProps} /> : blank);
 
   // During a forward turn the new right page sits underneath; backward, the new left page does.
@@ -306,7 +307,6 @@ export default function Menu() {
 
   return (
     <div className="relative min-h-screen bg-background text-foreground selection:bg-primary/30">
-      <div className="noise-overlay" />
       <SiteNav />
       <main id="main">
       <section className="px-6 pb-24 pt-44 md:px-12 lg:px-24">
@@ -336,14 +336,14 @@ export default function Menu() {
           <div className="mx-auto mt-14 max-w-6xl">
             <div aria-roledescription="menu book" aria-label={`${book === 'dinner' ? 'Dinner' : 'Lunch'} menu`} className="relative mx-auto [perspective:2400px]">
               {/* Page edges: stacked hairlines suggest the book's thickness */}
-              <div aria-hidden="true" className="pointer-events-none absolute -bottom-[6px] left-[6px] right-[6px] top-[6px] border border-[#2c2622] bg-[#181513]" />
-              <div aria-hidden="true" className="pointer-events-none absolute -bottom-[3px] left-[3px] right-[3px] top-[3px] border border-[#302a25] bg-[#1b1815]" />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-[6px] left-[6px] right-[6px] top-[6px] border border-[#cbbfa9] bg-[#ddd2c0]" />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-[3px] left-[3px] right-[3px] top-[3px] border border-[#d8cdb9] bg-[#e7dece]" />
 
               {wide ? (
                 <div className="relative grid grid-cols-2 [grid-template-rows:100%]" style={{ height: PAGE_H }}>
                   <div className="relative min-h-0 overflow-hidden">{render(leftIndex, 'left')}</div>
                   <div className="relative min-h-0 overflow-hidden">{render(rightIndex, 'right')}</div>
-                  <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-black/60" />
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-[#5a4630]/30" />
                   {turn && (
                     <div
                       aria-hidden="true"
