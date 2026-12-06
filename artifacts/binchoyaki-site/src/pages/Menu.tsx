@@ -1,3 +1,4 @@
+import TABLE_PHOTO from '@assets/binchoyaki/photos/full-table-spread-overhead.jpg';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { NewTab, PillButton, SitePage, ext } from '@/components/site-chrome';
@@ -228,7 +229,7 @@ const TURN_MS = 700;
 
 export default function Menu() {
   const [book, setBook] = useState<Book>('dinner');
-  const [view, setView] = useState<'book' | 'list'>('book');
+  const [view, setView] = useState<'book' | 'list'>('list');
   const sections = book === 'dinner' ? dinner : lunch;
   const pages = useMemo(() => buildPages(sections), [sections]);
   const wide = useIsWide();
@@ -281,6 +282,7 @@ export default function Menu() {
   return (
     <SitePage title="Menu | Binchoyaki Sacramento">
       <section className="bg-sumi px-5 pb-20 pt-40 text-white md:px-10 md:pt-44">
+        <img src={TABLE_PHOTO} alt="The full table at Binchoyaki, with shared plates arranged around the charcoal skewers." className="mx-auto mb-8 block h-auto w-full max-w-6xl" />
         <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6">
           <div><h1 className="display text-[clamp(3rem,6vw,5.5rem)] text-white">Menu</h1></div>
           <div className="flex flex-wrap items-center gap-3">

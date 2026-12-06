@@ -16,12 +16,12 @@ const pages = [
 /** Pill links. Shu (seal red) fill is reserved for the main action. */
 export function PillButton({ href, children, external = false, tone = 'ember' }: { href: string; children: ReactNode; external?: boolean; tone?: 'ember' | 'outline-light' | 'outline-dark' }) {
   const styles = {
-    ember: 'bg-ember text-sumi hover:bg-[#f0703f]',
+    ember: 'bg-ember text-black hover:bg-[#f0703f]',
     'outline-light': 'border border-white/50 text-white hover:border-white',
     'outline-dark': 'border border-sumi/40 text-sumi hover:border-sumi',
   }[tone];
   return (
-    <a href={href} {...(external ? ext : {})} className={`inline-flex items-center justify-center rounded-full px-6 py-3 text-sm tracking-[0.04em] transition-colors ${styles}`}>
+    <a href={href} {...(external ? ext : {})} className={`inline-flex items-center justify-center rounded-sm px-6 py-3 text-sm tracking-[0.04em] transition-colors ${styles}`}>
       {children}
       {external && <NewTab />}
     </a>

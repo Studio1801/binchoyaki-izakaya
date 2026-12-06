@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -40,16 +39,16 @@
   --color-destructive-foreground: hsl(var(--destructive-foreground));
   --color-destructive-border: var(--destructive-border);
 
-  --font-sans: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
-  --font-serif: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --font-sans: 'Noto Sans JP', Arial, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
   --font-mono: 'Shippori Mincho', 'Hiragino Mincho ProN', serif;
   --font-watermark: 'Shippori Mincho', serif;
   --font-jp: 'Shippori Mincho', serif;
 
   /* Izakaya after dark: one job each */
-  --color-sumi: #141110;     /* charcoal: page and bands, ink on menu paper */
-  --color-concrete: #f1ece4; /* paper: menu book pages only */
-  --color-ember: #e5582a;    /* ember: main buttons only */
+  --color-sumi: #151515;     /* charcoal: page and bands, ink on menu paper */
+  --color-concrete: #f3e9d2; /* paper: menu book pages only */
+  --color-ember: #e53926;    /* ember: main buttons only */
   --color-ash: #a8a097;      /* secondary text on charcoal */
   --color-slate: #5f5850;    /* secondary text on menu paper */
 
@@ -61,7 +60,7 @@
 
 :root {
   /* We use a deeply dark, warm color palette that feels like a smoky charcoal grill environment */
-  --background: 20 9% 7%; 
+  --background: 0 0% 8.24%; 
   --foreground: 30 20% 90%;
   
   --border: 20 10% 15%;
@@ -105,7 +104,7 @@
 
 .dark {
   /* We are treating light and dark modes identically since the site's aesthetic is strictly dark/moody */
-  --background: 20 9% 7%; 
+  --background: 0 0% 8.24%; 
   --foreground: 30 20% 90%;
   --border: 20 10% 15%;
   --input: 20 10% 15%;
@@ -176,3 +175,25 @@ img.object-cover { background-color: #221d19; }
 .tate { writing-mode: vertical-rl; text-orientation: mixed; }
 .brush { font-family: var(--font-brush); font-weight: 400; line-height: 1; }
 body { font-feature-settings: "palt"; }
+.display,.display-md {font-family:'Newsreader', Georgia, serif;font-weight:400}
+.arrival,.study,.table-chapter{--g:clamp(20px,5vw,88px)}
+.arrival{color:#f3e9d2;padding:clamp(115px,10vw,165px) var(--g) 0}
+.arrival-heading{text-align:center;padding:16px 0 28px}
+.arrival .label,.study .label,.table-copy .label{font-size:11px;letter-spacing:.18em}
+.arrival h1{font-size:clamp(68px,10vw,160px);margin:13px 0 0;line-height:.96;letter-spacing:-.055em}
+.arrival-sub{font-size:clamp(13px,1.2vw,19px);margin-top:7px}
+.night{display:block;width:100%;height:clamp(280px,37vw,640px);object-fit:cover;object-position:50% 64%}
+.arrival-foot{display:flex;align-items:center;justify-content:space-between;min-height:58px;border-bottom:1px solid #554e42;font-size:13px}
+.arrival-foot a,.study-title a{text-decoration:underline;text-underline-offset:5px;padding:12px 0}
+.study{padding:clamp(70px,9vw,156px) var(--g);color:#f3e9d2}
+.study-title{max-width:660px}.study h2,.table-copy h2{font-size:clamp(45px,6vw,92px);margin:16px 0}
+.study-title>p:not(.label){max-width:47ch;color:#c2bbb0}.study-title a{display:inline-block;font-size:14px}
+.study-frames{display:grid;grid-template-columns:.85fr 1.25fr 1fr;gap:clamp(14px,2vw,36px);margin-top:48px;align-items:start}
+.study-frames figure:nth-child(2){margin-top:7vw}.study-frames figure:nth-child(3){margin-top:3vw}
+.study-frames img{width:100%;aspect-ratio:4/3;object-fit:cover}.study figcaption{font-size:12px;margin-top:10px;color:#c8bdab}
+.table-chapter{background:#f3e9d2;color:#151515;padding:var(--g)}
+.table-chapter>img{width:100%;max-height:82vh;object-fit:contain}
+.table-copy{display:grid;grid-template-columns:1fr 1fr;gap:7vw;padding:5vw 0 2vw}
+.table-copy li{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #b9ad96}
+.table-copy small{display:block;color:#53493b;margin-top:3px}
+@media(max-width:700px){.arrival{padding-top:145px}.night{height:300px;object-position:58% 60%}.study-frames,.table-copy{grid-template-columns:1fr}.study-frames figure:nth-child(n){margin:0}.study-frames figure:last-child img{aspect-ratio:4/5}.table-copy{padding:32px 0 15px}.study-frames{gap:28px}}

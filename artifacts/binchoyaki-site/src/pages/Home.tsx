@@ -2,10 +2,12 @@ import { FadeIn } from '@/components/fade-in';
 import { NewTab, PillButton, SitePage, TateLabel, ext } from '@/components/site-chrome';
 import { BASE, CONTACT, HOURS, LINKS } from '@/lib/site';
 
-import SPREAD_URL from '@assets/binchoyaki/photos/full-table-spread-overhead.jpg';
 import STOREFRONT_URL from '@assets/binchoyaki/photos/storefront-night.jpg';
 import GRILL_URL from '@assets/binchoyaki/photos/binchotan-grill-skewers.jpg';
-import TACOS_URL from '@assets/binchoyaki/photos/tempura-tacos.jpg';
+import SPREAD from '@assets/binchoyaki/photos/full-table-spread-overhead.jpg';
+import COALS from '@assets/binchoyaki/photos/glowing-charcoal.jpg';
+import SKEWERS from '@assets/binchoyaki/photos/skewer-platter-overhead.jpg';
+import SKEWERS_TALL from '@assets/binchoyaki/photos/skewers-closeup-shishito-shiitake.jpg';
 import KOI_URL from '@assets/binchoyaki/photos/dining-room-koi-mural.jpg';
 
 const favourites = [
@@ -18,67 +20,26 @@ const favourites = [
 export default function Home() {
   return (
     <SitePage title="Binchoyaki Izakaya Dining | Sacramento">
-      {/* 1. Full-bleed after-dark hero */}
-      <section aria-labelledby="hero-title" className="relative flex min-h-[100svh] items-end overflow-hidden px-5 pb-14 pt-44 md:px-10 md:pb-20">
-        <img src={SPREAD_URL} alt="A Binchoyaki table: sashimi, skewers, tacos, onigiri, and small plates" className="absolute inset-0 h-full w-full object-cover" />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-sumi via-sumi/55 to-sumi/20" />
-        <FadeIn className="relative z-10 max-w-4xl">
-          <h1 id="hero-title" className="display text-[clamp(3.25rem,8vw,7.5rem)] text-white">The grill is the heartbeat.</h1>
-          <p className="mt-6 max-w-xl text-xl leading-relaxed text-white/85">Japanese soul food in the heart of Sacramento. Sumiyaki grilling over imported binchotan charcoal.</p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <PillButton href={LINKS.reserve} external>Reserve a table</PillButton>
-            <PillButton href={LINKS.order} external tone="outline-light">Order online</PillButton>
-          </div>
-        </FadeIn>
+      <section className="arrival" aria-labelledby="hero-title">
+        <div className="arrival-heading"><p className="label">Sacramento, California</p>
+          <h1 id="hero-title" className="display">Binchoyaki</h1>
+          <p className="arrival-sub">Izakaya dining on 10th Street</p></div>
+        <img className="night" src={STOREFRONT_URL} alt="Diners at Binchoyaki behind the illuminated storefront windows." fetchPriority="high" />
+        <div className="arrival-foot"><span>2226 10th Street</span><a href={`${BASE}/menu`}>Explore the menu</a></div>
       </section>
-
-      {/* 2. The charcoal: photo left, words right */}
-      <section className="grid bg-[#1c1814] text-white md:grid-cols-2">
-        <img src={GRILL_URL} alt="Skewers cooking over binchotan charcoal" loading="lazy" className="aspect-[4/3] h-full w-full object-cover" />
-        <FadeIn className="flex flex-col justify-center px-5 py-20 md:px-14">
-          <TateLabel en="The charcoal" light />
-          <h2 className="display-md mt-5 text-[clamp(2rem,3.6vw,3.25rem)]">The charcoal that started it all.</h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-ash">Binchotan is a dense white charcoal imported from Japan that burns upward of 1,000 degrees, giving every skewer a flavor that is genuinely hard to put into words.</p>
-          <a href={`${BASE}/story`} className="mt-8 inline-block text-[15px] text-white underline underline-offset-4">Read our story</a>
-        </FadeIn>
+      <section className="study"><div className="study-title"><p className="label">The charcoal grill</p><h2 className="display">From ember to plate.</h2>
+        <p>At the counter, skewers of meat and vegetables cook over Japanese binchotan charcoal.</p><a href={`${BASE}/story`}>Read our story</a></div>
+        <div className="study-frames">
+          <figure><img src={COALS} alt="Ash-covered charcoal glowing red at the edges." loading="lazy"/><figcaption>01 / The embers</figcaption></figure>
+          <figure><img src={GRILL_URL} alt="Skewers of meat, okra and peppers lined up over the grill." loading="lazy"/><figcaption>02 / Over the coals</figcaption></figure>
+          <figure><picture><source media="(max-width: 600px)" srcSet={SKEWERS_TALL}/><img src={SKEWERS} alt="Finished skewers served with peppers and lemon." loading="lazy"/></picture><figcaption>03 / At the table</figcaption></figure>
+        </div>
       </section>
-
-      {/* 3. Menu: list left, photo right, on paper */}
-      <section className="grid gap-12 px-5 py-24 md:grid-cols-12 md:px-10 md:py-32">
-        <FadeIn className="md:col-span-6">
-          <TateLabel en="Menu" />
-          <h2 className="display-md mt-5 text-[clamp(2rem,3.6vw,3.25rem)]">Share a few plates. Order at your own pace.</h2>
-          <ul className="mt-10 border-t border-white/15">
-            {favourites.map((item) => (
-              <li key={item.name} className="flex items-baseline gap-3 border-b border-white/15 py-4">
-                <span className="flex-1">
-                  <span className="block text-lg">{item.name}</span>
-                  <span className="block text-sm text-ash">{item.note}</span>
-                </span>
-                <span className="text-lg">{item.price}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <PillButton href={`${BASE}/menu`} tone="outline-light">Open the menu</PillButton>
-            <PillButton href={LINKS.order} external>Order online</PillButton>
-          </div>
-        </FadeIn>
-        <FadeIn delay={0.1} className="md:col-span-5 md:col-start-8">
-          <img src={TACOS_URL} alt="Beeru ebi tacos" loading="lazy" className="aspect-[4/5] w-full object-cover" />
-        </FadeIn>
+      <section className="table-chapter"><img src={SPREAD} alt="A table of shared plates with grilled skewers, sashimi, noodles and vegetables." loading="lazy"/>
+        <div className="table-copy"><div><p className="label">On the menu</p><h2 className="display">A table to share.</h2>
+        <PillButton href={`${BASE}/menu`} tone="outline-dark">View the menu</PillButton></div>
+        <ul>{favourites.map(item => <li key={item.name}><div>{item.name}<small>{item.note}</small></div><span>${item.price}</span></li>)}</ul></div>
       </section>
-
-      {/* 4. The room: full bleed photo with a quote */}
-      <section className="relative flex min-h-[85svh] items-end overflow-hidden px-5 pb-14 md:px-10">
-        <img src={KOI_URL} alt="The Binchoyaki dining room with its koi mural" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-tl from-sumi/95 via-sumi/45 to-transparent" />
-        <FadeIn className="relative z-10 ml-auto max-w-2xl text-white">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-white/80">How we think about a good night out</p>
-          <p className="display-md mt-5 text-[clamp(1.75rem,3vw,2.75rem)]">Share small plates, order at your own pace, and linger over drinks. That is the izakaya spirit we want you to feel every time you walk through the door.</p>
-        </FadeIn>
-      </section>
-
       {/* 5. Visit: information table on paper, vertical label left */}
       <section className="px-5 py-24 md:px-10 md:py-32">
         <div className="grid gap-12 md:grid-cols-12">
@@ -111,7 +72,7 @@ export default function Home() {
             </p>
           </FadeIn>
           <FadeIn delay={0.15} className="md:col-span-4 md:col-start-9">
-            <img src={STOREFRONT_URL} alt="The Binchoyaki storefront at night" loading="lazy" className="aspect-[3/4] w-full object-cover" />
+            <img src={KOI_URL} alt="Tables beside the red koi mural in the dining room" loading="lazy" className="aspect-[3/4] w-full object-cover" />
           </FadeIn>
         </div>
       </section>
