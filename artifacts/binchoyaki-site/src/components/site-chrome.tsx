@@ -8,21 +8,18 @@ const ext = { target: '_blank', rel: 'noreferrer' } as const;
 const NAV = [
   { href: '/menu', label: 'Menu' },
   { href: '/story', label: 'Our Story' },
-  { href: '/grill', label: 'The Grill' },
   { href: '/catering', label: 'Catering' },
-  { href: '/visit', label: 'Visit' },
 ];
 
 function NavLinks() {
   const [location] = useLocation();
-  const here = (href: string) => location === href || (href === '/story' && location === '/people');
+  const here = (href: string) => location === href || (href === '/story' && (location === '/people' || location === '/grill'));
   return (
     <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[10px] tracking-widest md:gap-7 md:text-xs">
       {NAV.map((n) => (
         <a key={n.href} href={`${BASE}${n.href}`} aria-current={here(n.href) ? 'page' : undefined}
           className={`border-b pb-1 transition-colors ${here(n.href) ? 'border-primary text-primary' : 'border-transparent hover:text-primary'}`}>{n.label}</a>
       ))}
-      <a href={LINKS.order} {...ext} className="border-b border-transparent pb-1 hover:text-primary">Order Online<span className="sr-only"> (opens in new tab)</span></a>
       <a href={LINKS.reserve} {...ext} className="bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-white hover:text-background">Reserve<span className="sr-only"> (opens in new tab)</span></a>
     </div>
   );
@@ -54,8 +51,6 @@ export function SiteFooter() {
           <a href={`${BASE}/story`} className={link}>Our Story</a>
           <a href={`${BASE}/grill`} className={link}>The Grill</a>
           <a href={`${BASE}/visit`} className={link}>Visit</a>
-          <a href={`${BASE}/press`} className={link}>Press</a>
-          <a href={`${BASE}/careers`} className={link}>We’re Hiring</a>
           <a href={`${BASE}/catering`} className={link}>Catering</a>
           <a href={LINKS.order} {...ext} className={link}>Order Online<span className="sr-only"> (opens in new tab)</span></a>
           <a href={LINKS.reserve} {...ext} className={link}>Reservations<span className="sr-only"> (opens in new tab)</span></a>

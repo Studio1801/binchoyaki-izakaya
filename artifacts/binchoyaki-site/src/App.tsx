@@ -11,8 +11,6 @@ import Story from '@/pages/Story';
 import People from '@/pages/People';
 import Grill from '@/pages/Grill';
 import Visit from '@/pages/Visit';
-import Press from '@/pages/Press';
-import Careers from '@/pages/Careers';
 import { Accessibility, Privacy, Terms } from '@/pages/Legal';
 import {
   Route,
@@ -33,8 +31,6 @@ function Router() {
         <Route path="/people" component={People} />
         <Route path="/grill" component={Grill} />
         <Route path="/visit" component={Visit} />
-        <Route path="/press" component={Press} />
-        <Route path="/careers" component={Careers} />
         <Route path="/catering" component={Catering} />
         <Route path="/privacy" component={Privacy} />
         <Route path="/terms" component={Terms} />
