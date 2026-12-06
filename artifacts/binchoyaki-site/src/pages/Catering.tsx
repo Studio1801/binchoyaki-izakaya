@@ -1,11 +1,9 @@
-import { FadeIn } from '@/components/fade-in';
-import { SitePage } from '@/components/site-chrome';
+import { useEffect } from 'react';
+import { SiteFooter, SiteNav, external } from '@/components/site-chrome';
 import { CONTACT, LINKS } from '@/lib/site';
 
-import HERO_URL from '@assets/binchoyaki/photos/table-spread-overhead.jpg';
-import SASHIMI_URL from '@assets/binchoyaki/photos/sashimi-platter.jpg';
-import KARAAGE_URL from '@assets/binchoyaki/photos/karaage.jpg';
-import ONIGIRI_URL from '@assets/binchoyaki/photos/yaki-onigiri.jpg';
+import HERO_URL from '@assets/binchoyaki/photos/table-spread-overhead.webp';
+import SASHIMI_URL from '@assets/binchoyaki/photos/sashimi-platter.webp';
 
 type Item = { name: string; price: string; note?: string };
 
@@ -103,228 +101,68 @@ const athleticsRolls = [
   { name: 'Mickey Mantle', top: 'Salmon, unagi sauce', inside: 'Crab, tempura shrimp' },
 ];
 
-const eyebrow = 'label text-ash';
-const ext = { target: '_blank', rel: 'noreferrer' } as const;
 const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Catering order')}`;
 
-function Eyebrow({ children }: { children: string }) {
-  return <p className="label text-ash">{children}</p>;
-}
-
-function ItemRow({ item }: { item: Item }) {
-  return (
-    <div className="border-b border-white/10 py-4 last:border-b-0">
-      <div className="flex items-baseline gap-4">
-        <h4 className="min-w-0 flex-1 text-lg text-white">{item.name}</h4>
-        <span className="shrink-0 text-xs text-ash">{item.price}</span>
-      </div>
-      {item.note && <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.note}</p>}
-    </div>
-  );
+function ItemList({ items }: { items: Item[] }) {
+  return <ul className="dish-list">{items.map(item => <li key={item.name}><h4>{item.name}</h4><span>{item.price}</span>{item.note && <p>{item.note}</p>}</li>)}</ul>;
 }
 
 export default function Catering() {
-  return (
-    <SitePage title="Catering | Binchoyaki Sacramento">
-      <div className="bg-sumi text-white">
+  const mailto = `mailto:${CONTACT.email}?subject=Binchoyaki%20catering`;
+  useEffect(() => {
+    document.title = 'Catering | Binchoyaki Sacramento';
+    const id = window.location.hash.slice(1);
+    if (['kitchen', 'lous', 'athletics'].includes(id)) {
+      const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+      return () => cancelAnimationFrame(frame);
+    }
+    return undefined;
+  }, []);
 
-      {/* Hero */}
-      <section className="relative flex min-h-[80dvh] flex-col justify-end overflow-hidden px-6 pb-16 pt-40 md:px-12 md:pb-24 lg:px-24">
-        <div className="absolute inset-0">
-          <img src={HERO_URL} alt="A Binchoyaki spread of skewers, tacos, salad, and noodles" className="h-full w-full object-cover opacity-60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-sumi via-sumi/50 to-sumi/30" />
+  return <>
+    <SiteNav />
+    <main id="main" className="catering">
+      <section className="rail intro catering-intro">
+        <div className="intro-heading">
+          <div><p className="label">Catering in Sacramento</p><h1>Feed <em>the whole room.</em></h1></div>
+          <div className="intro-aside"><p>Kitchen trays, platters with Lou’s Sushi, and the Athletics Roll for game day.</p><a className="text-link" href={mailto}>Ask about catering</a></div>
         </div>
-        <div className="relative z-10 mx-auto w-full max-w-6xl">
-          <FadeIn>
-            <h1 className="mt-8 text-[15vw] display text-white sm:text-8xl md:text-[9rem]">
-              Feed the <br />
-              <span className="text-ash">whole room.</span>
-            </h1>
-          </FadeIn>
-          <FadeIn delay={0.2} className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-lg text-base leading-relaxed text-foreground/85 sm:text-lg">
-              Trays from the Binchoyaki kitchen, sushi platters with Lou’s Sushi, and the Athletics Roll for game day. Call or email us to place an order.
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <a href={CONTACT.phoneHref} className="rounded-full bg-ember px-7 py-3.5 text-center text-sm font-medium text-sumi transition-colors hover:bg-[#f0703f]">
-                Call {CONTACT.phone}
-              </a>
-              <a href={mailto} className="rounded-full border border-white/50 px-7 py-3.5 text-center text-sm font-medium text-white transition-colors hover:border-white">
-                Email us
-              </a>
-            </div>
-          </FadeIn>
-        </div>
+        <figure><img className="hero-photo" src={HERO_URL} alt="A Binchoyaki spread of skewers, tacos, salad, and noodles" width="1200" height="800" fetchPriority="high" /></figure>
+        <nav className="catering-index" aria-label="Catering menu sections"><a href="#kitchen">Kitchen trays</a><a href="#lous">Lou’s Sushi</a><a href="#athletics">Athletics Roll</a><a href={CONTACT.phoneHref}>Call {CONTACT.phone}</a></nav>
       </section>
 
-      {/* Jump links */}
-      <div className="sticky top-0 z-30 border-y border-white/10 bg-sumi/95 px-6 backdrop-blur md:px-12 lg:px-24">
-        <div className="mx-auto flex max-w-6xl gap-6 overflow-x-auto py-4 text-sm text-ash">
-          <a href="#kitchen" className="shrink-0 hover:text-white">Kitchen trays</a>
-          <a href="#lous" className="shrink-0 hover:text-white">With Lou’s Sushi</a>
-          <a href="#athletics" className="shrink-0 hover:text-white">The Athletics Roll</a>
-        </div>
-      </div>
+      <section id="kitchen" className="rail section-space catering-section">
+        <div className="section-heading"><h2>Kitchen trays</h2><div><p>Trays serve 3 to 4 unless priced per piece.</p><a href={LINKS.cateringMenu} {...external} className="text-link">Kitchen tray menu (PDF)</a></div></div>
+        <div className="plain-menu catering-menu">{kitchenMenu.map(group => <section key={group.title}><h3>{group.title}</h3><ItemList items={group.items}/></section>)}</div>
+      </section>
 
-      {/* Kitchen trays */}
-      <section id="kitchen" className="scroll-mt-16 px-6 py-24 md:px-12 md:py-32 lg:px-24">
-        <div className="mx-auto max-w-6xl">
-          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-            <FadeIn className="lg:sticky lg:top-24 lg:self-start">
-              <Eyebrow>From our kitchen</Eyebrow>
-              <h2 className="mt-8 text-5xl display sm:text-7xl">
-                Trays for <br />
-                <span className="text-ash">3 to 4.</span>
-              </h2>
-              <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                Tray prices serve 3 to 4 people. Some items are priced per piece, so order as many as you need.
-              </p>
-              <div className="mt-8 aspect-[4/5] max-w-sm overflow-hidden">
-                <img src={KARAAGE_URL} alt="Karaage with dipping sauce" className="h-full w-full object-cover" />
-              </div>
-              <a href={LINKS.cateringMenu} {...ext} className="mt-8 inline-flex border-b border-white/40 pb-1 text-[15px] text-white hover:text-white">
-                Download tray menu (PDF) ↗
-              <span className="sr-only"> (opens in new tab)</span></a>
-            </FadeIn>
-
-            <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
-              {kitchenMenu.map((group, index) => (
-                <FadeIn key={group.title} delay={index * 0.05}>
-                  <div className="flex items-center gap-3">
-                    <span className="label text-ash">{group.title}</span>
-                    <span className="h-px flex-1 bg-white/10" />
-                  </div>
-                  <div className="mt-2">
-                    {group.items.map((item) => <ItemRow key={item.name} item={item} />)}
-                  </div>
-                </FadeIn>
-              ))}
-            </div>
+      <section id="lous" className="catering-lous section-space">
+        <div className="rail">
+          <div className="lous-hero">
+            <figure><img src={SASHIMI_URL} alt="Sashimi platter with edible flowers" width="1200" height="800" loading="lazy"/></figure>
+            <div><p className="label">Binchoyaki × Lou’s Sushi</p><h2>Sushi platters</h2><a href={LINKS.lousMenu} {...external} className="text-link">Platter menu (PDF)</a></div>
+          </div>
+          <div className="plain-menu catering-menu">
+            {lousPlatters.map(platter => <section key={platter.name}><div className="platter-heading"><h3>{platter.name}</h3><span>{platter.price}</span></div><p>{platter.serves}</p><ul className="platter-items">{platter.items.map(item => <li key={item}>{item}</li>)}</ul></section>)}
+            <section><h3>Add-ons</h3><ItemList items={lousExtras}/></section>
           </div>
         </div>
       </section>
 
-      {/* Lou's Sushi */}
-      <section id="lous" className="scroll-mt-16 border-y border-white/10 bg-[#1c1814] px-6 py-24 md:px-12 md:py-32 lg:px-24">
-        <div className="mx-auto max-w-6xl">
-          <FadeIn className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <div>
-              <Eyebrow>Binchoyaki x Lou’s Sushi</Eyebrow>
-              <h2 className="mt-8 text-5xl display sm:text-7xl md:text-8xl">
-                Sushi <br />
-                <span className="text-ash">platters.</span>
-              </h2>
-            </div>
-            <div className="max-w-xs">
-              <div className="aspect-[3/2] overflow-hidden">
-                <img src={SASHIMI_URL} alt="Sashimi platter with edible flowers" className="h-full w-full object-cover" />
-              </div>
-            </div>
-          </FadeIn>
-
-          <div className="mt-16 grid gap-px border border-white/10 bg-white/10 md:grid-cols-2">
-            {lousPlatters.map((platter, index) => (
-              <FadeIn key={platter.name} delay={index * 0.05} className="bg-[#1c1814] p-6 sm:p-10">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="text-3xl text-white sm:text-4xl">{platter.name}</h3>
-                  <span className="text-3xl text-ash">{platter.price}</span>
-                </div>
-                <p className="mt-2 label text-muted-foreground">{platter.serves}</p>
-                <ul className="mt-6 space-y-2 text-sm text-foreground/80">
-                  {platter.items.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-              </FadeIn>
-            ))}
-          </div>
-
-          <div className="mt-16 grid gap-12 md:grid-cols-[0.8fr_1.2fr]">
-            <FadeIn>
-              <span className="label text-ash">Add-ons</span>
-              <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-                Round out any platter with sides from our kitchen.
-              </p>
-              <a href={LINKS.lousMenu} {...ext} className="mt-8 inline-flex border-b border-white/40 pb-1 text-[15px] text-white hover:text-white">
-                Download platter menu (PDF) ↗
-              <span className="sr-only"> (opens in new tab)</span></a>
-            </FadeIn>
-            <FadeIn delay={0.1} className="grid gap-x-12 sm:grid-cols-2">
-              {lousExtras.map((item) => <ItemRow key={item.name} item={item} />)}
-            </FadeIn>
-          </div>
+      <section id="athletics" className="rail section-space catering-section">
+        <div className="section-heading"><div><p className="label">Game day</p><h2>The Athletics Roll</h2></div><div><p>Six rolls, 48 pieces, for 5 to 6 people. <strong>$250</strong></p><a href={LINKS.athleticsMenu} {...external} className="text-link">Athletics Roll menu (PDF)</a></div></div>
+        <div className="catering-rolls">
+          <ul className="dish-list">{athleticsRolls.map(roll => <li key={roll.name}><h4>{roll.name}</h4><p>Top: {roll.top}<br/>Inside: {roll.inside}</p></li>)}</ul>
+          <div className="roll-note"><h3>Also includes</h3><ul className="platter-items"><li>Binchoyaki salad with black sesame dressing</li><li>30 pieces of gyoza (pork or veggie)</li><li>Chicken hibachi noodles</li><li>Awase miso soup</li></ul></div>
         </div>
       </section>
-
-      {/* Athletics Roll */}
-      <section id="athletics" className="scroll-mt-16 px-6 py-24 md:px-12 md:py-32 lg:px-24">
-        <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-          <FadeIn>
-            <Eyebrow>Game day</Eyebrow>
-            <h2 className="mt-8 text-5xl display sm:text-7xl md:text-8xl">
-              The Athletics <br />
-              <span className="text-ash">Roll.</span>
-            </h2>
-            <p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Created for the MLB Athletics players, now on our catering menu. Six rolls, 48 pieces, for 5 to 6 people.
-            </p>
-            <div className="mt-8 flex items-baseline gap-4">
-              <span className="text-6xl text-ash">$250</span>
-              <span className="label text-muted-foreground">6 rolls, 48 pieces</span>
-            </div>
-            <p className="mt-8 label text-ash">Also includes</p>
-            <ul className="mt-3 space-y-2 text-sm text-foreground/80">
-              <li>Binchoyaki Salad with black sesame dressing</li>
-              <li>Gyoza 30 pcs (pork or veggie)</li>
-              <li>Chicken Hibachi Noodles</li>
-              <li>Awase Miso Soup</li>
-            </ul>
-            <a href={LINKS.athleticsMenu} {...ext} className="mt-8 inline-flex border-b border-white/40 pb-1 text-[15px] text-white hover:text-white">
-              Download Athletics Roll menu (PDF) ↗
-            <span className="sr-only"> (opens in new tab)</span></a>
-          </FadeIn>
-
-          <FadeIn delay={0.15} className="border-y border-white/10">
-            {athleticsRolls.map((roll, index) => (
-              <div key={roll.name} className="grid grid-cols-[2.5rem_1fr] border-b border-white/10 py-5 last:border-b-0">
-                <span className="text-sm text-ash">{String(index + 1).padStart(2, '0')}</span>
-                <div>
-                  <h3 className="text-xl text-white">{roll.name}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Top: {roll.top}<br />Inside: {roll.inside}</p>
-                </div>
-              </div>
-            ))}
-          </FadeIn>
+      <section className="visit-section section-space">
+        <div className="rail catering-contact">
+          <div><p className="label">Place an order</p><h2>Get in touch.</h2><div className="visit-actions"><a className="action" href={CONTACT.phoneHref}>Call {CONTACT.phone}</a><a href={mailto} className="text-link">Email the restaurant</a></div></div>
+          <p>A 20% gratuity is added to all catering orders (18% for the Athletics Roll). Prices are subject to change without notice. Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.</p>
         </div>
       </section>
-
-      {/* Order */}
-      <section className="relative overflow-hidden border-t border-white/10 bg-[#0f0d0c] px-6 py-24 md:px-12 md:py-32 lg:px-24">
-        <div className="mx-auto grid max-w-6xl items-end gap-14 lg:grid-cols-[1.2fr_0.8fr]">
-          <FadeIn>
-            <Eyebrow>Place a catering order</Eyebrow>
-            <h2 className="mt-8 text-[16vw] display sm:text-8xl md:text-[8rem]">
-              Call <span className="text-ash">us.</span>
-            </h2>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <a href={CONTACT.phoneHref} className="rounded-full bg-ember px-7 py-3.5 text-center text-sm font-medium text-sumi transition-colors hover:bg-[#f0703f]">
-                {CONTACT.phone}
-              </a>
-              <a href={mailto} className="rounded-full border border-white/50 px-7 py-3.5 text-center text-sm font-medium text-white transition-colors hover:border-white">
-                {CONTACT.email}
-              </a>
-            </div>
-          </FadeIn>
-          <FadeIn delay={0.15}>
-            <div className="aspect-[3/2] overflow-hidden">
-              <img src={ONIGIRI_URL} alt="Two grilled rice balls" className="h-full w-full object-cover" />
-            </div>
-            <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
-              A 20% gratuity is added to all catering orders (18% for the Athletics Roll). Prices are subject to change without notice. Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.
-            </p>
-          </FadeIn>
-        </div>
-      </section>
-
-      </div>
-    </SitePage>
-  );
+    </main>
+    <SiteFooter />
+  </>;
 }
