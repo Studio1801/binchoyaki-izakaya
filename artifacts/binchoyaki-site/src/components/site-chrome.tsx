@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { BASE, CONTACT, HOURS, LINKS } from '@/lib/site';
 import LOGO_LIGHT from '@assets/binchoyaki/logo-light.png';
+import LOGO_INK from '@assets/binchoyaki/logo-color.png';
 
 export const ext = { target: '_blank', rel: 'noreferrer' } as const;
 export const NewTab = () => <span className="sr-only"> (opens in new tab)</span>;
@@ -42,10 +43,10 @@ export function SiteNav() {
   return (
     <>
       <a href="#main" className="skip-link">SKIP TO CONTENT</a>
-      <header className="absolute inset-x-0 top-0 z-40 bg-gradient-to-b from-black/70 to-transparent px-5 pb-12 pt-5 text-white md:px-10 md:pt-6">
+      <header className={location === '/' ? 'doorway-nav' : 'absolute inset-x-0 top-0 z-40 bg-gradient-to-b from-black/70 to-transparent px-5 pb-12 pt-5 text-white md:px-10 md:pt-6'}>
         <nav aria-label="Main" className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
           <a href={`${BASE}/`} aria-label="Binchoyaki home" className="shrink-0">
-            <img src={LOGO_LIGHT} alt="" className="h-12 w-auto md:h-14" />
+            <img src={location === '/' ? LOGO_INK : LOGO_LIGHT} alt="" className="h-12 w-auto md:h-14" />
           </a>
           <ul className="order-3 flex w-full gap-6 text-[15px] md:order-2 md:w-auto md:gap-9">
             {pages.map((page) => {

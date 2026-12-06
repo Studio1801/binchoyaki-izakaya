@@ -21,9 +21,9 @@ export default function Home() {
   return (
     <SitePage title="Binchoyaki Izakaya Dining | Sacramento">
       <section className="arrival" aria-labelledby="hero-title">
-        <div className="arrival-heading"><p className="label">Sacramento, California</p>
-          <h1 id="hero-title" className="display">Binchoyaki</h1>
-          <p className="arrival-sub">Izakaya dining on 10th Street</p></div>
+        <div className="arrival-heading"><span className="doorway-script" lang="ja">居酒屋</span>
+          <h1 id="hero-title" className="display"><span className="sr-only">Binchoyaki: </span>Izakaya dining on 10th Street.</h1>
+          <p className="label">Sacramento, California</p></div>
         <img className="night" src={STOREFRONT_URL} alt="Diners at Binchoyaki behind the illuminated storefront windows." fetchPriority="high" />
         <div className="arrival-foot"><span>2226 10th Street</span><a href={`${BASE}/menu`}>Explore the menu</a></div>
       </section>
