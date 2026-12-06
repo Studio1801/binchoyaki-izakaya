@@ -79,6 +79,7 @@ export default function Home() {
   useEffect(() => {
     document.documentElement.classList.add('dark');
     document.title = 'Binchoyaki Izakaya Dining | Sacramento';
+    window.scrollTo(0, 0);
   }, []);
 
   return (
@@ -86,7 +87,6 @@ export default function Home() {
       <div className="noise-overlay" />
       <SiteNav />
       <main id="main">
-
       {/* Hero Section */}
       <section className="relative h-[100dvh] w-full flex flex-col justify-end overflow-hidden pb-12 md:pb-24 px-6 md:px-12 lg:px-24 pt-32">
         {/* Background Image */}
@@ -146,421 +146,53 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Concept Section */}
-      <section className="py-24 md:py-40 px-6 md:px-12 lg:px-24">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
-          <div className="lg:col-span-5 flex flex-col justify-center gap-8">
-            <FadeIn>
-              <div className="flex items-center gap-3 text-primary">
-                <span className="h-px w-10 bg-primary" />
-                <span className="font-mono text-[10px] tracking-[0.28em]">THE STORY / SACRAMENTO</span>
-              </div>
-              <h2 className="mt-8 text-4xl font-semibold uppercase leading-[0.9] tracking-[-0.05em] sm:text-5xl md:text-7xl">
-                Restaurant <br />
-                <span className="text-primary italic">with roots.</span>
-              </h2>
-            </FadeIn>
-            <FadeIn delay={0.2}>
-              <p className="text-base sm:text-lg text-foreground/80 leading-relaxed">
-                Craig Takehara came home to Sacramento after training in fine-dining French and Japanese kitchens in Southern California. At culinary school in Pasadena, he met Tokiko Sawada, and the idea of building a restaurant together stayed with them.
-              </p>
-              <p className="mt-5 text-base sm:text-lg text-foreground/80 leading-relaxed">
-                They moved back in 2009, choosing a quieter life and a place close to family. After two years of planning, they opened Binchoyaki on 10th Street, near the remnants of Sacramento’s postwar Japantown.
-              </p>
-              <p className="mt-5 text-base sm:text-lg text-foreground/80 leading-relaxed">
-                Their answer to the usual Japanese restaurant template was an izakaya built around small cooked plates, fine-dining technique, and the glow of a 1,000-degree binchotan grill.
-              </p>
-            </FadeIn>
-          </div>
-          
-          <div className="lg:col-span-7 relative h-[50vh] md:h-[80vh] w-full overflow-hidden">
-            <motion.div style={{ y: imageY1, scale: 1.1 }} className="absolute inset-0 w-full h-full">
-              <img 
-                src={RAMEN_DETAIL_URL} 
-                alt="Skewers cooking over binchotan charcoal" 
-                className="w-full h-full object-cover contrast-110"
-              />
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Grill Line (signature photo strip) */}
-      <section aria-label="Dishes from the Binchoyaki kitchen" className="border-y border-white/10 bg-[#1d1917] py-10 md:py-14">
-        <div className="mb-6 flex items-center justify-between px-6 md:px-12 lg:px-24">
-          <span className="font-mono text-[10px] tracking-[0.28em] text-primary">OFF THE BINCHOTAN</span>
-          <button type="button" onClick={() => setStripPaused((p) => !p)} aria-pressed={stripPaused} className="font-mono text-[10px] tracking-[0.28em] text-white/60 hover:text-white">
-            {stripPaused ? 'PLAY PHOTOS' : 'PAUSE PHOTOS'}
-          </button>
-        </div>
-        <div tabIndex={0} aria-label="Photo strip of dishes" className={`grill-line overflow-hidden${stripPaused ? ' is-paused' : ''}`}>
-          <div className="grill-line-track flex w-max gap-3 md:gap-4">
-            {[...grillLine, ...grillLine].map((photo, index) => (
-              <figure key={index} className="shrink-0" aria-hidden={index >= grillLine.length}>
-                <img src={photo.src} alt={index < grillLine.length ? photo.label : ''} loading="lazy" className="h-[260px] w-auto object-cover md:h-[400px]" />
-                <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">{photo.label}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Founders Section */}
-      <section id="chefs" className="relative overflow-hidden border-y border-border/50 bg-card px-6 py-24 md:px-12 md:py-36 lg:px-24">
-        <div className="pointer-events-none absolute left-1/2 top-0 h-full w-px bg-white/5" />
-        <div className="relative mx-auto max-w-6xl">
-          <FadeIn>
-            <div className="flex items-center gap-3 text-primary">
-              <span className="h-px w-10 bg-primary" />
-              <span className="font-mono text-[10px] tracking-[0.28em]">THE PEOPLE / BEHIND THE FIRE</span>
+      {/* Explore: one door per page */}
+      <section aria-labelledby="explore-title" className="px-6 py-24 md:px-12 md:py-32 lg:px-24">
+        <div className="mx-auto max-w-6xl">
+          <FadeIn className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <div className="flex items-center gap-3 text-primary"><span className="h-px w-10 bg-primary" /><span className="font-mono text-[10px] tracking-[0.28em]">STEP INSIDE</span></div>
+              <h2 id="explore-title" className="mt-6 font-serif text-5xl font-semibold uppercase leading-[0.88] tracking-[-0.05em] text-white sm:text-6xl">Where to <span className="text-primary italic">start.</span></h2>
             </div>
-            <div className="mt-8 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-              <h2 className="max-w-2xl font-serif text-5xl font-semibold uppercase leading-[0.86] tracking-[-0.06em] sm:text-7xl md:text-8xl">
-                Two chefs. <br />
-                <span className="text-primary italic">One table.</span>
-              </h2>
-              <p className="max-w-xs text-sm leading-relaxed text-muted-foreground md:pb-2">
-                The room, the grill, and the welcome all begin with Tokiko and Craig.
-              </p>
-            </div>
+            <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">Lunch Tuesday to Saturday, dinner into the night. Reservations recommended.</p>
           </FadeIn>
-
-          <div className="mt-14 grid gap-5 md:mt-20 md:grid-cols-2 md:gap-8">
-            <FadeIn delay={0.1} className="group order-2 md:order-2 md:mt-16">
-              <div className="relative aspect-[1.18/1] overflow-hidden bg-background">
-                <img
-                  src={DINING_URL}
-                  alt="Tokiko Sawada in the Binchoyaki dining room"
-                  className="h-full w-full object-cover contrast-110 transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent px-5 pb-5 pt-24">
-                  <span className="font-mono text-[10px] tracking-[0.2em] text-white/75">TOKIKO / FRONT OF HOUSE</span>
-                </div>
-              </div>
-              <div className="mt-5 border-t border-white/15 pt-4">
-                <h3 className="font-serif text-3xl text-white">Tokiko Sawada</h3>
-                <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-primary">General Manager / Co-owner</p>
-                <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground">
-                  A Le Cordon Bleu graduate with 14 years spanning sous chef, pastry chef, and management roles across Orange County, LA, and beyond. She is the reason the whole operation runs as smoothly as it does.
-                </p>
-              </div>
-            </FadeIn>
-
-            <FadeIn delay={0.2} className="group order-1 md:order-1 md:mt-0">
-              <div className="relative aspect-[1.18/1] overflow-hidden bg-background">
-                <img
-                  src={CRAIG_URL}
-                  alt="Craig Takehara smiling in the Binchoyaki dining room"
-                  className="h-full w-full object-cover contrast-110 transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent px-5 pb-5 pt-24">
-                  <span className="font-mono text-[10px] tracking-[0.2em] text-white/75">CRAIG / AT THE GRILL</span>
-                </div>
-              </div>
-              <div className="mt-5 border-t border-white/15 pt-4">
-                <h3 className="font-serif text-3xl text-white">Craig Takehara</h3>
-                <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-primary">Chef / Owner</p>
-                <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground">
-                  Craig trained at Le Cordon Bleu, worked across a range of kitchens, and studied sumiyaki in Japan. His efforts earned a James Beard Award semifinalist nod for Best Chef: California.
-                </p>
-              </div>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      {/* Ritual Section */}
-      <section className="relative min-h-[68vh] overflow-hidden border-y border-border/50">
-        <div className="absolute inset-0">
-          <img
-            src={POURING_URL}
-            alt="The open kitchen counter at Binchoyaki"
-            className="h-full w-full object-cover object-center brightness-[0.8] contrast-110 saturate-[1.1]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/60 to-background/15" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-background/20" />
-        </div>
-        <div className="relative z-10 mx-auto flex min-h-[68vh] max-w-6xl items-end px-6 py-24 md:px-12 md:py-32 lg:px-24">
-          <div className="grid w-full items-end gap-12 lg:grid-cols-[1fr_0.7fr] lg:gap-24">
-            <FadeIn>
-              <div className="flex items-center gap-3 text-primary">
-                <span className="h-px w-10 bg-primary" />
-                <span className="font-mono text-[10px] tracking-[0.28em]">THE RITUAL / FROM THE KITCHEN</span>
-              </div>
-              <h2 className="mt-8 max-w-3xl font-serif text-6xl font-semibold uppercase leading-[0.86] tracking-[-0.06em] text-white sm:text-8xl md:text-[8.5rem]">
-                Pour. <br />
-                <span className="text-primary italic">Plate. Pass.</span>
-              </h2>
-            </FadeIn>
-            <FadeIn delay={0.15} className="max-w-sm border-l border-primary/60 pl-6 lg:mb-2">
-              <p className="font-serif text-2xl leading-tight text-white sm:text-3xl">
-                Every bowl starts with attention.
-              </p>
-              <p className="mt-5 text-sm leading-relaxed text-white/65">
-                From the first pour to the last bite, our kitchen keeps the room moving with quiet intention.
-              </p>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      {/* Menu Section */}
-      <section id="menu" className="relative overflow-hidden border-y border-border/50 bg-card px-6 py-24 md:px-12 md:py-36 lg:px-24">
-        <div className="pointer-events-none absolute -right-1/4 top-1/4 h-[40rem] w-[40rem] rounded-full bg-primary/5 blur-[120px]" />
-        <div className="relative mx-auto max-w-6xl">
-          <FadeIn>
-            <div className="flex items-center gap-3 text-primary">
-              <span className="h-px w-10 bg-primary" />
-              <span className="font-mono text-[10px] tracking-[0.28em]">THE MENU / FROM THE FIRE</span>
-            </div>
-            <div className="mt-8 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-              <h2 className="max-w-3xl font-serif text-5xl font-semibold uppercase leading-[0.86] tracking-[-0.06em] sm:text-7xl md:text-8xl">
-                Made to <br />
-                <span className="text-primary italic">share.</span>
-              </h2>
-              <p className="max-w-xs text-sm leading-relaxed text-muted-foreground md:pb-2">
-                Sara plates, rice, noodles, and lunch sets for the whole table.
-              </p>
-            </div>
-          </FadeIn>
-
-          <div className="mt-14 grid gap-x-12 gap-y-12 md:mt-20 md:grid-cols-2 md:gap-x-16 md:gap-y-16">
-            {menuCategories.map((category, index) => (
-              <FadeIn key={category} delay={index * 0.05}>
-                {categoryPhotos[category] && (
-                  <div className="mb-6 aspect-[16/10] overflow-hidden">
-                    <img src={categoryPhotos[category].src} alt={categoryPhotos[category].alt} loading="lazy" className="h-full w-full object-cover" />
+          <div className="mt-14 grid gap-x-6 gap-y-12 md:grid-cols-12">
+            {[
+              { href: `${BASE}/menu`, img: SKEWER_CLOSE_URL, alt: 'Yakitori, stuffed shiitake, and shishito peppers', n: '01', title: 'The Menu', note: 'Small plates, rice, noodles. Open the book.', span: 'md:col-span-7', ratio: 'aspect-[16/11]' },
+              { href: `${BASE}/grill`, img: RAMEN_DETAIL_URL, alt: 'Skewers over binchotan charcoal', n: '02', title: 'The Charcoal Grill', note: 'Why binchotan, and how we cook over it.', span: 'md:col-span-5 md:mt-24', ratio: 'aspect-[4/5]' },
+              { href: `${BASE}/story`, img: GRILL_URL, alt: 'The Binchoyaki dining room with its koi mural', n: '03', title: 'Our Story', note: 'A restaurant with roots on 10th Street.', span: 'md:col-span-5', ratio: 'aspect-[4/5]' },
+              { href: `${BASE}/catering`, img: SASHIMI_URL, alt: 'Sashimi platter', n: '04', title: 'Catering', note: 'Trays, sushi platters, and game day rolls.', span: 'md:col-span-7 md:mt-24', ratio: 'aspect-[16/11]' },
+            ].map((d, i) => (
+              <FadeIn key={d.n} delay={i * 0.05} className={d.span}>
+                <a href={d.href} className="group block">
+                  <div className={`${d.ratio} overflow-hidden bg-card`}>
+                    <img src={d.img} alt={d.alt} loading="lazy" className="h-full w-full object-cover saturate-[1.1] transition-transform duration-700 group-hover:scale-105" />
                   </div>
-                )}
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-[10px] tracking-[0.22em] text-primary uppercase">{category}</span>
-                  <span className="h-px flex-1 bg-white/10" />
-                </div>
-                <div className="mt-3 border-y border-white/10">
-                  {menuHighlights.filter((item) => item.category === category).map((item) => (
-                    <article key={item.name} className="border-b border-white/10 py-5 last:border-b-0">
-                      <div className="flex items-baseline gap-4">
-                        <h3 className="min-w-0 flex-1 font-serif text-xl font-bold text-white">{item.name}</h3>
-                        <span className="shrink-0 text-right font-mono text-xs text-primary">{item.price}</span>
-                      </div>
-                      <p className="mt-2 max-w-lg text-xs leading-relaxed text-muted-foreground">{item.description}</p>
-                    </article>
-                  ))}
-                </div>
+                  <div className="mt-5 flex items-baseline gap-4 border-t border-white/15 pt-4">
+                    <span className="font-mono text-[10px] tracking-[0.2em] text-primary">{d.n}</span>
+                    <span className="flex-1">
+                      <span className="block font-serif text-3xl text-white transition-colors group-hover:text-primary">{d.title}</span>
+                      <span className="mt-1 block text-sm text-muted-foreground">{d.note}</span>
+                    </span>
+                    <span aria-hidden="true" className="font-serif text-2xl text-white/60 transition-colors group-hover:text-primary">→</span>
+                  </div>
+                </a>
               </FadeIn>
             ))}
           </div>
-
-          <FadeIn delay={0.25} className="mt-14 flex flex-col items-start gap-5 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-              A few favorites from lunch and dinner. See the full menus for everything, including kids, rolls, and dessert.
-            </p>
-            <div className="flex flex-wrap items-center gap-5">
-              <a href={LINKS.dinnerMenu} target="_blank" rel="noreferrer" className="border-b border-primary/60 pb-1 font-mono text-[10px] tracking-[0.2em] text-primary hover:text-white">DINNER MENU (PDF)<span className="sr-only"> (opens in new tab)</span></a>
-              <a href={LINKS.lunchMenu} target="_blank" rel="noreferrer" className="border-b border-primary/60 pb-1 font-mono text-[10px] tracking-[0.2em] text-primary hover:text-white">LUNCH MENU (PDF)<span className="sr-only"> (opens in new tab)</span></a>
-            <a href={LINKS.order} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 bg-primary px-6 py-4 font-mono text-[10px] tracking-[0.2em] text-primary-foreground transition-colors hover:bg-white hover:text-background">
-              ORDER ONLINE <span aria-hidden="true">↗</span>
-            <span className="sr-only"> (opens in new tab)</span></a>
-            </div>
-          </FadeIn>
         </div>
       </section>
 
-      {/* Vibe Section */}
-      <section className="py-24 md:py-40 px-6 md:px-12 lg:px-24 bg-card relative overflow-hidden">
-        
-        <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
-          <div className="lg:col-span-7 order-2 lg:order-1 relative h-[50vh] md:h-[80vh] w-full mt-8 lg:mt-0 overflow-hidden">
-            <motion.div style={{ y: imageY2, scale: 1.1 }} className="absolute inset-0 w-full h-full">
-              <img 
-                src={GRILL_URL} 
-                alt="The Binchoyaki dining room with its koi mural" 
-                className="h-full w-full object-cover saturate-125 contrast-110 brightness-95"
-              />
-            </motion.div>
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-5 pt-24">
-              <span className="font-mono text-[10px] tracking-[0.2em] text-white/75">THE ROOM / GOOD COMPANY</span>
-            </div>
+      {/* Visit strip */}
+      <section className="border-t border-white/10 bg-[#171412] px-6 py-14 md:px-12 lg:px-24">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="font-serif text-2xl text-white md:text-3xl">2226 10th St, Sacramento</p>
+            <p className="mt-2 text-sm text-muted-foreground">Tue to Sat · Lunch 11 to 2 · Dinner from 4 · Sun and Mon online to-go 9 to 2</p>
           </div>
-
-          <div className="lg:col-span-5 order-1 lg:order-2 flex flex-col justify-center gap-8">
-            <FadeIn>
-              <h2 className="text-4xl md:text-6xl font-serif font-bold tracking-tight uppercase leading-none">
-                Warm. <br />
-                Smoky. <br />
-                <span className="italic font-normal text-primary lowercase">Alive.</span>
-              </h2>
-            </FadeIn>
-            <FadeIn delay={0.2}>
-              <p className="text-base sm:text-lg text-foreground/80 leading-relaxed">
-                Step away from the ordinary. Our dining room is an intimate, energetic space where the glow of the grill meets the hum of conversation. Whether it’s a quick lunch or a lingering dinner, the experience is always crafted with intention.
-              </p>
-            </FadeIn>
-            <FadeIn delay={0.3}>
-                <a
-                  href={`${BASE}/menu`}
-                className="inline-flex items-center gap-3 font-mono text-sm text-primary uppercase tracking-widest hover:text-white transition-colors"
-              >
-                View the Menu <span aria-hidden="true">↗</span>
-                </a>
-            </FadeIn>
-          </div>
-        </div>
-
-        <div className="relative z-10 mx-auto mt-16 grid max-w-6xl grid-cols-2 gap-3 md:mt-24 md:grid-cols-12 md:gap-4">
-          <FadeIn className="col-span-2 md:col-span-7">
-            <figure>
-              <div className="aspect-[4/3] overflow-hidden">
-                <img src={COUNTER_URL} alt="Counter seats facing the open kitchen" loading="lazy" className="h-full w-full object-cover" />
-              </div>
-              <figcaption className="mt-3 font-mono text-[10px] tracking-[0.2em] text-white/50">THE COUNTER / FRONT ROW TO THE GRILL</figcaption>
-            </figure>
-          </FadeIn>
-          <FadeIn delay={0.1} className="md:col-span-5 md:mt-24">
-            <figure>
-              <div className="aspect-[3/4] overflow-hidden">
-                <img src={STOREFRONT_URL} alt="Binchoyaki storefront at night on 10th Street" loading="lazy" className="h-full w-full object-cover" />
-              </div>
-              <figcaption className="mt-3 font-mono text-[10px] tracking-[0.2em] text-white/50">10TH STREET / AFTER DARK</figcaption>
-            </figure>
-          </FadeIn>
-          <FadeIn delay={0.2} className="md:col-span-4 md:col-start-3 md:-mt-32">
-            <figure>
-              <div className="aspect-[3/4] overflow-hidden">
-                <img src={SAKE_URL} alt="Rihaku nigori sake" loading="lazy" className="h-full w-full object-cover" />
-              </div>
-              <figcaption className="mt-3 font-mono text-[10px] tracking-[0.2em] text-white/50">SAKE / NIGORI</figcaption>
-            </figure>
-          </FadeIn>
+          <a href={`${BASE}/visit`} className="w-fit border border-white/40 px-6 py-3 font-mono text-xs tracking-[0.2em] text-white transition-colors hover:border-primary hover:text-primary">HOURS AND DIRECTIONS →</a>
         </div>
       </section>
-
-      {/* Table Section */}
-      <section className="relative overflow-hidden px-6 py-24 md:px-12 md:py-36 lg:px-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
-          <FadeIn>
-            <div className="flex items-center gap-3 text-primary">
-              <span className="font-mono text-[10px] tracking-[0.28em]">LUNCH / DINNER / TAKEOUT</span>
-              <span className="h-px w-10 bg-primary" />
-            </div>
-            <h2 className="mt-8 font-serif text-5xl font-semibold uppercase leading-[0.86] tracking-[-0.06em] sm:text-7xl md:text-8xl">
-              Good food. <br />
-              <span className="text-primary italic">No rush.</span>
-            </h2>
-            <p className="mt-8 max-w-sm text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Come by for a quick bowl, stay for another round. The menu moves from charcoal to comfort food without losing its point of view.
-            </p>
-            <a href={LINKS.order} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-3 border-b border-primary/60 pb-2 font-mono text-[10px] tracking-[0.2em] text-primary transition-colors hover:border-primary hover:text-white">
-              ORDER ONLINE <span aria-hidden="true">↗</span>
-            <span className="sr-only"> (opens in new tab)</span></a>
-          </FadeIn>
-          <FadeIn delay={0.15} className="relative">
-            <div className="relative aspect-[1.55/1] overflow-hidden">
-              <img
-                src={SANDWICH_URL}
-                alt="Skewers, shishito peppers, and shiitake on a black platter"
-                className="h-full w-full object-cover saturate-[1.1] contrast-110 transition-transform duration-700 hover:scale-105"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-5 pt-24">
-                <span className="font-mono text-[10px] tracking-[0.2em] text-white/75">OFF THE GRILL / FOR THE TABLE</span>
-              </div>
-            </div>
-            <div className="pointer-events-none absolute -bottom-5 -right-5 h-24 w-24 border-b border-r border-primary/60" />
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* Visit Section */}
-      <section className="relative overflow-hidden border-t border-border/50 bg-[#171412] px-6 py-24 md:px-12 md:py-36 lg:px-24">
-        <div className="pointer-events-none absolute -right-24 top-12 h-72 w-72 rounded-full border border-primary/10 md:h-96 md:w-96" />
-        <div className="pointer-events-none absolute -right-12 top-24 h-48 w-48 rounded-full border border-primary/10 md:h-64 md:w-64" />
-        <div className="relative mx-auto max-w-6xl">
-          <div className="grid items-end gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-24">
-            <FadeIn>
-              <div className="flex items-center gap-3 text-primary">
-                <span className="h-px w-10 bg-primary" />
-                <span className="font-mono text-[10px] tracking-[0.28em]">COME HUNGRY / LEAVE LATE</span>
-              </div>
-              <h2 className="mt-8 max-w-4xl font-serif text-[18vw] font-semibold uppercase leading-[0.78] tracking-[-0.08em] sm:text-8xl md:text-[9rem]">
-                JOIN <span className="text-primary italic">US.</span>
-              </h2>
-            </FadeIn>
-
-            <FadeIn delay={0.15} className="lg:pb-2">
-              <p className="max-w-sm font-serif text-2xl leading-tight text-foreground/90 sm:text-3xl">
-                Pull up a chair. Stay for one more skewer.
-              </p>
-              <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                Find us in Sacramento’s Southside Park neighborhood for charcoal, cold drinks, and a room built around good company.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-5">
-                <a href={LINKS.reserve} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 bg-primary px-5 py-3 font-mono text-[10px] tracking-[0.18em] text-primary-foreground transition-colors hover:bg-white hover:text-background">
-                  RESERVE A TABLE <span aria-hidden="true">↗</span>
-                <span className="sr-only"> (opens in new tab)</span></a>
-                <a href="tel:9164699448" className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground transition-colors hover:text-primary">
-                  CALL (916) 469-9448
-                </a>
-              </div>
-            </FadeIn>
-          </div>
-
-          <div className="mt-20 grid gap-px overflow-hidden border border-white/10 bg-white/10 md:mt-28 md:grid-cols-3">
-            <FadeIn delay={0.1} className="bg-[#1d1917] p-6 sm:p-8">
-              <div className="flex items-center justify-between text-primary">
-                <span className="font-mono text-[10px] tracking-[0.22em]">01 / FIND US</span>
-                <span className="font-serif text-2xl">↘</span>
-              </div>
-              <div className="mt-14 font-serif text-2xl leading-tight text-white">
-                2226 10th St<br />
-                <span className="text-muted-foreground">Sacramento, CA 95818</span>
-              </div>
-              <a href={LINKS.maps} target="_blank" rel="noreferrer" className="mt-8 inline-flex border-b border-primary/50 pb-1 font-mono text-[10px] tracking-[0.18em] text-primary transition-colors hover:border-primary hover:text-white">
-                OPEN IN MAPS <span className="ml-2" aria-hidden="true">↗</span>
-              <span className="sr-only"> (opens in new tab)</span></a>
-            </FadeIn>
-
-            <FadeIn delay={0.2} className="bg-[#1d1917] p-6 sm:p-8">
-              <div className="flex items-center justify-between text-primary">
-                <span className="font-mono text-[10px] tracking-[0.22em]">02 / THE HOURS</span>
-                <span className="font-serif text-2xl">◷</span>
-              </div>
-              <div className="mt-10 space-y-6">
-                {HOURS.map((day) => (
-                  <div key={day.days}>
-                    <div className="font-serif text-xl text-white">{day.days}</div>
-                    <div className="mt-1 space-y-1 text-xs leading-relaxed text-muted-foreground">
-                      {day.lines.map((line) => (
-                        <div key={line.label}>
-                          {line.label} {line.time}
-                          {line.last && <span className="block text-[11px] text-white/60">{line.last}</span>}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <p className="mt-6 text-[11px] leading-relaxed text-white/60">Online ordering follows the hours above.</p>
-              <p className="mt-4 font-mono text-[10px] italic tracking-wide text-primary">* Dinner reservations highly recommended.</p>
-            </FadeIn>
-
-            <FadeIn delay={0.3} className="bg-[#1d1917] p-6 sm:p-8">
-              <div className="flex items-center justify-between text-primary">
-                <span className="font-mono text-[10px] tracking-[0.22em]">03 / SAY HELLO</span>
-                <span className="font-serif text-2xl">↗</span>
-              </div>
-              <div className="mt-14">
-                <a href="tel:9164699448" className="font-serif text-3xl text-white transition-colors hover:text-primary">(916) 469-9448</a>
-                <a href={`mailto:${CONTACT.email}`} className="mt-3 block font-serif text-xl text-white/80 transition-colors hover:text-primary">{CONTACT.email}</a>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Questions, celebrations, or just deciding what to order.</p>
-              </div>
-              <a href={LINKS.instagram} target="_blank" rel="noreferrer" className="mt-8 inline-flex border-b border-primary/50 pb-1 font-mono text-[10px] tracking-[0.18em] text-primary transition-colors hover:border-primary hover:text-white">
-                FOLLOW ON INSTAGRAM <span className="ml-2" aria-hidden="true">↗</span>
-              <span className="sr-only"> (opens in new tab)</span></a>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
       </main>
       <SiteFooter />
     </div>

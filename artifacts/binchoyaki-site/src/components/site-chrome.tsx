@@ -1,8 +1,32 @@
 import { FadeIn } from '@/components/fade-in';
+import { useLocation } from 'wouter';
 import { BASE, CONTACT, LINKS } from '@/lib/site';
 import LOGO_URL from '@assets/binchoyaki/logo-light.png';
 
 const ext = { target: '_blank', rel: 'noreferrer' } as const;
+
+const NAV = [
+  { href: '/menu', label: 'Menu' },
+  { href: '/story', label: 'Our Story' },
+  { href: '/grill', label: 'The Grill' },
+  { href: '/catering', label: 'Catering' },
+  { href: '/visit', label: 'Visit' },
+];
+
+function NavLinks() {
+  const [location] = useLocation();
+  const here = (href: string) => location === href || (href === '/story' && location === '/people');
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[10px] tracking-widest md:gap-7 md:text-xs">
+      {NAV.map((n) => (
+        <a key={n.href} href={`${BASE}${n.href}`} aria-current={here(n.href) ? 'page' : undefined}
+          className={`border-b pb-1 transition-colors ${here(n.href) ? 'border-primary text-primary' : 'border-transparent hover:text-primary'}`}>{n.label}</a>
+      ))}
+      <a href={LINKS.order} {...ext} className="border-b border-transparent pb-1 hover:text-primary">Order Online<span className="sr-only"> (opens in new tab)</span></a>
+      <a href={LINKS.reserve} {...ext} className="bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-white hover:text-background">Reserve<span className="sr-only"> (opens in new tab)</span></a>
+    </div>
+  );
+}
 
 export function SiteNav() {
   return (
@@ -12,13 +36,7 @@ export function SiteNav() {
       <a href={`${BASE}/`} aria-label="Binchoyaki home" className="shrink-0">
         <img src={LOGO_URL} alt="" className="h-10 w-auto object-contain md:h-12" />
       </a>
-      <div className="flex flex-wrap justify-center items-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs tracking-widest">
-        <a href={`${BASE}/menu`} className="hover:text-primary transition-colors">Menu</a>
-        <a href={`${BASE}/story`} className="hover:text-primary transition-colors">Our Story</a>
-        <a href={`${BASE}/catering`} className="hover:text-primary transition-colors">Catering</a>
-        <a href={LINKS.order} {...ext} className="hover:text-primary transition-colors">Order Online<span className="sr-only"> (opens in new tab)</span></a>
-        <a href={LINKS.reserve} {...ext} className="hover:text-primary transition-colors">Reserve<span className="sr-only"> (opens in new tab)</span></a>
-      </div>
+      <NavLinks />
     </nav>
     </>
   );
@@ -34,6 +52,8 @@ export function SiteFooter() {
         <div className="flex flex-wrap justify-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs tracking-widest">
           <a href={`${BASE}/menu`} className={link}>Menu</a>
           <a href={`${BASE}/story`} className={link}>Our Story</a>
+          <a href={`${BASE}/grill`} className={link}>The Grill</a>
+          <a href={`${BASE}/visit`} className={link}>Visit</a>
           <a href={`${BASE}/catering`} className={link}>Catering</a>
           <a href={LINKS.order} {...ext} className={link}>Order Online<span className="sr-only"> (opens in new tab)</span></a>
           <a href={LINKS.reserve} {...ext} className={link}>Reservations<span className="sr-only"> (opens in new tab)</span></a>
