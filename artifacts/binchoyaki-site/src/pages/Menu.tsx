@@ -8,10 +8,10 @@ const ext = { target: '_blank', rel: 'noreferrer' } as const;
 const NewTab = () => <span className="sr-only"> (opens in new tab)</span>;
 const mono = 'font-mono text-[10px] uppercase tracking-[0.24em]';
 
-import MARK_URL from '@assets/binchoyaki/logo-light.png';
+import MARK_URL from '@assets/binchoyaki/logo-crisp-light.svg';
 import COVER_DINNER from '@assets/binchoyaki/photos/full-table-spread-overhead.jpg';
 import COVER_LUNCH from '@assets/binchoyaki/photos/table-spread-overhead.jpg';
-import MARK_INK from '@assets/binchoyaki/logo-transparent.png';
+import MARK_INK from '@assets/binchoyaki/logo-crisp-dark.svg';
 import TACOS_URL from '@assets/binchoyaki/photos/tempura-tacos.jpg';
 import ONIGIRI_URL from '@assets/binchoyaki/photos/yaki-onigiri.jpg';
 import CURRY_URL from '@assets/binchoyaki/photos/curry-udon-shrimp-tempura.jpg';
@@ -19,6 +19,8 @@ import SASHIMI_URL from '@assets/binchoyaki/photos/sashimi-platter.jpg';
 import KARAAGE_URL from '@assets/binchoyaki/photos/karaage.jpg';
 import PEPPERS_URL from '@assets/binchoyaki/photos/shishito-peppers-bonito.jpg';
 import TRIO_URL from '@assets/binchoyaki/photos/appetizer-trio-tuna-tomato.jpg';
+import TEA_URL from '@assets/binchoyaki/photos/teapot.jpg';
+import SKEWER_SET_URL from '@assets/binchoyaki/photos/skewers-closeup-shishito-shiitake.jpg';
 import TACO_CLOSE_URL from '@assets/binchoyaki/photos/tempura-taco-closeup.jpg';
 
 const plates = [
@@ -36,7 +38,11 @@ const photos: Record<string, { src: string; alt: string }> = {
   sara: { src: TACOS_URL, alt: 'Beeru ebi tacos' },
   rice: { src: ONIGIRI_URL, alt: 'Grilled yakiniku onigiri' },
   noodles: { src: CURRY_URL, alt: 'Curry udon with shrimp tempura' },
-  sets: { src: KARAAGE_URL, alt: 'Karaage chicken with dipping sauce' },
+  sets: { src: SKEWER_SET_URL, alt: 'Yakitori, stuffed shiitake, and shishito peppers' },
+  kids: { src: KARAAGE_URL, alt: 'Japanese fried chicken with dipping sauce' },
+  'lunch-kids': { src: KARAAGE_URL, alt: 'Japanese fried chicken with dipping sauce' },
+  dessert: { src: TEA_URL, alt: 'A pot of tea at the counter' },
+  'lunch-dessert': { src: TEA_URL, alt: 'A pot of tea at the counter' },
   don: { src: SASHIMI_URL, alt: 'Fresh sashimi' },
   rolls: { src: TRIO_URL, alt: 'Tuna, pickled greens, and tomatoes' },
   alacarte: { src: PEPPERS_URL, alt: 'Blistered shishito peppers with bonito flakes' },

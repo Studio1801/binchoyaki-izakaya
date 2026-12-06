@@ -2,7 +2,7 @@ import { FadeIn } from '@/components/fade-in';
 import { useLocation } from 'wouter';
 import { useEffect, useState } from 'react';
 import { BASE, CONTACT, LINKS } from '@/lib/site';
-import LOGO_URL from '@assets/binchoyaki/logo-light.png';
+import LOGO_URL from '@assets/binchoyaki/logo-crisp-light.svg';
 
 const ext = { target: '_blank', rel: 'noreferrer' } as const;
 
