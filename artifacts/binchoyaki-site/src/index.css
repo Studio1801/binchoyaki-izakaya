@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -39,18 +40,10 @@
   --color-destructive-foreground: hsl(var(--destructive-foreground));
   --color-destructive-border: var(--destructive-border);
 
-  --font-sans: 'Noto Sans JP', Arial, sans-serif;
-  --font-serif: 'Newsreader', Georgia, serif;
-  --font-mono: 'Shippori Mincho', 'Hiragino Mincho ProN', serif;
-  --font-watermark: 'Shippori Mincho', serif;
-  --font-jp: 'Shippori Mincho', serif;
-
-  /* Izakaya after dark: one job each */
-  --color-sumi: #151515;     /* charcoal: page and bands, ink on menu paper */
-  --color-concrete: #f3e9d2; /* paper: menu book pages only */
-  --color-ember: #e53926;    /* ember: main buttons only */
-  --color-ash: #a8a097;      /* secondary text on charcoal */
-  --color-slate: #5f5850;    /* secondary text on menu paper */
+  --font-sans: 'Zen Kaku Gothic New', sans-serif;
+  --font-serif: 'Shippori Mincho', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-watermark: 'DM Sans', sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -60,7 +53,7 @@
 
 :root {
   /* We use a deeply dark, warm color palette that feels like a smoky charcoal grill environment */
-  --background: 0 0% 8.24%; 
+  --background: 20 10% 8%; 
   --foreground: 30 20% 90%;
   
   --border: 20 10% 15%;
@@ -104,7 +97,7 @@
 
 .dark {
   /* We are treating light and dark modes identically since the site's aesthetic is strictly dark/moody */
-  --background: 0 0% 8.24%; 
+  --background: 20 10% 8%; 
   --foreground: 30 20% 90%;
   --border: 20 10% 15%;
   --input: 20 10% 15%;
@@ -164,89 +157,3 @@ img.object-cover { background-color: #221d19; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 .grill-line.is-paused .grill-line-track { animation-play-state: paused; }
-
-/* Display type: crushed leading, tight tracking, weight 400 */
-.display { font-weight: 500; line-height: 1.02; letter-spacing: -0.02em; }
-.display-md { font-weight: 500; line-height: 1.12; letter-spacing: -0.01em; }
-.label { font-size: 0.6875rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; }
-.noise-overlay { display: none; }
-
-/* Vertical Japanese labels */
-.tate { writing-mode: vertical-rl; text-orientation: mixed; }
-.brush { font-family: var(--font-brush); font-weight: 400; line-height: 1; }
-body { font-feature-settings: "palt"; }
-.display,.display-md {font-family:'Newsreader', Georgia, serif;font-weight:400}
-.arrival,.study,.table-chapter{--g:clamp(20px,5vw,88px)}
-.arrival{color:#f3e9d2;padding:clamp(115px,10vw,165px) var(--g) 0}
-.arrival-heading{text-align:center;padding:16px 0 28px}
-.arrival .label,.study .label,.table-copy .label{font-size:11px;letter-spacing:.18em}
-.arrival h1{font-size:clamp(68px,10vw,160px);margin:13px 0 0;line-height:.96;letter-spacing:-.055em}
-.arrival-sub{font-size:clamp(13px,1.2vw,19px);margin-top:7px}
-.night{display:block;width:100%;height:clamp(280px,37vw,640px);object-fit:cover;object-position:50% 64%}
-.arrival-foot{display:flex;align-items:center;justify-content:space-between;min-height:58px;border-bottom:1px solid #554e42;font-size:13px}
-.arrival-foot a,.study-title a{text-decoration:underline;text-underline-offset:5px;padding:12px 0}
-.study{padding:clamp(70px,9vw,156px) var(--g);color:#f3e9d2}
-.study-title{max-width:660px}.study h2,.table-copy h2{font-size:clamp(45px,6vw,92px);margin:16px 0}
-.study-title>p:not(.label){max-width:47ch;color:#c2bbb0}.study-title a{display:inline-block;font-size:14px}
-.study-frames{display:grid;grid-template-columns:.85fr 1.25fr 1fr;gap:clamp(14px,2vw,36px);margin-top:48px;align-items:start}
-.study-frames figure:nth-child(2){margin-top:7vw}.study-frames figure:nth-child(3){margin-top:3vw}
-.study-frames img{width:100%;aspect-ratio:4/3;object-fit:cover}.study figcaption{font-size:12px;margin-top:10px;color:#c8bdab}
-.table-chapter{background:#f3e9d2;color:#151515;padding:var(--g)}
-.table-chapter>img{width:100%;max-height:82vh;object-fit:contain}
-.table-copy{display:grid;grid-template-columns:1fr 1fr;gap:7vw;padding:5vw 0 2vw}
-.table-copy li{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #b9ad96}
-.table-copy small{display:block;color:#53493b;margin-top:3px}
-@media(max-width:700px){.arrival{padding-top:145px}.night{height:300px;object-position:58% 60%}.study-frames,.table-copy{grid-template-columns:1fr}.study-frames figure:nth-child(n){margin:0}.study-frames figure:last-child img{aspect-ratio:4/5}.table-copy{padding:32px 0 15px}.study-frames{gap:28px}}
-
-/* The doorway: the house mark hangs above the night windows. */
-.doorway-nav,.arrival {background:#f5f1e8;color:#20251f}
-.doorway-nav {padding:clamp(18px,3vw,46px) clamp(20px,5vw,88px)}
-.doorway-nav nav {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
-.doorway-nav nav>a {grid-column:2;grid-row:1}
-.doorway-nav nav>a img {width:clamp(105px,10vw,155px);height:auto;filter:brightness(0)}
-.doorway-nav nav>ul {grid-column:1;grid-row:1;gap:clamp(15px,2vw,32px);font-size:14px}
-.doorway-nav nav>div {grid-column:3;grid-row:1;justify-self:end}
-.doorway-nav nav>div a {font-size:14px}
-.arrival {padding:0 var(--g) 0}
-.arrival-heading {display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin:auto;max-width:1440px;padding:15px 0 20px;text-align:left}
-.doorway-script,.menu-frontispiece span {writing-mode:vertical-rl;letter-spacing:.2em}
-.doorway-script {font-size:13px}
-.arrival h1 {font-size:clamp(27px,3.2vw,54px);margin:0;letter-spacing:-.035em;line-height:1.04}
-.arrival .night {max-width:1440px;margin:auto;height:clamp(280px,36vw,580px);object-position:50% 65%}
-.arrival-foot {max-width:1440px;margin:auto;border:0;font-size:12px}
-.study {max-width:1600px;margin:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:2vw;row-gap:36px}
-.study-title {grid-column:2/7;grid-row:1;align-self:center}
-.study-title h2 {max-width:9ch;font-size:clamp(44px,5.6vw,85px)}
-.study-frames {display:contents}
-.study .study-frames figure {margin:0}
-.study-frames figure:nth-child(1) {grid-column:9/12;grid-row:1;align-self:end}
-.study-frames figure:nth-child(2) {grid-column:1/8;grid-row:2}
-.study-frames figure:nth-child(3) {grid-column:9/13;grid-row:2;align-self:end}
-.study-frames figure:nth-child(2) img {aspect-ratio:1.85}
-.table-chapter {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:var(--g)}
-.table-copy {display:block;padding:0}.table-copy h2{font-size:clamp(38px,4.4vw,68px)}.table-copy ul{margin-top:32px}
-.menu-frontispiece {max-width:72rem;display:flex;align-items:center;gap:22px;margin:0 auto 26px}
-.menu-frontispiece span {font-size:13px;color:#d8cdb8}
-.menu-frontispiece img {width:clamp(125px,18vw,248px);height:auto}
-@media(max-width:850px){
-  .doorway-nav nav {grid-template-columns:1fr auto;gap:18px}
-  .doorway-nav nav>a {grid-column:1;justify-self:start}
-  .doorway-nav nav>div {grid-column:2}
-  .doorway-nav nav>ul {grid-row:2;grid-column:1/-1;justify-content:center}
-  .study-title {grid-column:1/8}
-  .study-frames figure:nth-child(1){grid-column:9/13}
-}
-@media(max-width:650px){
-  .arrival-heading{grid-template-columns:auto 1fr;gap:6px 12px;padding:12px 0 20px}
-  .doorway-script{grid-row:1/3}
-  .arrival-heading .label{grid-column:2;font-size:9px}
-  .arrival .night{height:clamp(215px,61vw,330px);object-position:55% 64%}
-  .study{row-gap:26px;column-gap:12px}
-  .study-title{grid-column:1/9}.study-title p:not(.label){font-size:14px}
-  .study-frames figure:nth-child(1){grid-column:9/13;align-self:start;margin-top:22px}
-  .study-frames figure:nth-child(1) img{aspect-ratio:3/4}
-  .study-frames figure:nth-child(2){grid-column:1/13}
-  .study-frames figure:nth-child(3){grid-column:5/13;grid-row:3}
-  .table-chapter{grid-template-columns:1fr;gap:22px;padding-top:36px;padding-bottom:44px}
-  .menu-frontispiece{margin-bottom:18px}
-}

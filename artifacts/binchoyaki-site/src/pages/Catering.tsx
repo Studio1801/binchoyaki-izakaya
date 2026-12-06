@@ -1,5 +1,6 @@
+import { useEffect } from 'react';
 import { FadeIn } from '@/components/fade-in';
-import { SitePage } from '@/components/site-chrome';
+import { SiteFooter, SiteNav } from '@/components/site-chrome';
 import { CONTACT, LINKS } from '@/lib/site';
 
 import HERO_URL from '@assets/binchoyaki/photos/table-spread-overhead.jpg';
@@ -103,20 +104,25 @@ const athleticsRolls = [
   { name: 'Mickey Mantle', top: 'Salmon, unagi sauce', inside: 'Crab, tempura shrimp' },
 ];
 
-const eyebrow = 'label text-ash';
+const eyebrow = 'font-mono text-[10px] tracking-[0.28em] text-primary';
 const ext = { target: '_blank', rel: 'noreferrer' } as const;
 const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Catering order')}`;
 
 function Eyebrow({ children }: { children: string }) {
-  return <p className="label text-ash">{children}</p>;
+  return (
+    <div className="flex items-center gap-3 text-primary">
+      <span className="h-px w-10 bg-primary" />
+      <span className={eyebrow}>{children}</span>
+    </div>
+  );
 }
 
 function ItemRow({ item }: { item: Item }) {
   return (
     <div className="border-b border-white/10 py-4 last:border-b-0">
       <div className="flex items-baseline gap-4">
-        <h4 className="min-w-0 flex-1 text-lg text-white">{item.name}</h4>
-        <span className="shrink-0 text-xs text-ash">{item.price}</span>
+        <h4 className="min-w-0 flex-1 font-serif text-lg text-white">{item.name}</h4>
+        <span className="shrink-0 font-mono text-xs text-primary">{item.price}</span>
       </div>
       {item.note && <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.note}</p>}
     </div>
@@ -124,21 +130,30 @@ function ItemRow({ item }: { item: Item }) {
 }
 
 export default function Catering() {
+  useEffect(() => {
+    document.documentElement.classList.add('dark');
+    document.title = 'Catering | Binchoyaki Sacramento';
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
-    <SitePage title="Catering | Binchoyaki Sacramento">
-      <div className="bg-sumi text-white">
+    <div className="relative min-h-screen bg-background text-foreground selection:bg-primary/30">
+      <div className="noise-overlay" />
+      <SiteNav />
+      <main id="main">
 
       {/* Hero */}
-      <section className="relative flex min-h-[80dvh] flex-col justify-end overflow-hidden px-6 pb-16 pt-40 md:px-12 md:pb-24 lg:px-24">
+      <section className="relative flex min-h-[88dvh] flex-col justify-end overflow-hidden px-6 pb-16 pt-40 md:px-12 md:pb-24 lg:px-24">
         <div className="absolute inset-0">
           <img src={HERO_URL} alt="A Binchoyaki spread of skewers, tacos, salad, and noodles" className="h-full w-full object-cover opacity-60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-sumi via-sumi/50 to-sumi/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/30" />
         </div>
         <div className="relative z-10 mx-auto w-full max-w-6xl">
           <FadeIn>
-            <h1 className="mt-8 text-[15vw] display text-white sm:text-8xl md:text-[9rem]">
+            <Eyebrow>CATERING / SACRAMENTO</Eyebrow>
+            <h1 className="mt-8 font-serif text-[15vw] font-semibold uppercase leading-[0.84] tracking-[-0.06em] text-white sm:text-8xl md:text-[9rem]">
               Feed the <br />
-              <span className="text-ash">whole room.</span>
+              <span className="text-primary italic">whole room.</span>
             </h1>
           </FadeIn>
           <FadeIn delay={0.2} className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
@@ -146,11 +161,11 @@ export default function Catering() {
               Trays from the Binchoyaki kitchen, sushi platters with Lou’s Sushi, and the Athletics Roll for game day. Call or email us to place an order.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <a href={CONTACT.phoneHref} className="rounded-full bg-ember px-7 py-3.5 text-center text-sm font-medium text-sumi transition-colors hover:bg-[#f0703f]">
-                Call {CONTACT.phone}
+              <a href={CONTACT.phoneHref} className="bg-primary px-7 py-4 text-center font-mono text-xs tracking-[0.2em] text-primary-foreground transition-colors hover:bg-white hover:text-background">
+                CALL {CONTACT.phone}
               </a>
-              <a href={mailto} className="rounded-full border border-white/50 px-7 py-3.5 text-center text-sm font-medium text-white transition-colors hover:border-white">
-                Email us
+              <a href={mailto} className="border border-white/35 bg-background/60 px-7 py-4 text-center font-mono text-xs tracking-[0.2em] text-white transition-colors hover:border-primary">
+                EMAIL US
               </a>
             </div>
           </FadeIn>
@@ -158,11 +173,11 @@ export default function Catering() {
       </section>
 
       {/* Jump links */}
-      <div className="sticky top-0 z-30 border-y border-white/10 bg-sumi/95 px-6 backdrop-blur md:px-12 lg:px-24">
-        <div className="mx-auto flex max-w-6xl gap-6 overflow-x-auto py-4 text-sm text-ash">
-          <a href="#kitchen" className="shrink-0 hover:text-white">Kitchen trays</a>
-          <a href="#lous" className="shrink-0 hover:text-white">With Lou’s Sushi</a>
-          <a href="#athletics" className="shrink-0 hover:text-white">The Athletics Roll</a>
+      <div className="sticky top-0 z-30 border-y border-white/10 bg-background/90 px-6 backdrop-blur md:px-12 lg:px-24">
+        <div className="mx-auto flex max-w-6xl gap-6 overflow-x-auto py-4 font-mono text-[10px] tracking-[0.2em] text-muted-foreground">
+          <a href="#kitchen" className="shrink-0 hover:text-primary">01 KITCHEN TRAYS</a>
+          <a href="#lous" className="shrink-0 hover:text-primary">02 X LOU’S SUSHI</a>
+          <a href="#athletics" className="shrink-0 hover:text-primary">03 THE ATHLETICS ROLL</a>
         </div>
       </div>
 
@@ -171,10 +186,10 @@ export default function Catering() {
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <FadeIn className="lg:sticky lg:top-24 lg:self-start">
-              <Eyebrow>From our kitchen</Eyebrow>
-              <h2 className="mt-8 text-5xl display sm:text-7xl">
+              <Eyebrow>01 / FROM OUR KITCHEN</Eyebrow>
+              <h2 className="mt-8 font-serif text-5xl font-semibold uppercase leading-[0.86] tracking-[-0.06em] sm:text-7xl">
                 Trays for <br />
-                <span className="text-ash">3 to 4.</span>
+                <span className="text-primary italic">3 to 4.</span>
               </h2>
               <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted-foreground">
                 Tray prices serve 3 to 4 people. Some items are priced per piece, so order as many as you need.
@@ -182,8 +197,8 @@ export default function Catering() {
               <div className="mt-8 aspect-[4/5] max-w-sm overflow-hidden">
                 <img src={KARAAGE_URL} alt="Karaage with dipping sauce" className="h-full w-full object-cover" />
               </div>
-              <a href={LINKS.cateringMenu} {...ext} className="mt-8 inline-flex border-b border-white/40 pb-1 text-[15px] text-white hover:text-white">
-                Download tray menu (PDF) ↗
+              <a href={LINKS.cateringMenu} {...ext} className="mt-8 inline-flex border-b border-primary/60 pb-1 font-mono text-[10px] tracking-[0.2em] text-primary hover:text-white">
+                DOWNLOAD TRAY MENU (PDF) ↗
               <span className="sr-only"> (opens in new tab)</span></a>
             </FadeIn>
 
@@ -191,7 +206,7 @@ export default function Catering() {
               {kitchenMenu.map((group, index) => (
                 <FadeIn key={group.title} delay={index * 0.05}>
                   <div className="flex items-center gap-3">
-                    <span className="label text-ash">{group.title}</span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">{group.title}</span>
                     <span className="h-px flex-1 bg-white/10" />
                   </div>
                   <div className="mt-2">
@@ -205,14 +220,14 @@ export default function Catering() {
       </section>
 
       {/* Lou's Sushi */}
-      <section id="lous" className="scroll-mt-16 border-y border-white/10 bg-[#1c1814] px-6 py-24 md:px-12 md:py-32 lg:px-24">
+      <section id="lous" className="scroll-mt-16 border-y border-border/50 bg-card px-6 py-24 md:px-12 md:py-32 lg:px-24">
         <div className="mx-auto max-w-6xl">
           <FadeIn className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <div>
-              <Eyebrow>Binchoyaki x Lou’s Sushi</Eyebrow>
-              <h2 className="mt-8 text-5xl display sm:text-7xl md:text-8xl">
+              <Eyebrow>02 / BINCHOYAKI X LOU’S SUSHI</Eyebrow>
+              <h2 className="mt-8 font-serif text-5xl font-semibold uppercase leading-[0.86] tracking-[-0.06em] sm:text-7xl md:text-8xl">
                 Sushi <br />
-                <span className="text-ash">platters.</span>
+                <span className="text-primary italic">platters.</span>
               </h2>
             </div>
             <div className="max-w-xs">
@@ -224,12 +239,12 @@ export default function Catering() {
 
           <div className="mt-16 grid gap-px border border-white/10 bg-white/10 md:grid-cols-2">
             {lousPlatters.map((platter, index) => (
-              <FadeIn key={platter.name} delay={index * 0.05} className="bg-[#1c1814] p-6 sm:p-10">
+              <FadeIn key={platter.name} delay={index * 0.05} className="bg-[#1d1917] p-6 sm:p-10">
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="text-3xl text-white sm:text-4xl">{platter.name}</h3>
-                  <span className="text-3xl text-ash">{platter.price}</span>
+                  <h3 className="font-serif text-3xl text-white sm:text-4xl">{platter.name}</h3>
+                  <span className="font-serif text-3xl text-primary">{platter.price}</span>
                 </div>
-                <p className="mt-2 label text-muted-foreground">{platter.serves}</p>
+                <p className="mt-2 font-mono text-[10px] tracking-[0.18em] text-muted-foreground">{platter.serves.toUpperCase()}</p>
                 <ul className="mt-6 space-y-2 text-sm text-foreground/80">
                   {platter.items.map((item) => <li key={item}>{item}</li>)}
                 </ul>
@@ -239,12 +254,12 @@ export default function Catering() {
 
           <div className="mt-16 grid gap-12 md:grid-cols-[0.8fr_1.2fr]">
             <FadeIn>
-              <span className="label text-ash">Add-ons</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">Add-ons</span>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
                 Round out any platter with sides from our kitchen.
               </p>
-              <a href={LINKS.lousMenu} {...ext} className="mt-8 inline-flex border-b border-white/40 pb-1 text-[15px] text-white hover:text-white">
-                Download platter menu (PDF) ↗
+              <a href={LINKS.lousMenu} {...ext} className="mt-8 inline-flex border-b border-primary/60 pb-1 font-mono text-[10px] tracking-[0.2em] text-primary hover:text-white">
+                DOWNLOAD PLATTER MENU (PDF) ↗
               <span className="sr-only"> (opens in new tab)</span></a>
             </FadeIn>
             <FadeIn delay={0.1} className="grid gap-x-12 sm:grid-cols-2">
@@ -258,36 +273,36 @@ export default function Catering() {
       <section id="athletics" className="scroll-mt-16 px-6 py-24 md:px-12 md:py-32 lg:px-24">
         <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <FadeIn>
-            <Eyebrow>Game day</Eyebrow>
-            <h2 className="mt-8 text-5xl display sm:text-7xl md:text-8xl">
+            <Eyebrow>03 / GAME DAY</Eyebrow>
+            <h2 className="mt-8 font-serif text-5xl font-semibold uppercase leading-[0.86] tracking-[-0.06em] sm:text-7xl md:text-8xl">
               The Athletics <br />
-              <span className="text-ash">Roll.</span>
+              <span className="text-primary italic">Roll.</span>
             </h2>
             <p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
               Created for the MLB Athletics players, now on our catering menu. Six rolls, 48 pieces, for 5 to 6 people.
             </p>
             <div className="mt-8 flex items-baseline gap-4">
-              <span className="text-6xl text-ash">$250</span>
-              <span className="label text-muted-foreground">6 rolls, 48 pieces</span>
+              <span className="font-serif text-6xl text-primary">$250</span>
+              <span className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground">6 ROLLS / 48 PIECES</span>
             </div>
-            <p className="mt-8 label text-ash">Also includes</p>
+            <p className="mt-8 font-mono text-[10px] tracking-[0.2em] text-primary">ALSO INCLUDES</p>
             <ul className="mt-3 space-y-2 text-sm text-foreground/80">
               <li>Binchoyaki Salad with black sesame dressing</li>
               <li>Gyoza 30 pcs (pork or veggie)</li>
               <li>Chicken Hibachi Noodles</li>
               <li>Awase Miso Soup</li>
             </ul>
-            <a href={LINKS.athleticsMenu} {...ext} className="mt-8 inline-flex border-b border-white/40 pb-1 text-[15px] text-white hover:text-white">
-              Download Athletics Roll menu (PDF) ↗
+            <a href={LINKS.athleticsMenu} {...ext} className="mt-8 inline-flex border-b border-primary/60 pb-1 font-mono text-[10px] tracking-[0.2em] text-primary hover:text-white">
+              DOWNLOAD ATHLETICS ROLL MENU (PDF) ↗
             <span className="sr-only"> (opens in new tab)</span></a>
           </FadeIn>
 
           <FadeIn delay={0.15} className="border-y border-white/10">
             {athleticsRolls.map((roll, index) => (
               <div key={roll.name} className="grid grid-cols-[2.5rem_1fr] border-b border-white/10 py-5 last:border-b-0">
-                <span className="text-sm text-ash">{String(index + 1).padStart(2, '0')}</span>
+                <span className="font-mono text-[10px] text-primary">{String(index + 1).padStart(2, '0')}</span>
                 <div>
-                  <h3 className="text-xl text-white">{roll.name}</h3>
+                  <h3 className="font-serif text-xl text-white">{roll.name}</h3>
                   <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Top: {roll.top}<br />Inside: {roll.inside}</p>
                 </div>
               </div>
@@ -297,19 +312,19 @@ export default function Catering() {
       </section>
 
       {/* Order */}
-      <section className="relative overflow-hidden border-t border-white/10 bg-[#0f0d0c] px-6 py-24 md:px-12 md:py-32 lg:px-24">
+      <section className="relative overflow-hidden border-t border-border/50 bg-[#171412] px-6 py-24 md:px-12 md:py-32 lg:px-24">
         <div className="mx-auto grid max-w-6xl items-end gap-14 lg:grid-cols-[1.2fr_0.8fr]">
           <FadeIn>
-            <Eyebrow>Place a catering order</Eyebrow>
-            <h2 className="mt-8 text-[16vw] display sm:text-8xl md:text-[8rem]">
-              Call <span className="text-ash">us.</span>
+            <Eyebrow>PLACE A CATERING ORDER</Eyebrow>
+            <h2 className="mt-8 font-serif text-[16vw] font-semibold uppercase leading-[0.8] tracking-[-0.07em] sm:text-8xl md:text-[8rem]">
+              Call <span className="text-primary italic">us.</span>
             </h2>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <a href={CONTACT.phoneHref} className="rounded-full bg-ember px-7 py-3.5 text-center text-sm font-medium text-sumi transition-colors hover:bg-[#f0703f]">
+              <a href={CONTACT.phoneHref} className="bg-primary px-7 py-4 text-center font-mono text-xs tracking-[0.2em] text-primary-foreground transition-colors hover:bg-white hover:text-background">
                 {CONTACT.phone}
               </a>
-              <a href={mailto} className="rounded-full border border-white/50 px-7 py-3.5 text-center text-sm font-medium text-white transition-colors hover:border-white">
-                {CONTACT.email}
+              <a href={mailto} className="border border-white/35 px-7 py-4 text-center font-mono text-xs tracking-[0.2em] text-white transition-colors hover:border-primary">
+                {CONTACT.email.toUpperCase()}
               </a>
             </div>
           </FadeIn>
@@ -324,7 +339,8 @@ export default function Catering() {
         </div>
       </section>
 
-      </div>
-    </SitePage>
+      </main>
+      <SiteFooter />
+    </div>
   );
 }
