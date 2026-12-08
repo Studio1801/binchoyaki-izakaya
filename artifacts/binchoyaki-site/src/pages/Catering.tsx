@@ -162,12 +162,9 @@ export default function Catering() {
           </FadeIn>
           <FadeIn delay={0.2} className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <p className="max-w-lg text-base leading-relaxed text-foreground/85 sm:text-lg">
-              Trays from the Binchoyaki kitchen, sushi platters with Lou’s Sushi, and the Athletics Roll for game day. Call or email us to place an order.
+              For any event to fit your lifestyle, we can feed you. Email us today to get more information or place an order.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <a href={CONTACT.phoneHref} className="bg-primary px-7 py-4 text-center font-mono text-xs tracking-[0.2em] text-primary-foreground transition-colors hover:bg-white hover:text-background">
-                CALL {CONTACT.phone}
-              </a>
               <a href={mailto} className="border border-white/35 bg-background/60 px-7 py-4 text-center font-mono text-xs tracking-[0.2em] text-white transition-colors hover:border-primary">
                 EMAIL US
               </a>
@@ -340,12 +337,9 @@ export default function Catering() {
           <FadeIn>
             <Eyebrow>PLACE A CATERING ORDER</Eyebrow>
             <h2 className="mt-8 font-serif text-[16vw] font-semibold uppercase leading-[0.8] tracking-[-0.07em] sm:text-8xl md:text-[8rem]">
-              Call <span className="text-primary italic">us.</span>
+              Email <span className="text-primary italic">us.</span>
             </h2>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <a href={CONTACT.phoneHref} className="bg-primary px-7 py-4 text-center font-mono text-xs tracking-[0.2em] text-primary-foreground transition-colors hover:bg-white hover:text-background">
-                {CONTACT.phone}
-              </a>
               <a href={mailto} className="border border-white/35 px-7 py-4 text-center font-mono text-xs tracking-[0.2em] text-white transition-colors hover:border-primary">
                 {CONTACT.email.toUpperCase()}
               </a>
@@ -356,7 +350,7 @@ export default function Catering() {
               <img src={ONIGIRI_URL} alt="Two grilled rice balls" className="h-full w-full object-cover" />
             </div>
             <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
-              A 20% gratuity is added to all catering orders (18% for the Athletics Roll). Prices are subject to change without notice. Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.
+              An 18% gratuity is added to all catering orders. Prices are subject to change without notice. Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.
             </p>
           </FadeIn>
         </div>

@@ -9,7 +9,6 @@ import RAMEN_DETAIL_URL from '@assets/binchoyaki/photos/binchotan-grill-skewers.
 import POURING_URL from '@assets/binchoyaki/photos/open-kitchen-counter.jpg';
 import SANDWICH_URL from '@assets/binchoyaki/photos/skewer-platter-overhead.jpg';
 import GRILL_URL from '@assets/binchoyaki/photos/dining-room-koi-mural.jpg';
-import DINING_URL from '@assets/binchoyaki/dining.jpg';
 import CRAIG_URL from '@assets/binchoyaki/craig.jpg';
 import SKEWER_CLOSE_URL from '@assets/binchoyaki/photos/skewers-closeup-shishito-shiitake.jpg';
 import TACOS_URL from '@assets/binchoyaki/photos/tempura-tacos.jpg';
@@ -212,9 +211,8 @@ export default function Story() {
       {/* People teaser */}
       <section className="px-6 py-24 md:px-12 md:py-32 lg:px-24">
         <a href={`${BASE}/people`} className="group mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-12">
-          <div className="grid grid-cols-2 gap-4 md:col-span-6">
-            <img src={CRAIG_URL} alt="Craig Takehara" loading="lazy" className="aspect-[3/4] w-full object-cover" />
-            <img src={DINING_URL} alt="Tokiko Sawada" loading="lazy" className="mt-12 aspect-[3/4] w-full object-cover" />
+          <div className="md:col-span-6">
+            <img src={CRAIG_URL} alt="Craig Takehara" loading="lazy" className="aspect-[4/5] w-full object-cover object-[center_20%]" />
           </div>
           <div className="md:col-span-5 md:col-start-8">
             <div className="flex items-center gap-3 text-primary"><span className="h-px w-10 bg-primary" /><span className="font-mono text-[10px] tracking-[0.28em]">THE PEOPLE</span></div>

@@ -9,7 +9,6 @@ import RAMEN_DETAIL_URL from '@assets/binchoyaki/photos/binchotan-grill-skewers.
 import POURING_URL from '@assets/binchoyaki/photos/open-kitchen-counter.jpg';
 import SANDWICH_URL from '@assets/binchoyaki/photos/skewer-platter-overhead.jpg';
 import GRILL_URL from '@assets/binchoyaki/photos/dining-room-koi-mural.jpg';
-import DINING_URL from '@assets/binchoyaki/dining.jpg';
 import CRAIG_URL from '@assets/binchoyaki/craig.jpg';
 import SKEWER_CLOSE_URL from '@assets/binchoyaki/photos/skewers-closeup-shishito-shiitake.jpg';
 import TACOS_URL from '@assets/binchoyaki/photos/tempura-tacos.jpg';
@@ -88,9 +87,8 @@ export default function People() {
       <SiteNav />
       <main id="main">
       {/* People hero: two portraits, names over them */}
-      <section className="relative grid min-h-[100svh] grid-cols-2">
-        <div className="relative overflow-hidden"><img src={CRAIG_URL} alt="Chef Craig Takehara" className="absolute inset-0 h-full w-full object-cover" /></div>
-        <div className="relative overflow-hidden"><img src={DINING_URL} alt="Tokiko Sawada" className="absolute inset-0 h-full w-full object-cover" /></div>
+      <section className="relative grid min-h-[100svh]">
+        <div className="relative overflow-hidden"><img src={CRAIG_URL} alt="Chef Craig Takehara" className="absolute inset-0 h-full w-full object-cover object-[center_26%]" /></div>
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-background/40" />
         <div className="absolute inset-x-0 bottom-0 px-6 pb-16 md:px-12 md:pb-24 lg:px-24">
           <FadeIn className="mx-auto max-w-6xl">

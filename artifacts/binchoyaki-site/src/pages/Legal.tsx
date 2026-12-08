@@ -188,7 +188,7 @@ export function Terms() {
       </Block>
 
       <Block heading="4. Catering">
-        <p>Catering orders are confirmed directly with our team by phone or email. A gratuity is added to catering orders as listed on our catering menus. Prices may change without notice until your order is confirmed.</p>
+        <p>Catering orders are confirmed directly with our team by email. A gratuity is added to catering orders as listed on our catering menus. Prices may change without notice until your order is confirmed.</p>
       </Block>
 
       <Block heading="5. Gift cards and rewards">
