@@ -159,11 +159,11 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
       return (
         <div className={`relative overflow-hidden bg-black ${fill ? 'h-full' : 'min-h-[620px]'}`}>
           <img src={photo.src} alt={photo.alt} className="absolute inset-0 h-full w-full object-cover saturate-[1.1]" />
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-sumi via-sumi/30 to-sumi/10" />
-          <div className="absolute inset-x-8 bottom-10 text-white md:inset-x-10">
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+          <div className="absolute inset-x-8 bottom-10 text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.55)] md:inset-x-10">
             <p className={`${mono} text-primary`}>Binchoyaki · {book === 'dinner' ? 'Dinner' : 'Lunch'}</p>
             <h2 className="mt-3 font-serif text-[clamp(2.25rem,3.6vw,3.5rem)] font-semibold uppercase leading-[0.88] tracking-[-0.05em]">{page.section.title}</h2>
-            {page.section.note && <p className="mt-3 max-w-xs text-[15px] text-white/80">{page.section.note}</p>}
+            {page.section.note && <p className="mt-3 max-w-xs text-[15px] text-white/90">{page.section.note}</p>}
           </div>
         </div>
       );
