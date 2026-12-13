@@ -28,7 +28,7 @@ const plates = [
   { src: PEPPERS_URL, alt: 'Blistered shishito peppers with bonito flakes', name: 'Blistered Peppers', note: 'Shishito, garlic soy, bonito flakes', price: '16' },
   { src: KARAAGE_URL, alt: 'Tori karapon fried chicken with ponzu', name: 'Tori Karapon', note: 'Japanese fried chicken, ponzu, grain mustard', price: '21' },
   { src: SASHIMI_URL, alt: 'Sashimi platter with edible flowers', name: 'Sashimi', note: 'Seasonal fish selections, ponzu', price: 'Half 32 / Full 45' },
-  { src: ONIGIRI_URL, alt: 'Grilled yakiniku onigiri', name: 'Yakiniku Onigiri', note: 'Sliced ribeye, tare, kewpie, nori', price: '8' },
+  { src: ONIGIRI_URL, alt: 'Grilled yaki onigiri', name: 'Yaki Onigiri', note: 'Grilled rice ball, tare, butter', price: '5' },
   { src: CURRY_URL, alt: 'Curry udon with shrimp tempura', name: 'Curry Ramen or Udon', note: 'Shrimp tempura, beef and veggie curry broth', price: '25' },
 ];
 
@@ -36,7 +36,7 @@ type Book = 'dinner' | 'lunch';
 
 const photos: Record<string, { src: string; alt: string }> = {
   sara: { src: TACOS_URL, alt: 'Beeru ebi tacos' },
-  rice: { src: ONIGIRI_URL, alt: 'Grilled yakiniku onigiri' },
+  rice: { src: ONIGIRI_URL, alt: 'Grilled yaki onigiri' },
   noodles: { src: CURRY_URL, alt: 'Curry udon with shrimp tempura' },
   sets: { src: SKEWER_SET_URL, alt: 'Yakitori, stuffed shiitake, and shishito peppers' },
   kids: { src: KARAAGE_URL, alt: 'Japanese fried chicken with dipping sauce' },

@@ -1,4 +1,4 @@
-// From Binchoyaki's own online ordering menu (binchoyaki.com/menu), section "SUMIYAKI - Skewers", Tue-Sat 11 AM to 10 PM.
+// From Binchoyaki's grill menu spreadsheet (sumiyaki menu, sent by Tokiko Dec 2026), names and descriptions as on binchoyaki.com/menu.
 export type Skewer = { name: string; desc?: string; price: string };
 
 export const skewerGroups: { title: string; items: Skewer[] }[] = [
@@ -10,6 +10,7 @@ export const skewerGroups: { title: string; items: Skewer[] }[] = [
       { name: 'Tsukune', desc: 'Seasoned ground chicken', price: '7' },
       { name: 'Teba', desc: 'Spicy marinade wings', price: '7' },
       { name: 'Heart', desc: 'Jidori chicken heart', price: '5.5' },
+      { name: 'Liver', desc: 'Chicken liver', price: '5.5' },
       { name: 'Nankotsu', desc: 'Jidori chicken knee cartilage', price: '5' },
       { name: 'Bonjiri', desc: 'Jidori chicken tail', price: '5.5' },
     ],
@@ -53,10 +54,10 @@ export const skewerGroups: { title: string; items: Skewer[] }[] = [
 ];
 
 export const skewerSets: Skewer[] = [
-  { name: 'Beginners Set', price: '37' },
-  { name: 'Experienced Set', desc: 'Momokawa, NY strip, pork jowl, nankotsu, heart, liver, 3 arabiki sausages', price: '37' },
+  { name: 'Beginners Set', desc: 'Negima, teba, tsukune, pork belly, shishito, shiitake', price: '37' },
+  { name: 'Experienced Set', desc: 'NY strip, tanuki, nankotsu, heart, liver, 3 arabiki sausages', price: '37' },
   { name: 'Seafood Set', desc: 'Salmon, saba, marinated aka ebi, hamachi', price: '43' },
-  { name: 'Veggie Set', desc: 'Shiitake, asparagus, shishito, eggplant, negi, garlic, yukon potato', price: '25' },
+  { name: 'Veggie Set', desc: 'Shiitake, eggplant, shishito, negi, garlic, yukon potato', price: '25' },
 ];
 
 export const PRESS = [
