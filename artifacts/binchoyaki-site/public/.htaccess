@@ -1,4 +1,7 @@
 # SiteGround (Apache): force HTTPS, serve real files, send every other path to the app
+# Open our new site first (an old index.php may still sit in this folder)
+DirectoryIndex index.html
+
 RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
