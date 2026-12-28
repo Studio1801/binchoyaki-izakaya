@@ -14,7 +14,7 @@ export default function NotFound() {
       <SiteNav />
       <main id="main" className="flex min-h-[80dvh] flex-col justify-end px-6 pb-20 pt-40 md:px-12 lg:px-24">
         <span className="font-mono text-[10px] tracking-[0.28em] text-primary">404 / PAGE NOT FOUND</span>
-        <h1 className="mt-8 font-serif text-[18vw] font-semibold uppercase leading-[0.8] tracking-[-0.06em] md:text-[10rem]">
+        <h1 className="mt-8 font-serif text-[min(12vw,10rem)] font-semibold uppercase leading-[0.8] tracking-[-0.06em]">
           The grill <br />
           <span className="text-primary italic">is elsewhere.</span>
         </h1>

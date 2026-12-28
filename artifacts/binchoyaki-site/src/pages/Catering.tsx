@@ -112,11 +112,11 @@ const eyebrow = 'font-mono text-[10px] tracking-[0.28em] text-primary';
 const ext = { target: '_blank', rel: 'noreferrer' } as const;
 const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Catering order')}`;
 
-function Eyebrow({ children }: { children: string }) {
+function Eyebrow({ children, onPhoto = false }: { children: string; onPhoto?: boolean }) {
   return (
     <div className="flex items-center gap-3 text-primary">
       <span className="h-px w-10 bg-primary" />
-      <span className={eyebrow}>{children}</span>
+      <span className={onPhoto ? eyebrow.replace('text-primary', 'text-white') : eyebrow}>{children}</span>
     </div>
   );
 }
@@ -154,7 +154,7 @@ export default function Catering() {
         </div>
         <div className="relative z-10 mx-auto w-full max-w-6xl">
           <FadeIn>
-            <Eyebrow>CATERING / SACRAMENTO</Eyebrow>
+            <Eyebrow onPhoto>CATERING / SACRAMENTO</Eyebrow>
             <h1 className="mt-8 font-serif text-[15vw] font-semibold uppercase leading-[0.84] tracking-[-0.06em] text-white sm:text-8xl md:text-[9rem]">
               Feed the <br />
               <span className="text-primary italic">whole room.</span>
@@ -194,7 +194,7 @@ export default function Catering() {
 
       {/* Jump links */}
       <div className="sticky top-0 z-30 border-y border-white/10 bg-background/90 px-6 backdrop-blur md:px-12 lg:px-24">
-        <div className="mx-auto flex max-w-6xl gap-6 overflow-x-auto py-4 font-mono text-[10px] tracking-[0.2em] text-muted-foreground">
+        <div className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 py-4 font-mono text-[10px] tracking-[0.2em] text-muted-foreground">
           <a href="#kitchen" className="shrink-0 hover:text-primary">01 KITCHEN TRAYS</a>
           <a href="#lous" className="shrink-0 hover:text-primary">02 X LOU’S SUSHI</a>
           <a href="#athletics" className="shrink-0 hover:text-primary">03 THE ATHLETICS ROLL</a>
@@ -226,7 +226,7 @@ export default function Catering() {
               {kitchenMenu.map((group, index) => (
                 <FadeIn key={group.title} delay={index * 0.05}>
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">{group.title}</span>
+                    <h3 className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">{group.title}</h3>
                     <span className="h-px flex-1 bg-white/10" />
                   </div>
                   <div className="mt-2">
@@ -274,7 +274,7 @@ export default function Catering() {
 
           <div className="mt-16 grid gap-12 md:grid-cols-[0.8fr_1.2fr]">
             <FadeIn>
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">Add-ons</span>
+              <h3 className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">Add-ons</h3>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
                 Round out any platter with sides from our kitchen.
               </p>

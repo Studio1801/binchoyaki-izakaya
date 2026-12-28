@@ -89,10 +89,10 @@ export default function People() {
       {/* People hero: two portraits, names over them */}
       <section className="relative grid min-h-[100svh]">
         <div className="relative overflow-hidden"><img src={CRAIG_URL} alt="Chef Craig Takehara" className="absolute inset-0 h-full w-full object-cover object-[center_26%]" /></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-background/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 via-30% to-background/15 to-65%" />
         <div className="absolute inset-x-0 bottom-0 px-6 pb-16 md:px-12 md:pb-24 lg:px-24">
           <FadeIn className="mx-auto max-w-6xl">
-            <div className="flex items-center gap-3 text-primary"><span className="h-px w-10 bg-primary" /><span className="font-mono text-[10px] tracking-[0.28em]">THE PEOPLE / BEHIND THE FIRE</span></div>
+            <div className="flex items-center gap-3 text-primary"><span className="h-px w-10 bg-primary" /><span className="font-mono text-[10px] tracking-[0.28em] text-white">THE PEOPLE / BEHIND THE FIRE</span></div>
             <h1 className="mt-8 font-serif text-[14vw] font-semibold uppercase leading-[0.84] tracking-[-0.06em] text-white md:text-[8rem]">Craig <span className="text-primary italic">&amp;</span> Tokiko</h1>
           </FadeIn>
         </div>
@@ -103,7 +103,7 @@ export default function People() {
         <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-12">
           <FadeIn className="md:col-span-4">
             <p className="font-mono text-[10px] tracking-[0.28em] text-primary">CHEF AND CO-OWNER</p>
-            <h2 className="mt-5 font-serif text-5xl font-semibold uppercase leading-[0.9] tracking-[-0.05em] text-white">Craig’s road <span className="text-primary italic">to Sacramento.</span></h2>
+            <h2 className="mt-5 font-serif text-[clamp(2rem,11vw,3rem)] md:text-[clamp(2rem,4.8vw,3rem)] font-semibold uppercase leading-[0.9] tracking-[-0.05em] text-white">Craig’s road <span className="text-primary italic">to Sacramento.</span></h2>
           </FadeIn>
           <FadeIn delay={0.1} className="md:col-span-6 md:col-start-7">
             <p className="font-serif text-2xl leading-snug text-white/90 md:text-3xl">Chef and co-owner Craig Takehara trained at Le Cordon Bleu, worked across a range of kitchens, and studied sumiyaki in Japan.</p>
@@ -121,7 +121,7 @@ export default function People() {
           </FadeIn>
           <FadeIn delay={0.1} className="md:col-span-4 md:col-start-9 md:text-right">
             <p className="font-mono text-[10px] tracking-[0.28em] text-primary">CO-OWNER AND GM</p>
-            <h2 className="mt-5 font-serif text-5xl font-semibold uppercase leading-[0.9] tracking-[-0.05em] text-white">Tokiko’s side <span className="text-primary italic">of the kitchen.</span></h2>
+            <h2 className="mt-5 font-serif text-[clamp(2rem,11vw,3rem)] md:text-[clamp(2rem,4.8vw,3rem)] font-semibold uppercase leading-[0.9] tracking-[-0.05em] text-white">Tokiko’s side <span className="text-primary italic">of the kitchen.</span></h2>
           </FadeIn>
         </div>
       </section>

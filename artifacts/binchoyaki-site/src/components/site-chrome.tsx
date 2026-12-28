@@ -19,7 +19,7 @@ function NavLinks() {
     <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[10px] tracking-widest md:gap-7 md:text-xs">
       {NAV.map((n) => (
         <a key={n.href} href={`${BASE}${n.href}`} aria-current={here(n.href) ? 'page' : undefined}
-          className={`border-b pb-1 transition-colors ${here(n.href) ? 'border-primary text-primary' : 'border-transparent hover:text-primary'}`}>{n.label}</a>
+          className={`border-b pb-1 transition-colors ${here(n.href) ? 'border-primary text-white' : 'border-transparent hover:border-primary'}`}>{n.label}</a>
       ))}
       <a href={LINKS.reserve} {...ext} className="bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-white hover:text-background">Reserve<span className="sr-only"> (opens in new tab)</span></a>
     </div>
@@ -36,7 +36,7 @@ export function SiteNav() {
   return (
     <>
     <a href="#main" className="skip-link">SKIP TO CONTENT</a>
-    <nav aria-label="Main" className={`fixed top-0 w-full z-40 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between text-white gap-4 transition-[background-color,padding] duration-300 ${scrolled ? 'bg-[#141110]/95 py-3 backdrop-blur border-b border-white/10' : 'py-6'}`}>
+    <nav aria-label="Main" className={`fixed top-0 w-full z-40 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between text-white gap-4 transition-[background-color,padding] duration-300 ${scrolled ? 'bg-[#141110]/95 py-3 backdrop-blur border-b border-white/10' : 'py-6 nav-shade'}`}>
       <a href={`${BASE}/`} aria-label="Binchoyaki home" className="shrink-0">
         <img src={LOGO_URL} alt="" className="h-10 w-auto object-contain md:h-12" />
       </a>

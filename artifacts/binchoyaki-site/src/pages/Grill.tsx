@@ -93,8 +93,8 @@ export default function Grill() {
         <img src={RAMEN_DETAIL_URL} alt="Skewers cooking over binchotan charcoal" className="absolute inset-0 h-full w-full object-cover saturate-[1.15]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(20,17,16,0.55),rgba(20,17,16,0.92)_75%)]" />
         <FadeIn className="relative z-10">
-          <p className="font-mono text-[10px] tracking-[0.3em] text-primary">THE CHARCOAL GRILL</p>
-          <h1 className="mt-6 font-serif text-[17vw] font-semibold uppercase leading-[0.8] tracking-[-0.07em] text-white md:text-[11rem]">Binchotan</h1>
+          <p className="font-mono text-[10px] tracking-[0.3em] text-white">THE CHARCOAL GRILL</p>
+          <h1 className="mt-6 font-serif text-[min(14vw,11rem)] font-semibold uppercase leading-[0.8] tracking-[-0.07em] text-white">Binchotan</h1>
           <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-white/85">Sumiyaki is the centuries-old Japanese art of grilling over charcoal. At Binchoyaki, that means imported binchotan, a white charcoal that burns clean and hot.</p>
           <p className="mt-10 font-mono text-[11px] tracking-[0.3em] text-white/70">1,000°F · NO FLAME · CLEAN HEAT</p>
         </FadeIn>
@@ -143,7 +143,7 @@ export default function Grill() {
             {skewerGroups.map((group) => (
               <FadeIn key={group.title}>
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-primary">{group.title}</span>
+                  <h3 className="font-mono text-[10px] uppercase tracking-[0.24em] text-primary">{group.title}</h3>
                   <span className="h-px flex-1 bg-white/10" />
                 </div>
                 <ul className="mt-2">
@@ -172,7 +172,7 @@ export default function Grill() {
             {stripPaused ? 'PLAY PHOTOS' : 'PAUSE PHOTOS'}
           </button>
         </div>
-        <div tabIndex={0} aria-label="Photo strip of dishes" className={`grill-line overflow-hidden${stripPaused ? ' is-paused' : ''}`}>
+        <div role="group" tabIndex={0} aria-label="Photo strip of dishes" className={`grill-line overflow-hidden${stripPaused ? ' is-paused' : ''}`}>
           <div className="grill-line-track flex w-max gap-3 md:gap-4">
             {[...grillLine, ...grillLine].map((photo, index) => (
               <figure key={index} className="shrink-0" aria-hidden={index >= grillLine.length}>
@@ -192,7 +192,7 @@ export default function Grill() {
             alt="The open kitchen counter at Binchoyaki"
             className="h-full w-full object-cover object-center brightness-[0.8] contrast-110 saturate-[1.1]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/60 to-background/15" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-background/45" />
           <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-background/20" />
         </div>
         <div className="relative z-10 mx-auto flex min-h-[68vh] max-w-6xl items-end px-6 py-24 md:px-12 md:py-32 lg:px-24">
@@ -200,7 +200,7 @@ export default function Grill() {
             <FadeIn>
               <div className="flex items-center gap-3 text-primary">
                 <span className="h-px w-10 bg-primary" />
-                <span className="font-mono text-[10px] tracking-[0.28em]">THE RITUAL / FROM THE KITCHEN</span>
+                <span className="font-mono text-[10px] tracking-[0.28em] text-white">THE RITUAL / FROM THE KITCHEN</span>
               </div>
               <h2 className="mt-8 max-w-3xl font-serif text-6xl font-semibold uppercase leading-[0.86] tracking-[-0.06em] text-white sm:text-8xl md:text-[8.5rem]">
                 Pour. <br />

@@ -161,7 +161,7 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
           <img src={photo.src} alt={photo.alt} className="absolute inset-0 h-full w-full object-cover saturate-[1.1]" />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
           <div className="absolute inset-x-8 bottom-10 text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.55)] md:inset-x-10">
-            <p className={`${mono} text-primary`}>Binchoyaki · {book === 'dinner' ? 'Dinner' : 'Lunch'}</p>
+            <p className={`${mono} text-white`}>Binchoyaki · {book === 'dinner' ? 'Dinner' : 'Lunch'}</p>
             <h2 className="mt-3 font-serif text-[clamp(2.25rem,3.6vw,3.5rem)] font-semibold uppercase leading-[0.88] tracking-[-0.05em]">{page.section.title}</h2>
             {page.section.note && <p className="mt-3 max-w-xs text-[15px] text-white/90">{page.section.note}</p>}
           </div>
@@ -363,7 +363,7 @@ export default function Menu() {
           <div className="mt-14"><ListView sections={sections} book={book} /></div>
         ) : (
           <div className="mx-auto mt-24 max-w-6xl">
-            <div aria-roledescription="menu book" aria-label={`${book === 'dinner' ? 'Dinner' : 'Lunch'} menu`} className="relative mx-auto [perspective:2400px]">
+            <div role="group" aria-roledescription="menu book" aria-label={`${book === 'dinner' ? 'Dinner' : 'Lunch'} menu`} className="menu-book relative mx-auto [perspective:2400px]">
               {/* Bookmark tabs: Dinner and Lunch stick out of the top edge */}
               <div role="group" aria-label="Choose a menu" className="absolute -top-11 right-8 z-10 flex gap-1.5">
                 {(['dinner', 'lunch'] as const).map((b) => (
@@ -382,7 +382,7 @@ export default function Menu() {
                     const active = currentSection === sec.id;
                     return (
                       <button key={sec.id} type="button" onClick={() => goTo(i)} aria-current={active ? 'true' : undefined}
-                        className={`w-32 py-2.5 pl-3 pr-2 text-left font-serif text-[15px] leading-tight transition-colors ${active ? 'bg-primary text-[#140f0c]' : 'bg-[#2a2420] text-[#d8cfc4] hover:bg-[#3a312a]'}`}>
+                        className={`w-24 min-[1360px]:w-32 py-2.5 pl-3 pr-2 text-left font-serif text-[15px] leading-tight transition-colors ${active ? 'bg-primary text-[#140f0c]' : 'bg-[#2a2420] text-[#d8cfc4] hover:bg-[#3a312a]'}`}>
                         {sec.title}
                       </button>
                     );
@@ -421,11 +421,11 @@ export default function Menu() {
             </div>
 
             <div className="mt-10 flex items-center justify-between gap-4">
-              <button type="button" onClick={() => goTo(at - step)} disabled={!canPrev} className="border border-white/35 px-5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-white transition-colors hover:border-white disabled:opacity-30">
+              <button type="button" onClick={() => goTo(at - step)} aria-disabled={!canPrev} className="border border-white/35 px-5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-white transition-colors hover:border-white aria-disabled:opacity-30">
                 <span aria-hidden="true">←</span> Previous
               </button>
               <div className="text-center"><p aria-live="polite" className="text-sm text-white">{status}</p><p className="mt-1 hidden text-xs text-muted-foreground lg:block">Use the tabs on the right, or the arrow keys</p></div>
-              <button type="button" onClick={() => goTo(at + step)} disabled={!canNext} className="border border-white/35 px-5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-white transition-colors hover:border-white disabled:opacity-30">
+              <button type="button" onClick={() => goTo(at + step)} aria-disabled={!canNext} className="border border-white/35 px-5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-white transition-colors hover:border-white aria-disabled:opacity-30">
                 Next <span aria-hidden="true">→</span>
               </button>
             </div>
@@ -434,7 +434,7 @@ export default function Menu() {
 
         <div className="mx-auto mt-24 max-w-6xl">
           <div className="flex items-center gap-3 text-primary"><span className="h-px w-10 bg-primary" /><span className="font-mono text-[10px] tracking-[0.28em]">FROM THE KITCHEN / MOST ORDERED</span></div>
-          <h2 className="mt-6 font-serif text-5xl font-semibold uppercase leading-[0.88] tracking-[-0.05em] text-white md:text-6xl">Guest <span className="text-primary italic">favorites.</span></h2>
+          <h2 className="mt-6 font-serif text-[clamp(2rem,13vw,3rem)] font-semibold uppercase leading-[0.88] tracking-[-0.05em] text-white md:text-6xl">Guest <span className="text-primary italic">favorites.</span></h2>
           <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {plates.map((p) => (
               <figure key={p.name} className="group">

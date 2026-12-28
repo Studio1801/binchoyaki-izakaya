@@ -95,7 +95,7 @@ export default function Home() {
           style={{ y: heroY }}
         >
           <div className="absolute inset-0 bg-background/35 z-10" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent z-10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent z-10" />
           <img 
             src={HERO_URL} 
             alt="A full Binchoyaki table: sashimi, skewers, tacos, and small plates" 

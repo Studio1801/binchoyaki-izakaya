@@ -90,9 +90,9 @@ export default function Visit() {
       {/* Visit hero: storefront at night, address huge */}
       <section className="relative flex min-h-[80svh] items-end overflow-hidden px-6 pb-16 pt-40 md:px-12 md:pb-20 lg:px-24">
         <img src={STOREFRONT_URL} alt="The Binchoyaki storefront at night on 10th Street" className="absolute inset-0 h-full w-full object-cover object-[50%_60%] saturate-[1.1]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/10" />
         <FadeIn className="relative z-10 mx-auto w-full max-w-6xl">
-          <div className="flex items-center gap-3 text-primary"><span className="h-px w-10 bg-primary" /><span className="font-mono text-[10px] tracking-[0.28em]">VISIT / SOUTHSIDE PARK</span></div>
+          <div className="flex items-center gap-3 text-primary"><span className="h-px w-10 bg-primary" /><span className="font-mono text-[10px] tracking-[0.28em] text-white">VISIT / SOUTHSIDE PARK</span></div>
           <h1 className="mt-8 font-serif text-[16vw] font-semibold uppercase leading-[0.84] tracking-[-0.06em] text-white md:text-[8.5rem]">2226 <br /><span className="text-primary italic">10th St.</span></h1>
           <p className="mt-6 text-lg text-white/85">Sacramento, CA 95818</p>
         </FadeIn>

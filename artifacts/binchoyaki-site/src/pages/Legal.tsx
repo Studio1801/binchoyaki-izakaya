@@ -242,14 +242,14 @@ export function Accessibility() {
           'Photos have text descriptions, and decorative images are hidden from screen readers.',
           'Pages are built with proper headings and landmarks so screen readers can move through them easily.',
           'You can zoom pages up to 200% without losing content.',
-          'The Site respects the “reduce motion” setting on your device, and the moving photo strip on the homepage has a pause button.',
+          'The Site respects the “reduce motion” setting on your device, and the moving photo strip on The Grill page has a pause button.',
           'Links that open another website say so for screen reader users.',
           'Phone numbers and email addresses are clickable, so you can reach us in one tap.',
         ]} />
       </Block>
 
       <Block heading="Known limitations">
-        <p>Our full menus are also offered as PDF downloads, which may be hard to read with some assistive technology. The key dishes and prices are on our web pages, and we are happy to read any menu to you or send it in another format.</p>
+        <p>Our menus are also offered as PDF downloads. They are tagged for screen readers, but some assistive technology may still find them harder to use than a web page. Our dinner and lunch menus can be read on our <a href={`${BASE}/menu`} className={linkCls}>Menu page</a>, where “Read as a list” shows everything in one simple list, and we are happy to read any menu to you or send it in another format.</p>
         <p>Online ordering, gift cards, rewards, and our email list run on Toast, and reservations run on Resy. Maps and social media come from Google and Instagram. These services are managed by those companies, and we cannot control how accessible they are, although we choose partners with accessibility in mind.</p>
       </Block>
 

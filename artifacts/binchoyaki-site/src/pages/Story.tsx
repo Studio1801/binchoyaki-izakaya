@@ -102,7 +102,7 @@ export default function Story() {
 
       {/* Concept Section */}
       <section className="py-24 md:py-40 px-6 md:px-12 lg:px-24">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 xl:gap-24 items-center">
           <div className="lg:col-span-5 flex flex-col justify-center gap-8">
             <FadeIn>
               <div className="flex items-center gap-3 text-primary">
@@ -142,7 +142,7 @@ export default function Story() {
       {/* Vibe Section */}
       <section className="py-24 md:py-40 px-6 md:px-12 lg:px-24 bg-card relative overflow-hidden">
         
-        <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
+        <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 xl:gap-24 items-center">
           <div className="lg:col-span-7 order-2 lg:order-1 relative h-[50vh] md:h-[80vh] w-full mt-8 lg:mt-0 overflow-hidden">
             <motion.div style={{ y: imageY2, scale: 1.1 }} className="absolute inset-0 w-full h-full">
               <img 
@@ -156,9 +156,9 @@ export default function Story() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 order-1 lg:order-2 flex flex-col justify-center gap-8">
+          <div className="lg:col-span-5 min-w-0 order-1 lg:order-2 flex flex-col justify-center gap-8">
             <FadeIn>
-              <h2 className="text-4xl md:text-6xl font-serif font-bold tracking-tight uppercase leading-none">
+              <h2 className="text-4xl md:text-6xl lg:text-5xl xl:text-6xl font-serif font-bold tracking-tight uppercase leading-none">
                 Warm. <br />
                 Smoky. <br />
                 <span className="italic font-normal text-primary lowercase">Alive.</span>
