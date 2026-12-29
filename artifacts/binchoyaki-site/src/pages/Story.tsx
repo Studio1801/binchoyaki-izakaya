@@ -25,6 +25,7 @@ import COUNTER_URL from '@assets/binchoyaki/photos/counter-seats-tulips.jpg';
 import STOREFRONT_URL from '@assets/binchoyaki/photos/storefront-night.jpg';
 import SAKE_URL from '@assets/binchoyaki/photos/rihaku-nigori-sake.jpg';
 import TEAPOT_URL from '@assets/binchoyaki/photos/teapot.jpg';
+import { pic } from '@/lib/img';
 
 // Highlights from the 2026 dinner and lunch menus. Full menus are linked as PDFs.
 const menuHighlights = [
@@ -77,7 +78,6 @@ export default function Story() {
 
   useEffect(() => {
     document.documentElement.classList.add('dark');
-    document.title = 'Our Story | Binchoyaki Sacramento';
     window.scrollTo(0, 0);
   }, []);
 
@@ -96,7 +96,7 @@ export default function Story() {
           </FadeIn>
         </div>
         <div className="relative min-h-[60svh] md:col-span-6">
-          <img src={POURING_URL} alt="The open kitchen counter at Binchoyaki" className="absolute inset-0 h-full w-full object-cover saturate-[1.1]" />
+          <img {...pic(POURING_URL)} alt="The open kitchen counter at Binchoyaki" className="absolute inset-0 h-full w-full object-cover saturate-[1.1]" />
         </div>
       </section>
 
@@ -130,7 +130,7 @@ export default function Story() {
           <div className="lg:col-span-7 relative h-[50vh] md:h-[80vh] w-full overflow-hidden">
             <motion.div style={{ y: imageY1, scale: 1.1 }} className="absolute inset-0 w-full h-full">
               <img 
-                src={TRIO_URL} 
+                {...pic(TRIO_URL)} 
                 alt="Tuna, pickled greens, and tomatoes on a long plate" 
                 className="w-full h-full object-cover contrast-110"
               />
@@ -146,7 +146,7 @@ export default function Story() {
           <div className="lg:col-span-7 order-2 lg:order-1 relative h-[50vh] md:h-[80vh] w-full mt-8 lg:mt-0 overflow-hidden">
             <motion.div style={{ y: imageY2, scale: 1.1 }} className="absolute inset-0 w-full h-full">
               <img 
-                src={GRILL_URL} 
+                {...pic(GRILL_URL)} 
                 alt="The Binchoyaki dining room with its koi mural" 
                 className="h-full w-full object-cover saturate-125 contrast-110 brightness-95"
               />
@@ -184,7 +184,7 @@ export default function Story() {
           <FadeIn className="col-span-2 md:col-span-7">
             <figure>
               <div className="aspect-[4/3] overflow-hidden">
-                <img src={COUNTER_URL} alt="Counter seats facing the open kitchen" loading="lazy" className="h-full w-full object-cover" />
+                <img {...pic(COUNTER_URL)} alt="Counter seats facing the open kitchen" loading="lazy" className="h-full w-full object-cover" />
               </div>
               <figcaption className="mt-3 font-mono text-[10px] tracking-[0.2em] text-white/50">THE COUNTER / FRONT ROW TO THE GRILL</figcaption>
             </figure>
@@ -192,7 +192,7 @@ export default function Story() {
           <FadeIn delay={0.1} className="md:col-span-5 md:mt-24">
             <figure>
               <div className="aspect-[3/4] overflow-hidden">
-                <img src={STOREFRONT_URL} alt="Binchoyaki storefront at night on 10th Street" loading="lazy" className="h-full w-full object-cover" />
+                <img {...pic(STOREFRONT_URL)} alt="Binchoyaki storefront at night on 10th Street" loading="lazy" className="h-full w-full object-cover" />
               </div>
               <figcaption className="mt-3 font-mono text-[10px] tracking-[0.2em] text-white/50">10TH STREET / AFTER DARK</figcaption>
             </figure>
@@ -200,7 +200,7 @@ export default function Story() {
           <FadeIn delay={0.2} className="md:col-span-4 md:col-start-3 md:-mt-32">
             <figure>
               <div className="aspect-[3/4] overflow-hidden">
-                <img src={SAKE_URL} alt="Rihaku nigori sake" loading="lazy" className="h-full w-full object-cover" />
+                <img {...pic(SAKE_URL)} alt="Rihaku nigori sake" loading="lazy" className="h-full w-full object-cover" />
               </div>
               <figcaption className="mt-3 font-mono text-[10px] tracking-[0.2em] text-white/50">SAKE / NIGORI</figcaption>
             </figure>
@@ -212,7 +212,7 @@ export default function Story() {
       <section className="px-6 py-24 md:px-12 md:py-32 lg:px-24">
         <a href={`${BASE}/people`} className="group mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-12">
           <div className="md:col-span-6">
-            <img src={CRAIG_URL} alt="Craig Takehara" loading="lazy" className="aspect-[4/5] w-full object-cover object-[center_20%]" />
+            <img {...pic(CRAIG_URL)} alt="Craig Takehara" loading="lazy" className="aspect-[4/5] w-full object-cover object-[center_20%]" />
           </div>
           <div className="md:col-span-5 md:col-start-8">
             <div className="flex items-center gap-3 text-primary"><span className="h-px w-10 bg-primary" /><span className="font-mono text-[10px] tracking-[0.28em]">THE PEOPLE</span></div>

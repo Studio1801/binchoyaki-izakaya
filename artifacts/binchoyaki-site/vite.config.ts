@@ -63,6 +63,14 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, 'dist/public'),
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        // Photo addresses shared by several pages go in one small file instead of many tiny ones.
+        manualChunks(id) {
+          if (id.includes('/attached_assets/')) return 'photos';
+        },
+      },
+    },
   },
   server: {
     port,

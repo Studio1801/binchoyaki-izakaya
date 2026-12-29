@@ -3,6 +3,7 @@ import { useLocation } from 'wouter';
 import { useEffect, useState } from 'react';
 import { BASE, CONTACT, LINKS } from '@/lib/site';
 import LOGO_URL from '@assets/binchoyaki/logo-crisp-light.svg';
+import { pic } from '@/lib/img';
 
 const ext = { target: '_blank', rel: 'noreferrer' } as const;
 
@@ -38,7 +39,7 @@ export function SiteNav() {
     <a href="#main" className="skip-link">SKIP TO CONTENT</a>
     <nav aria-label="Main" className={`fixed top-0 w-full z-40 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between text-white gap-4 transition-[background-color,padding] duration-300 ${scrolled ? 'bg-[#141110]/95 py-3 backdrop-blur border-b border-white/10' : 'py-6 nav-shade'}`}>
       <a href={`${BASE}/`} aria-label="Binchoyaki home" className="shrink-0">
-        <img src={LOGO_URL} alt="" className="h-10 w-auto object-contain md:h-12" />
+        <img {...pic(LOGO_URL)} alt="" className="h-10 w-auto object-contain md:h-12" />
       </a>
       <NavLinks />
     </nav>
@@ -51,7 +52,7 @@ export function SiteFooter() {
   return (
     <footer className="py-24 px-6 border-t border-border/50 flex flex-col items-center justify-center gap-8 bg-card relative overflow-hidden">
       <FadeIn direction="none" className="relative z-10 flex flex-col items-center gap-8 w-full max-w-2xl mx-auto text-center">
-        <img src={LOGO_URL} alt="Binchoyaki Izakaya Dining" className="h-16 w-auto object-contain sm:h-20 md:h-28" />
+        <img {...pic(LOGO_URL)} alt="Binchoyaki Izakaya Dining" className="h-16 w-auto object-contain sm:h-20 md:h-28" />
 
         <div className="flex flex-wrap justify-center gap-4 md:gap-8 font-mono text-[10px] md:text-xs tracking-widest">
           <a href={`${BASE}/menu`} className={link}>Menu</a>

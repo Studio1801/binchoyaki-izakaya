@@ -11,6 +11,7 @@ import PLATTER_URL from '@assets/binchoyaki/photos/skewer-platter-overhead.jpg';
 import PEPPERS_URL from '@assets/binchoyaki/photos/shishito-peppers-bonito.jpg';
 import TACOS_URL from '@assets/binchoyaki/photos/tempura-tacos.jpg';
 import TRIO_URL from '@assets/binchoyaki/photos/appetizer-trio-tuna-tomato.jpg';
+import { pic } from '@/lib/img';
 
 type Item = { name: string; price: string; note?: string };
 
@@ -136,7 +137,6 @@ function ItemRow({ item }: { item: Item }) {
 export default function Catering() {
   useEffect(() => {
     document.documentElement.classList.add('dark');
-    document.title = 'Catering | Binchoyaki Sacramento';
     window.scrollTo(0, 0);
   }, []);
 
@@ -149,7 +149,7 @@ export default function Catering() {
       {/* Hero */}
       <section className="relative flex min-h-[88dvh] flex-col justify-end overflow-hidden px-6 pb-16 pt-40 md:px-12 md:pb-24 lg:px-24">
         <div className="absolute inset-0">
-          <img src={HERO_URL} alt="A Binchoyaki spread of skewers, tacos, salad, and noodles" className="h-full w-full object-cover saturate-[1.1] opacity-60" />
+          <img {...pic(HERO_URL)} alt="A Binchoyaki spread of skewers, tacos, salad, and noodles" className="h-full w-full object-cover saturate-[1.1] opacity-60" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/30" />
         </div>
         <div className="relative z-10 mx-auto w-full max-w-6xl">
@@ -184,7 +184,7 @@ export default function Catering() {
           ].map((p) => (
             <figure key={p.label} className="group">
               <div className="aspect-[4/5] overflow-hidden bg-card">
-                <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover saturate-[1.1] transition-transform duration-700 group-hover:scale-105" />
+                <img {...pic(p.src)} alt={p.alt} loading="lazy" className="h-full w-full object-cover saturate-[1.1] transition-transform duration-700 group-hover:scale-105" />
               </div>
               <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{p.label}</figcaption>
             </figure>
@@ -215,7 +215,7 @@ export default function Catering() {
                 Tray prices serve 3 to 4 people. Some items are priced per piece, so order as many as you need.
               </p>
               <div className="mt-8 aspect-[4/5] max-w-sm overflow-hidden">
-                <img src={KARAAGE_URL} alt="Karaage with dipping sauce" className="h-full w-full object-cover" />
+                <img {...pic(KARAAGE_URL)} alt="Karaage with dipping sauce" className="h-full w-full object-cover" />
               </div>
               <a href={LINKS.cateringMenu} {...ext} className="mt-8 inline-flex border-b border-primary/60 pb-1 font-mono text-[10px] tracking-[0.2em] text-primary hover:text-white">
                 DOWNLOAD TRAY MENU (PDF) ↗
@@ -252,7 +252,7 @@ export default function Catering() {
             </div>
             <div className="max-w-xs">
               <div className="aspect-[3/2] overflow-hidden">
-                <img src={SASHIMI_URL} alt="Sashimi platter with edible flowers" className="h-full w-full object-cover" />
+                <img {...pic(SASHIMI_URL)} alt="Sashimi platter with edible flowers" className="h-full w-full object-cover" />
               </div>
             </div>
           </FadeIn>
@@ -347,7 +347,7 @@ export default function Catering() {
           </FadeIn>
           <FadeIn delay={0.15}>
             <div className="aspect-[3/2] overflow-hidden">
-              <img src={ONIGIRI_URL} alt="Two grilled rice balls" className="h-full w-full object-cover" />
+              <img {...pic(ONIGIRI_URL)} alt="Two grilled rice balls" className="h-full w-full object-cover" />
             </div>
             <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
               An 18% gratuity is added to all catering orders. Prices are subject to change without notice. Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.

@@ -5,13 +5,13 @@ import { CONTACT, LINKS } from '@/lib/site';
 
 import COUNTER_URL from '@assets/binchoyaki/photos/open-kitchen-counter.jpg';
 import TEAPOT_URL from '@assets/binchoyaki/photos/teapot.jpg';
+import { pic } from '@/lib/img';
 
 const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Job application')}&body=${encodeURIComponent('Name:\nPhone:\nRole I am interested in:\nA few sentences about me:\n\n(Please attach your resume as a PDF.)')}`;
 
 export default function Careers() {
   useEffect(() => {
     document.documentElement.classList.add('dark');
-    document.title = "We're Hiring | Binchoyaki Sacramento";
     window.scrollTo(0, 0);
   }, []);
 
@@ -31,7 +31,7 @@ export default function Careers() {
           </div>
         </section>
         <div className="relative h-[42svh] min-h-[280px] overflow-hidden">
-          <img src={COUNTER_URL} alt="The open kitchen counter at Binchoyaki" className="absolute inset-0 h-full w-full object-cover object-[50%_45%] saturate-[1.1]" />
+          <img {...pic(COUNTER_URL)} alt="The open kitchen counter at Binchoyaki" className="absolute inset-0 h-full w-full object-cover object-[50%_45%] saturate-[1.1]" />
         </div>
 
         {/* How to apply */}
@@ -57,7 +57,7 @@ export default function Careers() {
               <p className="mt-4 text-sm text-muted-foreground">Or drop by and say hello: 2226 10th St, Sacramento. {CONTACT.phone}</p>
             </FadeIn>
             <FadeIn delay={0.1} className="md:col-span-5 md:col-start-8">
-              <img src={TEAPOT_URL} alt="A teapot on the Binchoyaki counter" loading="lazy" className="aspect-[4/5] w-full object-cover saturate-[1.1]" />
+              <img {...pic(TEAPOT_URL)} alt="A teapot on the Binchoyaki counter" loading="lazy" className="aspect-[4/5] w-full object-cover saturate-[1.1]" />
             </FadeIn>
           </div>
         </section>

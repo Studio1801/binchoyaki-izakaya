@@ -3,6 +3,7 @@ import { useReducedMotion } from 'framer-motion';
 import { SiteFooter, SiteNav } from '@/components/site-chrome';
 import { LINKS } from '@/lib/site';
 import { dinner, dinnerExtras, lunch, lunchExtras, type Dish, type Section } from '@/lib/menu';
+import { SITE_URL, useJsonLd } from '@/lib/seo';
 
 const ext = { target: '_blank', rel: 'noreferrer' } as const;
 const NewTab = () => <span className="sr-only"> (opens in new tab)</span>;
@@ -22,6 +23,36 @@ import TRIO_URL from '@assets/binchoyaki/photos/appetizer-trio-tuna-tomato.jpg';
 import TEA_URL from '@assets/binchoyaki/photos/teapot.jpg';
 import SKEWER_SET_URL from '@assets/binchoyaki/photos/skewers-closeup-shishito-shiitake.jpg';
 import TACO_CLOSE_URL from '@assets/binchoyaki/photos/tempura-taco-closeup.jpg';
+import { pic } from '@/lib/img';
+
+// The whole menu as structured data, so search engines can read every dish and price
+// even though the page shows it as a flip book. Built from the same data as the page.
+const plainPrice = (p: string) => (/^\d+(\.\d+)?$/.test(p.trim()) ? Number(p).toFixed(2) : null);
+const ldSections = (sections: Section[]) => sections.map((sec) => ({
+  '@type': 'MenuSection',
+  name: sec.title,
+  hasMenuItem: sec.dishes.map((d: Dish) => {
+    const price = plainPrice(d.price);
+    return {
+      '@type': 'MenuItem',
+      name: d.name,
+      ...(d.desc ? { description: d.desc } : {}),
+      ...(price ? { offers: { '@type': 'Offer', price, priceCurrency: 'USD' } } : {}),
+    };
+  }),
+}));
+const MENU_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'Menu',
+  '@id': `${SITE_URL}/menu#menu`,
+  name: 'Binchoyaki menu',
+  url: `${SITE_URL}/menu`,
+  inLanguage: 'en',
+  hasMenuSection: [
+    { '@type': 'MenuSection', name: 'Dinner', description: 'Tuesday to Saturday from 4 PM', hasMenuSection: ldSections(dinner) },
+    { '@type': 'MenuSection', name: 'Lunch', description: 'Tuesday to Saturday, 11 AM to 2 PM', hasMenuSection: ldSections(lunch) },
+  ],
+};
 
 const plates = [
   { src: TACO_CLOSE_URL, alt: 'Beeru ebi taco close up', name: 'Beeru Ebi Tacos', note: 'Beer battered shrimp, kimchee aioli', price: '15' },
@@ -108,9 +139,9 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
   if (page.kind === 'cover') {
     return (
       <div className={`relative overflow-hidden bg-black ${fill ? 'h-full' : 'min-h-[620px]'}`}>
-        <img src={book === 'dinner' ? COVER_DINNER : COVER_LUNCH} alt="" className="absolute inset-0 h-full w-full object-cover saturate-[1.1]" />
+        <img {...pic(book === 'dinner' ? COVER_DINNER : COVER_LUNCH)} alt="" className="absolute inset-0 h-full w-full object-cover saturate-[1.1]" />
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,8,7,0.55)_0%,rgba(10,8,7,0.25)_40%,rgba(10,8,7,0.9)_100%)]" />
-        <div className="absolute inset-x-0 top-10 flex justify-center"><img src={MARK_URL} alt="" className="w-28" /></div>
+        <div className="absolute inset-x-0 top-10 flex justify-center"><img {...pic(MARK_URL)} alt="" className="w-28" /></div>
         <div className="absolute inset-x-6 bottom-10 text-white md:inset-x-10 md:bottom-12">
           <p className={`${mono} text-white/75`}>Binchoyaki · Izakaya dining</p>
           <p className="mt-3 font-serif text-6xl italic leading-none text-[#e8c99a] md:text-[5.5rem]">{book === 'dinner' ? 'Dinner' : 'Lunch'}</p>
@@ -132,7 +163,7 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
             <li key={e.p.section.id}>
               <button type="button" onClick={() => onJump(e.i)} className={`group flex w-full items-center gap-4 py-3 text-left ${ink}`}>
                 {photos[e.p.section.id]
-                  ? <img src={photos[e.p.section.id].src} alt="" className="h-12 w-12 shrink-0 object-cover" />
+                  ? <img {...pic(photos[e.p.section.id].src)} alt="" className="h-12 w-12 shrink-0 object-cover" />
                   : <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#1c1714]/20 font-serif text-lg italic text-[#b2401c]">{e.p.section.title.charAt(0)}</span>}
                 <span className="flex-1">
                   <span className="block font-serif text-xl group-hover:text-[#b2401c]">{e.p.section.title}</span>
@@ -158,7 +189,7 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
     if (photo) {
       return (
         <div className={`relative overflow-hidden bg-black ${fill ? 'h-full' : 'min-h-[620px]'}`}>
-          <img src={photo.src} alt={photo.alt} className="absolute inset-0 h-full w-full object-cover saturate-[1.1]" />
+          <img {...pic(photo.src)} alt={photo.alt} className="absolute inset-0 h-full w-full object-cover saturate-[1.1]" />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
           <div className="absolute inset-x-8 bottom-10 text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.55)] md:inset-x-10">
             <p className={`${mono} text-white`}>Binchoyaki · {book === 'dinner' ? 'Dinner' : 'Lunch'}</p>
@@ -215,7 +246,7 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
   } else {
     body = (
       <div className="flex h-full items-center justify-center">
-        <img src={MARK_INK} alt="" className="w-16 opacity-20" />
+        <img {...pic(MARK_INK)} alt="" className="w-16 opacity-20" />
       </div>
     );
   }
@@ -273,7 +304,8 @@ function useIsWide() {
 const TURN_MS = 700;
 
 export default function Menu() {
-  useEffect(() => { document.documentElement.classList.add('dark'); document.title = 'Menu | Binchoyaki Sacramento'; }, []);
+  useEffect(() => { document.documentElement.classList.add('dark'); }, []);
+  useJsonLd('ld-menu', MENU_LD);
   const [book, setBook] = useState<Book>('dinner');
   const [view, setView] = useState<'book' | 'list'>('book');
   const sections = book === 'dinner' ? dinner : lunch;
@@ -439,7 +471,7 @@ export default function Menu() {
             {plates.map((p) => (
               <figure key={p.name} className="group">
                 <div className="aspect-[4/3] overflow-hidden bg-card">
-                  <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover saturate-[1.1] transition-transform duration-700 group-hover:scale-105" />
+                  <img {...pic(p.src)} alt={p.alt} loading="lazy" className="h-full w-full object-cover saturate-[1.1] transition-transform duration-700 group-hover:scale-105" />
                 </div>
                 <figcaption className="mt-5 border-t border-white/15 pt-4">
                   <div className="flex items-baseline justify-between gap-4">

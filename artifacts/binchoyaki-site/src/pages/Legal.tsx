@@ -7,7 +7,6 @@ const UPDATED = 'December 2026';
 function LegalPage({ title, children }: { title: string; children: ReactNode }) {
   useEffect(() => {
     document.documentElement.classList.add('dark');
-    document.title = `${title} | Binchoyaki Sacramento`;
     window.scrollTo(0, 0);
   }, [title]);
 

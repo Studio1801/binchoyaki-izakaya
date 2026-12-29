@@ -26,6 +26,7 @@ import COUNTER_URL from '@assets/binchoyaki/photos/counter-seats-tulips.jpg';
 import STOREFRONT_URL from '@assets/binchoyaki/photos/storefront-night.jpg';
 import SAKE_URL from '@assets/binchoyaki/photos/rihaku-nigori-sake.jpg';
 import TEAPOT_URL from '@assets/binchoyaki/photos/teapot.jpg';
+import { pic } from '@/lib/img';
 
 // Highlights from the 2026 dinner and lunch menus. Full menus are linked as PDFs.
 const menuHighlights = [
@@ -78,7 +79,6 @@ export default function Home() {
 
   useEffect(() => {
     document.documentElement.classList.add('dark');
-    document.title = 'Binchoyaki Izakaya Dining | Sacramento';
     window.scrollTo(0, 0);
   }, []);
 
@@ -97,7 +97,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-background/35 z-10" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent z-10" />
           <img 
-            src={HERO_URL} 
+            {...pic(HERO_URL)} 
             alt="A full Binchoyaki table: sashimi, skewers, tacos, and small plates" 
             className="w-full h-full object-cover opacity-90 object-center saturate-[1.15]"
           />
@@ -166,7 +166,7 @@ export default function Home() {
               <FadeIn key={d.n} delay={i * 0.05} className={d.span}>
                 <a href={d.href} className="group block">
                   <div className={`${d.ratio} overflow-hidden bg-card`}>
-                    <img src={d.img} alt={d.alt} loading="lazy" className="h-full w-full object-cover saturate-[1.1] transition-transform duration-700 group-hover:scale-105" />
+                    <img {...pic(d.img)} alt={d.alt} loading="lazy" className="h-full w-full object-cover saturate-[1.1] transition-transform duration-700 group-hover:scale-105" />
                   </div>
                   <div className="mt-5 flex items-baseline gap-4 border-t border-white/15 pt-4">
                     <span className="font-mono text-[10px] tracking-[0.2em] text-primary">{d.n}</span>

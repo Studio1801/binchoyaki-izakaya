@@ -25,6 +25,7 @@ import COUNTER_URL from '@assets/binchoyaki/photos/counter-seats-tulips.jpg';
 import STOREFRONT_URL from '@assets/binchoyaki/photos/storefront-night.jpg';
 import SAKE_URL from '@assets/binchoyaki/photos/rihaku-nigori-sake.jpg';
 import TEAPOT_URL from '@assets/binchoyaki/photos/teapot.jpg';
+import { pic } from '@/lib/img';
 
 // Highlights from the 2026 dinner and lunch menus. Full menus are linked as PDFs.
 const menuHighlights = [
@@ -77,7 +78,6 @@ export default function People() {
 
   useEffect(() => {
     document.documentElement.classList.add('dark');
-    document.title = 'Craig and Tokiko | Binchoyaki Sacramento';
     window.scrollTo(0, 0);
   }, []);
 
@@ -88,7 +88,7 @@ export default function People() {
       <main id="main">
       {/* People hero: two portraits, names over them */}
       <section className="relative grid min-h-[100svh]">
-        <div className="relative overflow-hidden"><img src={CRAIG_URL} alt="Chef Craig Takehara" className="absolute inset-0 h-full w-full object-cover object-[center_26%]" /></div>
+        <div className="relative overflow-hidden"><img {...pic(CRAIG_URL)} alt="Chef Craig Takehara" className="absolute inset-0 h-full w-full object-cover object-[center_26%]" /></div>
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 via-30% to-background/15 to-65%" />
         <div className="absolute inset-x-0 bottom-0 px-6 pb-16 md:px-12 md:pb-24 lg:px-24">
           <FadeIn className="mx-auto max-w-6xl">
@@ -128,7 +128,7 @@ export default function People() {
 
       {/* Together */}
       <section className="relative flex min-h-[70svh] items-end overflow-hidden px-6 pb-16 md:px-12 lg:px-24">
-        <img src={COUNTER_URL} alt="Counter seats facing the open kitchen" loading="lazy" className="absolute inset-0 h-full w-full object-cover saturate-[1.1]" />
+        <img {...pic(COUNTER_URL)} alt="Counter seats facing the open kitchen" loading="lazy" className="absolute inset-0 h-full w-full object-cover saturate-[1.1]" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         <FadeIn className="relative z-10 mx-auto w-full max-w-6xl">
           <p className="max-w-2xl font-serif text-3xl leading-snug text-white md:text-4xl">The room, the grill, and the welcome all begin with Tokiko and Craig.</p>

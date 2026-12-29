@@ -5,7 +5,6 @@ import { BASE } from '@/lib/site';
 export default function NotFound() {
   useEffect(() => {
     document.documentElement.classList.add('dark');
-    document.title = 'Page not found | Binchoyaki';
   }, []);
 
   return (

@@ -6,11 +6,11 @@ import { PRESS } from '@/lib/skewers';
 
 import PLATTER_URL from '@assets/binchoyaki/photos/uni-ikura-noodles.jpg';
 import CRAIG_URL from '@assets/binchoyaki/craig.jpg';
+import { pic } from '@/lib/img';
 
 export default function Press() {
   useEffect(() => {
     document.documentElement.classList.add('dark');
-    document.title = 'Press and Recognition | Binchoyaki Sacramento';
     window.scrollTo(0, 0);
   }, []);
 
@@ -37,10 +37,10 @@ export default function Press() {
         <section className="px-6 pb-24 md:px-12 lg:px-24">
           <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-12">
             <FadeIn className="md:col-span-7">
-              <img src={PLATTER_URL} alt="Noodles with uni and ikura" className="aspect-[16/10] w-full object-cover saturate-[1.1]" />
+              <img {...pic(PLATTER_URL)} alt="Noodles with uni and ikura" className="aspect-[16/10] w-full object-cover saturate-[1.1]" />
             </FadeIn>
             <FadeIn delay={0.1} className="md:col-span-5">
-              <img src={CRAIG_URL} alt="Chef Craig Takehara" className="aspect-[4/5] w-full object-cover md:aspect-auto md:h-full" />
+              <img {...pic(CRAIG_URL)} alt="Chef Craig Takehara" className="aspect-[4/5] w-full object-cover md:aspect-auto md:h-full" />
             </FadeIn>
           </div>
         </section>

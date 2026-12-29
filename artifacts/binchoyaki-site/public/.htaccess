@@ -1,20 +1,48 @@
-# SiteGround (Apache): force HTTPS, serve real files, send every other path to the app
+# SiteGround (Apache): one official address (https://binchoyaki.com), old links sent to the right page,
+# each page served from its saved copy, and a real "not found" for addresses that do not exist.
 # Open our new site first (an old index.php may still sit in this folder)
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
 
 RewriteEngine On
+
+# 1. www.binchoyaki.com and http:// both go to https://binchoyaki.com in one step
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-RewriteCond %{REQUEST_FILENAME} -f [OR]
-RewriteCond %{REQUEST_FILENAME} -d
+
+# 2. Addresses from the previous website (Owner.com and the older WordPress site) that Google still lists
+RewriteRule ^about/?$ /story [L,R=301,NC]
+RewriteRule ^page/the-charcoal-grill/?$ /grill [L,R=301,NC]
+RewriteRule ^page/press/?$ /people [L,R=301,NC]
+RewriteRule ^wp-content/uploads/.+\.pdf$ /menu [L,R=301,NC]
+
+# 3. Tidy addresses: /menu.html, /index.html and a trailing slash all go to the clean address
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^ / [L,R=301]
+RewriteCond %{THE_REQUEST} \s/+([^\s?]+)\.html[\s?] [NC]
+RewriteCond %1 !^404$
+RewriteRule ^ /%1 [L,R=301]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [L,R=301]
+
+# 4. Real files (photos, menus, code) are served as they are
+RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^ - [L]
-RewriteRule ^ index.html [L]
+
+# 5. Each page is served from its saved copy (for example /menu from menu.html)
+RewriteCond $1 !^404$
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([a-z0-9-]+)$ /$1.html [L,NC]
+
+# Anything else is a real "page not found" (404.html, with the site's own not found page)
 
 <IfModule mod_headers.c>
   <FilesMatch "\.(js|css|jpg|jpeg|png|svg|woff2?)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  <FilesMatch "\.html$">
+  <FilesMatch "\.(html|xml|txt)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
