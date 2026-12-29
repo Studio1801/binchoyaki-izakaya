@@ -18,7 +18,7 @@ function LegalPage({ title, children }: { title: string; children: ReactNode }) 
       <main id="main" className="px-6 pb-24 pt-44 md:px-12 lg:px-24">
         <div className="mx-auto max-w-3xl">
           <span className="font-mono text-[10px] tracking-[0.28em] text-primary">LAST UPDATED / {UPDATED.toUpperCase()}</span>
-          <h1 className="mt-8 font-serif text-6xl font-semibold uppercase leading-[0.86] tracking-[-0.05em] md:text-8xl">{title}</h1>
+          <h1 className="mt-8 font-serif text-[clamp(2.25rem,11vw,3.75rem)] font-semibold uppercase leading-[0.86] tracking-[-0.05em] md:text-7xl lg:text-8xl">{title}</h1>
           <div className="legal mt-14 space-y-8 text-sm leading-relaxed text-foreground/80 md:text-base">{children}</div>
         </div>
       </main>
