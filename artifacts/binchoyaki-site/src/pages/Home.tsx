@@ -27,6 +27,7 @@ import STOREFRONT_URL from '@assets/binchoyaki/photos/storefront-night.jpg';
 import SAKE_URL from '@assets/binchoyaki/photos/rihaku-nigori-sake.jpg';
 import TEAPOT_URL from '@assets/binchoyaki/photos/teapot.jpg';
 import { pic } from '@/lib/img';
+import { isFirstSavedView } from '@/lib/boot';
 
 // Highlights from the 2026 dinner and lunch menus. Full menus are linked as PDFs.
 const menuHighlights = [
@@ -79,7 +80,8 @@ export default function Home() {
 
   useEffect(() => {
     document.documentElement.classList.add('dark');
-    window.scrollTo(0, 0);
+    // On a saved page the visitor may already be scrolling: leave them where they are.
+    if (!isFirstSavedView()) window.scrollTo(0, 0);
   }, []);
 
   return (
@@ -97,7 +99,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-background/35 z-10" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent z-10" />
           <img 
-            {...pic(HERO_URL)} 
+            {...pic(HERO_URL)} fetchPriority="high" 
             alt="A full Binchoyaki table: sashimi, skewers, tacos, and small plates" 
             className="w-full h-full object-cover opacity-90 object-center saturate-[1.15]"
           />

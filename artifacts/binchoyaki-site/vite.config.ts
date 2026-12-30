@@ -29,6 +29,10 @@ if (!basePath) {
 
 export default defineConfig({
   base: basePath,
+  define: {
+    // The year shown in the footer of saved pages (it updates to the current year once the page loads).
+    __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),
+  },
   plugins: [
     react(),
     tailwindcss(),

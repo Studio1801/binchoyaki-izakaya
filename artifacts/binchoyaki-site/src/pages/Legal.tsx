@@ -1,13 +1,15 @@
 import { useEffect, type ReactNode } from 'react';
 import { SiteFooter, SiteNav } from '@/components/site-chrome';
 import { BASE, CONTACT } from '@/lib/site';
+import { isFirstSavedView } from '@/lib/boot';
 
 const UPDATED = 'December 2026';
 
 function LegalPage({ title, children }: { title: string; children: ReactNode }) {
   useEffect(() => {
     document.documentElement.classList.add('dark');
-    window.scrollTo(0, 0);
+    // On a saved page the visitor may already be scrolling: leave them where they are.
+    if (!isFirstSavedView()) window.scrollTo(0, 0);
   }, [title]);
 
   return (

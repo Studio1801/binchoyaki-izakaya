@@ -16,7 +16,9 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteRule ^about/?$ /story [L,R=301,NC]
 RewriteRule ^page/the-charcoal-grill/?$ /grill [L,R=301,NC]
 RewriteRule ^page/press/?$ /people [L,R=301,NC]
-RewriteRule ^wp-content/uploads/.+\.pdf$ /menu [L,R=301,NC]
+# Old WordPress menu PDF (Aug 2024 dinner menu, old prices): sent to the current dinner menu PDF.
+# Add each further old PDF here on its own line once we have the list from SiteGround.
+RewriteRule ^wp-content/uploads/2024/08/Main-Menu-88-1\.pdf$ /menus/main-menu-2026.pdf [L,R=301,NC]
 
 # 3. Tidy addresses: /menu.html, /index.html and a trailing slash all go to the clean address
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]

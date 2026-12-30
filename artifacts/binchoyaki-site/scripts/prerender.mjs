@@ -44,7 +44,8 @@ const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath
 const templatePreloads = new Set([...template.matchAll(/<link rel="modulepreload"[^>]*href="([^"]+)"/g)].map((m) => m[1]));
 
 async function snapshot(route) {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  // Phone width, kept in step with SAVED_WIDTH in src/lib/boot.ts. Normal motion, so every block ends fully shown.
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
   await page.addInitScript(() => { window.__PRERENDER__ = true; });
   await page.route(/fonts\.googleapis\.com|fonts\.gstatic\.com|widgets\.resy\.com/, (r) => r.abort());
@@ -54,9 +55,9 @@ async function snapshot(route) {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(origin + route, { waitUntil: 'networkidle' });
   const h = await page.evaluate(() => document.body.scrollHeight);
-  for (let y = 0; y < h; y += 450) { await page.evaluate((y) => window.scrollTo(0, y), y); await page.waitForTimeout(30); }
+  for (let y = 0; y < h; y += 400) { await page.evaluate((y) => window.scrollTo(0, y), y); await page.waitForTimeout(120); }
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(2000);
   if (errors.length) throw new Error(`${route}: ${errors.join(' | ')}`);
   const html = await page.evaluate(({ keep, chunks }) => {
     document.querySelectorAll('script[src*="resy.com"]').forEach((s) => s.remove());
@@ -68,8 +69,17 @@ async function snapshot(route) {
       const l = document.createElement('link'); l.rel = 'modulepreload'; l.crossOrigin = ''; l.href = c;
       entry?.before(l);
     }
-    document.documentElement.classList.remove('lenis', 'lenis-smooth');
-    document.getElementById('root').setAttribute('data-prerendered', '');
+    const root = document.getElementById('root');
+    // The pages sit inside one loading boundary (Suspense in src/App.tsx). React marks a finished
+    // boundary with these two comments when it takes over a saved page, so add them around the page.
+    // React keeps two pieces of text side by side apart with an empty comment, so they stay separate when read back.
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    for (const t of texts) if (t.nextSibling && t.nextSibling.nodeType === Node.TEXT_NODE) t.after(document.createComment(' '));
+    root.prepend(document.createComment('$'));
+    root.append(document.createComment('/$'));
+    root.setAttribute('data-prerendered', '');
     return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
   }, { keep: [...templatePreloads], chunks: [...new Set(scripts)] });
   await ctx.close();

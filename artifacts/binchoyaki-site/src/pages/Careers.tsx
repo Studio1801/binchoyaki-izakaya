@@ -6,13 +6,15 @@ import { CONTACT, LINKS } from '@/lib/site';
 import COUNTER_URL from '@assets/binchoyaki/photos/open-kitchen-counter.jpg';
 import TEAPOT_URL from '@assets/binchoyaki/photos/teapot.jpg';
 import { pic } from '@/lib/img';
+import { isFirstSavedView } from '@/lib/boot';
 
 const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Job application')}&body=${encodeURIComponent('Name:\nPhone:\nRole I am interested in:\nA few sentences about me:\n\n(Please attach your resume as a PDF.)')}`;
 
 export default function Careers() {
   useEffect(() => {
     document.documentElement.classList.add('dark');
-    window.scrollTo(0, 0);
+    // On a saved page the visitor may already be scrolling: leave them where they are.
+    if (!isFirstSavedView()) window.scrollTo(0, 0);
   }, []);
 
   return (

@@ -1,6 +1,7 @@
-import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, type ComponentType, type ReactNode } from 'react';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { usePageMeta } from '@/lib/seo';
+import { markFirstViewDone } from '@/lib/boot';
 import {
   Route,
   Switch,
@@ -17,7 +18,11 @@ function page(load: () => Promise<{ default: ComponentType }>): Page {
   let pending: Promise<unknown> | null = null;
   const preload = () => (pending ??= load().then((m) => { Loaded = m.default; }));
   const Lazy = lazy(() => load());
-  const View = () => (Loaded ? <Loaded /> : <Lazy />);
+  const View = () => {
+    // Runs after everything on the page has appeared, so the whole first page counts as the saved view.
+    useEffect(() => { markFirstViewDone(); }, []);
+    return Loaded ? <Loaded /> : <Lazy />;
+  };
   return Object.assign(View, { preload });
 }
 

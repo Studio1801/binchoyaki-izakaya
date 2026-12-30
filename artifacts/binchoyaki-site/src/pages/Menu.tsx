@@ -4,6 +4,7 @@ import { SiteFooter, SiteNav } from '@/components/site-chrome';
 import { LINKS } from '@/lib/site';
 import { dinner, dinnerExtras, lunch, lunchExtras, type Dish, type Section } from '@/lib/menu';
 import { SITE_URL, useJsonLd } from '@/lib/seo';
+import { SAVED_WIDTH, useLiveValue } from '@/lib/boot';
 
 const ext = { target: '_blank', rel: 'noreferrer' } as const;
 const NewTab = () => <span className="sr-only"> (opens in new tab)</span>;
@@ -139,7 +140,7 @@ function PageView({ page, index, side, book, pages, onJump, fill = true }: { pag
   if (page.kind === 'cover') {
     return (
       <div className={`relative overflow-hidden bg-black ${fill ? 'h-full' : 'min-h-[620px]'}`}>
-        <img {...pic(book === 'dinner' ? COVER_DINNER : COVER_LUNCH)} alt="" className="absolute inset-0 h-full w-full object-cover saturate-[1.1]" />
+        <img {...pic(book === 'dinner' ? COVER_DINNER : COVER_LUNCH)} fetchPriority="high" alt="" className="absolute inset-0 h-full w-full object-cover saturate-[1.1]" />
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,8,7,0.55)_0%,rgba(10,8,7,0.25)_40%,rgba(10,8,7,0.9)_100%)]" />
         <div className="absolute inset-x-0 top-10 flex justify-center"><img {...pic(MARK_URL)} alt="" className="w-28" /></div>
         <div className="absolute inset-x-6 bottom-10 text-white md:inset-x-10 md:bottom-12">
@@ -290,15 +291,11 @@ function ListView({ sections, book }: { sections: Section[]; book: Book }) {
   );
 }
 
+const WIDE_QUERY = '(min-width: 1024px)';
+const onWideChange = (cb: () => void) => { const mq = window.matchMedia(WIDE_QUERY); mq.addEventListener('change', cb); return () => mq.removeEventListener('change', cb); };
 function useIsWide() {
-  const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches);
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const on = () => setWide(mq.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
-  return wide;
+  // Saved pages are made at phone width, so the first draw uses the phone layout, then the live screen size.
+  return useLiveValue(() => window.matchMedia(WIDE_QUERY).matches, SAVED_WIDTH >= 1024, onWideChange);
 }
 
 const TURN_MS = 700;

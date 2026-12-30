@@ -26,6 +26,7 @@ import STOREFRONT_URL from '@assets/binchoyaki/photos/storefront-night.jpg';
 import SAKE_URL from '@assets/binchoyaki/photos/rihaku-nigori-sake.jpg';
 import TEAPOT_URL from '@assets/binchoyaki/photos/teapot.jpg';
 import { pic } from '@/lib/img';
+import { isFirstSavedView } from '@/lib/boot';
 
 // Highlights from the 2026 dinner and lunch menus. Full menus are linked as PDFs.
 const menuHighlights = [
@@ -78,7 +79,8 @@ export default function Story() {
 
   useEffect(() => {
     document.documentElement.classList.add('dark');
-    window.scrollTo(0, 0);
+    // On a saved page the visitor may already be scrolling: leave them where they are.
+    if (!isFirstSavedView()) window.scrollTo(0, 0);
   }, []);
 
   return (
@@ -96,7 +98,7 @@ export default function Story() {
           </FadeIn>
         </div>
         <div className="relative min-h-[60svh] md:col-span-6">
-          <img {...pic(POURING_URL)} alt="The open kitchen counter at Binchoyaki" className="absolute inset-0 h-full w-full object-cover saturate-[1.1]" />
+          <img {...pic(POURING_URL)} fetchPriority="high" alt="The open kitchen counter at Binchoyaki" className="absolute inset-0 h-full w-full object-cover saturate-[1.1]" />
         </div>
       </section>
 
@@ -130,7 +132,7 @@ export default function Story() {
           <div className="lg:col-span-7 relative h-[50vh] md:h-[80vh] w-full overflow-hidden">
             <motion.div style={{ y: imageY1, scale: 1.1 }} className="absolute inset-0 w-full h-full">
               <img 
-                {...pic(TRIO_URL)} 
+                {...pic(TRIO_URL)} loading="lazy" 
                 alt="Tuna, pickled greens, and tomatoes on a long plate" 
                 className="w-full h-full object-cover contrast-110"
               />
@@ -146,7 +148,7 @@ export default function Story() {
           <div className="lg:col-span-7 order-2 lg:order-1 relative h-[50vh] md:h-[80vh] w-full mt-8 lg:mt-0 overflow-hidden">
             <motion.div style={{ y: imageY2, scale: 1.1 }} className="absolute inset-0 w-full h-full">
               <img 
-                {...pic(GRILL_URL)} 
+                {...pic(GRILL_URL)} loading="lazy" 
                 alt="The Binchoyaki dining room with its koi mural" 
                 className="h-full w-full object-cover saturate-125 contrast-110 brightness-95"
               />

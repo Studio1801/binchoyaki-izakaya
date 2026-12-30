@@ -26,6 +26,7 @@ import STOREFRONT_URL from '@assets/binchoyaki/photos/storefront-night.jpg';
 import SAKE_URL from '@assets/binchoyaki/photos/rihaku-nigori-sake.jpg';
 import TEAPOT_URL from '@assets/binchoyaki/photos/teapot.jpg';
 import { pic } from '@/lib/img';
+import { isFirstSavedView } from '@/lib/boot';
 
 // Highlights from the 2026 dinner and lunch menus. Full menus are linked as PDFs.
 const menuHighlights = [
@@ -78,7 +79,8 @@ export default function People() {
 
   useEffect(() => {
     document.documentElement.classList.add('dark');
-    window.scrollTo(0, 0);
+    // On a saved page the visitor may already be scrolling: leave them where they are.
+    if (!isFirstSavedView()) window.scrollTo(0, 0);
   }, []);
 
   return (
@@ -88,7 +90,7 @@ export default function People() {
       <main id="main">
       {/* People hero: two portraits, names over them */}
       <section className="relative grid min-h-[100svh]">
-        <div className="relative overflow-hidden"><img {...pic(CRAIG_URL)} alt="Chef Craig Takehara" className="absolute inset-0 h-full w-full object-cover object-[center_26%]" /></div>
+        <div className="relative overflow-hidden"><img {...pic(CRAIG_URL)} fetchPriority="high" alt="Chef Craig Takehara" className="absolute inset-0 h-full w-full object-cover object-[center_26%]" /></div>
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 via-30% to-background/15 to-65%" />
         <div className="absolute inset-x-0 bottom-0 px-6 pb-16 md:px-12 md:pb-24 lg:px-24">
           <FadeIn className="mx-auto max-w-6xl">

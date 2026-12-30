@@ -7,11 +7,13 @@ import { PRESS } from '@/lib/skewers';
 import PLATTER_URL from '@assets/binchoyaki/photos/uni-ikura-noodles.jpg';
 import CRAIG_URL from '@assets/binchoyaki/craig.jpg';
 import { pic } from '@/lib/img';
+import { isFirstSavedView } from '@/lib/boot';
 
 export default function Press() {
   useEffect(() => {
     document.documentElement.classList.add('dark');
-    window.scrollTo(0, 0);
+    // On a saved page the visitor may already be scrolling: leave them where they are.
+    if (!isFirstSavedView()) window.scrollTo(0, 0);
   }, []);
 
   return (

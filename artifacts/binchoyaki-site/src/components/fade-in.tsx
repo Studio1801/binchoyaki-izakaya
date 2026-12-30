@@ -1,5 +1,6 @@
 import { motion, useInView, useReducedMotion } from 'framer-motion';
-import { useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { isFirstSavedView } from '@/lib/boot';
 
 interface FadeInProps {
   children: ReactNode;
@@ -39,13 +40,26 @@ export function FadeIn({
 
   const offset = reduceMotion ? { x: 0, y: 0 } : getDirectionOffset();
 
+  // On a saved page the visitor already sees this block. If it is on screen, keep it shown.
+  // If it is further down the page, hide it instantly (off screen) so it still fades in when scrolled to.
+  const [saved] = useState(isFirstSavedView);
+  const [phase, setPhase] = useState<'shown' | 'hidden-now' | 'normal'>(saved ? 'shown' : 'normal');
+  useLayoutEffect(() => {
+    if (!saved || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    const vh = window.innerHeight;
+    if (!(r.top < vh * 0.9 && r.bottom > vh * 0.1)) setPhase('hidden-now');
+  }, [saved]);
+  const visible = { opacity: 1, x: 0, y: 0 };
+  const hidden = { opacity: 0, ...offset };
+
   return (
     <motion.div
       ref={ref}
-      initial={reduceMotion ? false : { opacity: 0, ...offset }}
-      animate={isInView ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, ...offset }}
+      initial={saved || reduceMotion ? false : hidden}
+      animate={phase === 'shown' || isInView ? visible : hidden}
       transition={{
-        duration: reduceMotion ? 0 : duration,
+        duration: reduceMotion || (phase === 'hidden-now' && !isInView) ? 0 : duration,
         delay,
         ease: [0.21, 0.47, 0.32, 0.98], // cubic-bezier ease-out
       }}

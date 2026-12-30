@@ -1,4 +1,4 @@
-# Binchoyaki SEO round 1: change log
+# Binchoyaki SEO: change log (rounds 1 and 2)
 
 Branch: `seo-improvements` (from `main` 378e247). Not merged, not on SiteGround.
 Tested Dec 29, 2026 on a local copy of the SiteGround setup (Apache with the same .htaccess, HTTPS).
@@ -96,3 +96,66 @@ SEO, accessibility and best practice scores: 100 before and after on every page 
 - Found but not changed: Our Story says "Since 2009", but its own text says they opened about two years after moving back in 2009. On iPad portrait, the Our Story headline is partly covered by the photo (same on the live site).
 - External links (Toast, Resy, Instagram) could not be opened from the test computer. They are the same links that are live today.
 - SiteGround note: if SiteGround's own speed layer serves files directly, the .htaccess rules still apply to pages. Test all addresses right after upload.
+
+
+# Round 2 (Dec 30, 2026)
+
+Same branch, `seo-improvements`. Still not merged, not on SiteGround. Everything below was tested on the real SiteGround build (`scripts/build-siteground.sh`) served by a local copy of SiteGround's setup: Apache, the same .htaccess, HTTPS and file compression.
+
+## What changed in Round 2
+
+### 1. The page shows straight away (no blank screen)
+- Round 1 hid the saved page until the site's code arrived. Now the saved page is shown as soon as it arrives, and when the code loads, React takes over that same page in place ("hydration") instead of redrawing it.
+- Checked on every page, phone and desktop: no photos or text are removed and redrawn during the takeover, and nothing on screen fades out and back in.
+- Blocks further down still fade in when scrolled to, exactly as now. On the very first view, blocks already on screen stay shown instead of replaying their fade.
+- If a visitor starts scrolling before the code arrives, the page no longer jumps back to the top.
+- The footer year shows the build year at first, then the current year (matters only after New Year).
+- Menu book: pages are saved at phone width. On a computer the book first shows one page, then opens to the two-page spread when the code loads (about a second). Phones see no change.
+
+### 2. Faster on phones
+- The first photo of each page now downloads first (Home, Menu, Grill, Story, People, Visit, Catering).
+- Photos far down the Catering, Story and Grill pages now wait until the visitor scrolls near them, so they no longer slow the top of the page. They sit in fixed-size frames, so nothing jumps when they appear.
+
+### 3. Old PDF redirect, one by one
+- Removed the Round 1 rule that sent every old WordPress PDF to /menu.
+- The only old PDF Google still lists is `/wp-content/uploads/2024/08/Main-Menu-88-1.pdf` (August 2024 dinner menu, old prices). It now goes to the current dinner menu PDF, `/menus/main-menu-2026.pdf`.
+- Any other old PDFs still in the old WordPress folder on SiteGround open as they are. We need the list of files in `public_html/wp-content/uploads` from SiteGround to add each one, or delete that old folder.
+
+## Before and after, phones (Lighthouse, median of 3 runs)
+
+File compression on for both, like SiteGround. Google Fonts and the Resy script were blocked in the test (the test computer can't reach them), so real-world numbers will be a little slower, for both versions alike.
+
+| Page | Live now | Round 1 | Round 2 |
+|---|---|---|---|
+| Home: speed score | 80 | 77 | 99 |
+| Home: main content shown (LCP) | 4.8 s | 6.4 s | **1.6 s** |
+| Menu: LCP | 6.5 s | 3.6 s | 3.6 s |
+| Our Story: LCP | 5.2 s | 3.3 s | 3.3 s |
+| Catering: LCP | 8.8 s | 3.0 s | 3.0 s |
+| Home download size | 1,702 KB | 989 KB | 682 KB |
+
+Desktop speed scores in Round 2: Home 100, Catering 97, Menu 95, Story 96. SEO, accessibility and best practice: 100 on every page tested, before and after.
+
+The Home page target (under 3 seconds) is met. Menu, Story and Catering sit between 3.0 and 3.6 seconds, where the main element is a large photo that has to download over a slow phone connection. Going lower would mean smaller or lower-quality photos, which we did not want.
+
+## Round 2 checks (SiteGround build)
+
+| Check | Result |
+|---|---|
+| Page visible before the code loads (Home, phone and desktop) | Yes, pixel-identical to the fully loaded page |
+| React takes over without redrawing (11 pages, phone and desktop) | Yes. Only the desktop menu book switches from one page to the spread, as designed |
+| 10 pages on 7 screen sizes vs the live site | Text, links and layout identical. Catering is 1 to 2 pixels shorter on large screens (rounding). Under 2.1% of pixels differ, from the smaller phone photos |
+| Menus | Every page of the Dinner and Lunch books (phone and desktop) and both list views: identical to live, every dish and price |
+| Menu PDFs | All 5 files byte-for-byte identical |
+| Resy | Reserve opens the Resy booking window (venue 52781) |
+| Toast | Order online, gift cards, rewards and email sign-up links unchanged and present |
+| Fonts | Same Google Fonts link as live (DM Sans, IBM Plex Mono, Shippori Mincho, Zen Kaku Gothic New); the link was confirmed to return a font stylesheet |
+| Accessibility check (WCAG 2.1 AA rules) | All pages pass |
+| Addresses | Every sitemap page 200, made-up address 404, www and http to https://binchoyaki.com in one step, old addresses redirected |
+
+Not checked from here: the Toast and Resy websites themselves could not be opened from the test computer. The links are the same ones live today.
+
+## Still needs a decision (unchanged from Round 1)
+- Google Analytics: waiting for Tokiko.
+- List of old WordPress files on SiteGround (for individual redirects or removal).
+- After upload: test every address on the live server, since SiteGround's speed layer sits in front of Apache.

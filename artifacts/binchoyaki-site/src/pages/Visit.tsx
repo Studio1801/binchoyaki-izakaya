@@ -27,6 +27,7 @@ import STOREFRONT_URL from '@assets/binchoyaki/photos/storefront-night.jpg';
 import SAKE_URL from '@assets/binchoyaki/photos/rihaku-nigori-sake.jpg';
 import TEAPOT_URL from '@assets/binchoyaki/photos/teapot.jpg';
 import { pic } from '@/lib/img';
+import { isFirstSavedView } from '@/lib/boot';
 
 // Highlights from the 2026 dinner and lunch menus. Full menus are linked as PDFs.
 const menuHighlights = [
@@ -79,7 +80,8 @@ export default function Visit() {
 
   useEffect(() => {
     document.documentElement.classList.add('dark');
-    window.scrollTo(0, 0);
+    // On a saved page the visitor may already be scrolling: leave them where they are.
+    if (!isFirstSavedView()) window.scrollTo(0, 0);
   }, []);
 
   return (
@@ -89,7 +91,7 @@ export default function Visit() {
       <main id="main">
       {/* Visit hero: storefront at night, address huge */}
       <section className="relative flex min-h-[80svh] items-end overflow-hidden px-6 pb-16 pt-40 md:px-12 md:pb-20 lg:px-24">
-        <img {...pic(STOREFRONT_URL)} alt="The Binchoyaki storefront at night on 10th Street" className="absolute inset-0 h-full w-full object-cover object-[50%_60%] saturate-[1.1]" />
+        <img {...pic(STOREFRONT_URL)} fetchPriority="high" alt="The Binchoyaki storefront at night on 10th Street" className="absolute inset-0 h-full w-full object-cover object-[50%_60%] saturate-[1.1]" />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/10" />
         <FadeIn className="relative z-10 mx-auto w-full max-w-6xl">
           <div className="flex items-center gap-3 text-primary"><span className="h-px w-10 bg-primary" /><span className="font-mono text-[10px] tracking-[0.28em] text-white">VISIT / SOUTHSIDE PARK</span></div>

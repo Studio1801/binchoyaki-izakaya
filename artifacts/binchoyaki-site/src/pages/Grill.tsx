@@ -28,6 +28,7 @@ import STOREFRONT_URL from '@assets/binchoyaki/photos/storefront-night.jpg';
 import SAKE_URL from '@assets/binchoyaki/photos/rihaku-nigori-sake.jpg';
 import TEAPOT_URL from '@assets/binchoyaki/photos/teapot.jpg';
 import { pic } from '@/lib/img';
+import { isFirstSavedView } from '@/lib/boot';
 
 // Highlights from the 2026 dinner and lunch menus. Full menus are linked as PDFs.
 const menuHighlights = [
@@ -80,7 +81,8 @@ export default function Grill() {
 
   useEffect(() => {
     document.documentElement.classList.add('dark');
-    window.scrollTo(0, 0);
+    // On a saved page the visitor may already be scrolling: leave them where they are.
+    if (!isFirstSavedView()) window.scrollTo(0, 0);
   }, []);
 
   return (
@@ -90,7 +92,7 @@ export default function Grill() {
       <main id="main">
       {/* Grill hero: centred word over the fire */}
       <section className="relative flex min-h-[92svh] flex-col items-center justify-center overflow-hidden px-6 pt-32 text-center">
-        <img {...pic(RAMEN_DETAIL_URL)} alt="Skewers cooking over binchotan charcoal" className="absolute inset-0 h-full w-full object-cover saturate-[1.15]" />
+        <img {...pic(RAMEN_DETAIL_URL)} fetchPriority="high" alt="Skewers cooking over binchotan charcoal" className="absolute inset-0 h-full w-full object-cover saturate-[1.15]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(20,17,16,0.55),rgba(20,17,16,0.92)_75%)]" />
         <FadeIn className="relative z-10">
           <p className="font-mono text-[10px] tracking-[0.3em] text-white">THE CHARCOAL GRILL</p>
@@ -188,7 +190,7 @@ export default function Grill() {
       <section className="relative min-h-[68vh] overflow-hidden border-y border-border/50">
         <div className="absolute inset-0">
           <img
-            {...pic(POURING_URL)}
+            {...pic(POURING_URL)} loading="lazy"
             alt="The open kitchen counter at Binchoyaki"
             className="h-full w-full object-cover object-center brightness-[0.8] contrast-110 saturate-[1.1]"
           />
@@ -241,7 +243,7 @@ export default function Grill() {
           <FadeIn delay={0.15} className="relative">
             <div className="relative aspect-[1.55/1] overflow-hidden">
               <img
-                {...pic(SANDWICH_URL)}
+                {...pic(SANDWICH_URL)} loading="lazy"
                 alt="Skewers, shishito peppers, and shiitake on a black platter"
                 className="h-full w-full object-cover saturate-[1.1] contrast-110 transition-transform duration-700 hover:scale-105"
               />

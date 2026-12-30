@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { BASE, CONTACT, LINKS } from '@/lib/site';
 import LOGO_URL from '@assets/binchoyaki/logo-crisp-light.svg';
 import { pic } from '@/lib/img';
+import { useLiveValue } from '@/lib/boot';
 
 const ext = { target: '_blank', rel: 'noreferrer' } as const;
 
@@ -48,6 +49,7 @@ export function SiteNav() {
 }
 
 export function SiteFooter() {
+  const year = useLiveValue(() => new Date().getFullYear(), __BUILD_YEAR__);
   const link = 'hover:text-primary transition-colors text-muted-foreground';
   return (
     <footer className="py-24 px-6 border-t border-border/50 flex flex-col items-center justify-center gap-8 bg-card relative overflow-hidden">
@@ -84,7 +86,7 @@ export function SiteFooter() {
           <a href={`${BASE}/accessibility`} className="hover:text-primary">ACCESSIBILITY</a>
         </div>
 
-        <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} Takehara Concepts INC. All rights reserved.</p>
+        <p className="text-xs text-muted-foreground">© {year} Takehara Concepts INC. All rights reserved.</p>
         <p className="font-watermark text-sm text-muted-foreground tracking-wide mt-2">Built by Studio 1801</p>
       </FadeIn>
     </footer>
